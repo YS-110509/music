@@ -7,7 +7,7 @@
  *   - 音频 / 音乐台接口：不缓存（体积大且有时效）。
  * 升级版本时改 CACHE_VERSION 即可让旧缓存自动清理。
  */
-const CACHE_VERSION = 'rf-v0.4.4-1';
+const CACHE_VERSION = 'rf-v0.4.5-1';
 const SHELL = [
   './',
   './index.html',
