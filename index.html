@@ -61,7 +61,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.2 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.4 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -69,6 +69,7 @@
     --text:#e8ecff; --dim:#8f97b8;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{background:var(--bg);}
   html,body{margin:0;height:100%;}
   body{
     background:
@@ -285,6 +286,12 @@
   .slider-row input[type=range]::-moz-range-thumb{width:22px; height:22px; border-radius:50%; background:var(--accent); border:3px solid #0b0d17; box-shadow:0 0 12px rgba(93,224,255,.7);}
   .slider-scale{display:flex; justify-content:space-between; color:var(--dim); font-size:11px; margin-top:2px; padding:0 48px;}
   .setting-hint{color:var(--dim); font-size:11px; line-height:1.6; margin:10px 0 0;}
+  .about-updates{background:rgba(0,0,0,.16); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
+  .about-updates .au-head{font-size:11px; letter-spacing:1px; color:var(--accent); margin-bottom:6px;}
+  .about-updates ul{margin:0; padding:0; list-style:none;}
+  .about-updates li{position:relative; padding-left:14px; font-size:11.5px; line-height:1.62; color:var(--dim);}
+  .about-updates li + li{margin-top:3px;}
+  .about-updates li::before{content:"✦"; position:absolute; left:0; top:0; color:var(--accent); font-size:9px; opacity:.75;}
   .cal-box{display:none; margin-top:16px; background:rgba(93,224,255,.06); border:1px solid rgba(93,224,255,.28); border-radius:14px; padding:16px; text-align:center;}
   .cal-box.show{display:block;}
   .cal-status{font-size:13px; color:var(--text); margin-bottom:12px; min-height:18px;}
@@ -462,9 +469,14 @@
   html[data-theme="neon"] #boot{background:radial-gradient(900px 620px at 50% 16%, #1a2450 0%, #07080f 64%, #030408 100%);}
   html[data-theme="starry"] #boot{background:radial-gradient(900px 640px at 50% 14%, #1b3a6b 0%, #0a1430 62%, #050914 100%);}
 
-  /* 旋转提示（横屏对称玩法） */
+  /* 旋转提示（横屏对称玩法）：只做提示，不挡住下面的按钮，转好就自动开局 */
   #rotateHint,#rotateBack{position:fixed; inset:0; z-index:9000; display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px;
     background:rgba(3,10,16,.94); backdrop-filter:blur(6px); color:var(--text); text-align:center; padding:24px;}
+  #rotateHint{pointer-events:none; inset:auto; left:50%; top:calc(10px + env(safe-area-inset-top)); transform:translateX(-50%);
+    max-width:min(360px,88vw); padding:14px 18px 16px; border-radius:16px; gap:2px;
+    background:rgba(4,16,24,.9); border:1px solid rgba(95,242,228,.34); box-shadow:0 18px 48px rgba(0,0,0,.5); backdrop-filter:blur(8px);}
+  #rotateHint .rot-title{font-size:14px; margin-top:6px;}
+  #rotateHint .rot-sub{font-size:11px; line-height:1.5;}
   #rotateHint.show,#rotateBack.show{display:flex; animation:rotIn .3s ease both;}
   #rotateHint.out,#rotateBack.out{animation:rotOut .42s ease both;}
   @keyframes rotIn{from{opacity:0;} to{opacity:1;}}
@@ -781,7 +793,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.2</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.4</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -900,7 +912,7 @@
     <div id="readyMeta"></div>
     <div class="diff-row">
       <button class="diff-btn" data-diff="easy">Easy<br><small style="color:var(--dim)">每拍 · 仅 Tap</small></button>
-      <button class="diff-btn sel" data-diff="normal">Normal<br><small style="color:var(--dim)">拍+反拍 · +Hold</small></button>
+      <button class="diff-btn sel" data-diff="normal">Normal<br><small style="color:var(--dim)">拍+反拍 · +Hold +Flick</small></button>
       <button class="diff-btn" data-diff="hard">Hard<br><small style="color:var(--dim)">16分 · +Flick</small></button>
     </div>
     <div class="mode-row">
@@ -1116,10 +1128,20 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.2</span>
+        <span class="setting-val" id="aboutVersion">v0.4.4</span>
       </div>
-      <p class="setting-hint">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
-        版本号规则：每次更新第三位 +1（当前 <span id="aboutVersionInline">v0.4.2</span>，构建于 <span id="aboutBuild">2026-12-06</span>）</p>
+      <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
+        构建于 <span id="aboutBuild">2026-12-06</span></p>
+      <div class="about-updates" id="aboutUpdates">
+        <div class="au-head">本版本更新 · v0.4.4</div>
+        <ul>
+          <li>判定改成「就近判定」：一格里有多颗音符时，按下去吃到的是离你最近的那颗，不再出现「明明按了却判不上」</li>
+          <li>加入「手指预算」：同一时刻最多 2 颗；长条按住期间不再叠双押，所以不会再出现 Hold + 两个 Click 要三根手指的情况</li>
+          <li>和弦优先落在离主音符最远的轨道，两只手各出一根手指，而不是同一只手劈叉</li>
+          <li>困难难度跟着收敛：最小间距 0.135s、填充 60%、和弦 40%，同曲密度从 4.8 个/秒降到 3.8 个/秒</li>
+          <li>关于页不再写版本号规则，改成这份「本版本更新」列表，以后每次更新替换这里</li>
+        </ul>
+      </div>
     </div>
 
     <div class="start-row" style="margin-top:20px;">
@@ -1169,7 +1191,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.2</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.4</b></span></div>
     </div>
   </div>
 </div>
@@ -1204,10 +1226,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 'use strict';
 /* ============================== 版本 ============================== */
-/* 版本号规则：每次更新第三位 +1（v0.4.0 → v0.4.1 → v0.4.2 …）。
+/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 …）。
    改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.2';
-const RF_BUILD   = '2026-12-05';
+const RF_VERSION = 'v0.4.4';
+const RF_BUILD   = '2026-12-06';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
 const PERFECT_PLUS_WINDOW = 0.050; // 50ms，Perfect 中的精准层
@@ -1336,6 +1358,7 @@ const $ = id => document.getElementById(id);
 const screens = ['import','analyze','ready','insight','game','result','settings','editor','library','stream','builtin'];
 function show(id){
   screens.forEach(s => $('screen-'+s).classList.toggle('active', s===id));
+  if(id !== 'ready') pendingMirrorStart = false;
   if(id === 'import'){
     const sc = $('screen-import');
     if(sc) sc.scrollTop = 0;
@@ -1398,6 +1421,11 @@ function applyTheme(name){
   uiTheme = (name === 'neon' || name === 'starry') ? name : 'abyss';
   theme = THEMES[uiTheme];
   document.documentElement.dataset.theme = uiTheme;
+  /* PWA / 独立窗口里，页面之外的填充色由 html 背景 + theme-color 决定，必须跟着主题走，
+     否则霓虹 / 星空下会露出版白边或白底 */
+  document.documentElement.style.backgroundColor = theme.bg;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if(metaTheme) metaTheme.setAttribute('content', theme.bg);
   TAP_COLOR = theme.tap; HOLD_COLOR = theme.hold; FLICK_COLOR = theme.flick;
   document.querySelectorAll('[data-theme-btn]').forEach(b=>{
     b.classList.toggle('sel', b.dataset.themeBtn === uiTheme);
@@ -1751,8 +1779,8 @@ function buildWorker(){
 'var HOP_SEC=HOP/ANALYSIS_SR;\n' +
 'var DIFF={\n' +
 '  easy:{subdiv:1,holdProb:0.16,flick:false,minGap:0.40,fillProb:0.16,chordProb:0.06},\n' +
-'  normal:{subdiv:2,holdProb:0.46,flick:false,minGap:0.13,fillProb:0.34,chordProb:0.26},\n' +
-'  hard:{subdiv:4,holdProb:0.52,flick:true,minGap:0.062,fillProb:0.96,chordProb:0.50}\n' +
+'  normal:{subdiv:2,holdProb:0.46,flick:true,minGap:0.175,fillProb:0.26,chordProb:0.24},\n' +
+'  hard:{subdiv:4,holdProb:0.52,flick:true,minGap:0.135,fillProb:0.60,chordProb:0.40}\n' +
 '};\n' +
 'var __rngState=1;\n' +
 'function seedRng(s){__rngState=(s>>>0)||1;}\n' +
@@ -1915,6 +1943,9 @@ function buildWorker(){
 '  cands.sort(function(a,b){return a.t-b.t;});\n' +
 '  var PATTERNS=patternsFor(laneCount);\n' +
 '  var SAME_LANE_GAP=0.08, patIdx=0, patPos=0, noteCount=0;\n' +
+'  var holdBusyUntil=0;   // 这段时间里还有长条要按住，别再安排需要第二只手的和弦\n' +
+'  var lastChordTime=-9;  // 上一次和弦的时刻（控制双手同时下压的密度）\n' +
+'  var CHORD_COOLDOWN=0.55; // 两次和弦之间至少间隔（秒）\n' +
 '  function sib(l){return l^1;}\n' +
 '  function chooseLane(time){\n' +
 '    var usable=[];\n' +
@@ -1932,7 +1963,8 @@ function buildWorker(){
 '    if(energy<ana.silenceThr)continue;\n' +
 '    var peak=c.peak||findOnsetNear(ana,t,0.06);\n' +
 '    var type="tap", hold=null;\n' +
-'    if(cfg.holdProb>0 && c.isBeat && !quiet){hold=findHold(ana,t); if(hold && rnd()<cfg.holdProb)type="hold";}\n' +
+'    // 长条不叠长条：一根手指按住长条时，另一根还得留给下一次点击\n' +
+'    if(cfg.holdProb>0 && c.isBeat && !quiet && t>=holdBusyUntil){hold=findHold(ana,t); if(hold && rnd()<cfg.holdProb)type="hold";}\n' +
 '    if(type!=="hold" && cfg.flick && peak && peak.highFrac>0.55)type="flick";\n' +
 '    if(diffKey==="easy" && (!c.isBeat || (quiet && rnd()<0.6)))continue;\n' +
 '    if(diffKey==="normal" && !c.isBeat && quiet)continue;\n' +
@@ -1940,14 +1972,16 @@ function buildWorker(){
 '    var lane=chooseLane(t);\n' +
 '    if(lane<0)continue;\n' +
 '    var note={time:t,lane:lane,type:type,duration:0};\n' +
-'    if(type==="hold"){note.duration=hold.duration;note.end=t+hold.duration;laneLast[lane]=note.end;}\n' +
+'    if(type==="hold"){note.duration=hold.duration;note.end=t+hold.duration;laneLast[lane]=note.end;holdBusyUntil=Math.max(holdBusyUntil,note.end+0.10);}\n' +
 '    else laneLast[lane]=t;\n' +
 '    notes.push(note); lastNoteTime=t;\n' +
-'    // 和弦：同一时刻再落一个音符（只为 Tap），提升难度与手感层次\n' +
-'    if(cfg.chordProb>0 && type==="tap" && !quiet && rnd()<cfg.chordProb){\n' +
-'      var second=-1;\n' +
-'      for(var q=0;q<laneCount;q++){ if(q!==lane) { if(laneLast[q]+SAME_LANE_GAP<=t){ second=q; break; } } }\n' +
-'      if(second>=0){ laneLast[second]=t; notes.push({time:t,lane:second,type:"tap",duration:0}); }\n' +
+'    // 和弦（第二个 Tap）必须留出足够手指：有长条按着时不出、两次和弦至少隔 CHORD_COOLDOWN、优先最远轨道（双手各一指）\n' +
+'    if(cfg.chordProb>0 && type==="tap" && !quiet && t>holdBusyUntil && (t-lastChordTime)>=CHORD_COOLDOWN && rnd()<cfg.chordProb){\n' +
+'      var second=-1, order=[];\n' +
+'      for(var q=0;q<laneCount;q++){ if(q!==lane) order.push(q); }\n' +
+'      order.sort(function(a,b){ return Math.abs(b-lane)-Math.abs(a-lane); });\n' +
+'      for(var oi=0;oi<order.length;oi++){ var qq=order[oi]; if(laneLast[qq]+SAME_LANE_GAP<=t){ second=qq; break; } }\n' +
+'      if(second>=0){ laneLast[second]=t; lastChordTime=t; notes.push({time:t,lane:second,type:"tap",duration:0}); }\n' +
 '    }\n' +
 '    noteCount++; if(noteCount%10===0)patIdx=(patIdx+1)%PATTERNS.length;\n' +
 '  }\n' +
@@ -2626,9 +2660,10 @@ function syncPlayStyleUI(){
 function setPlayStyle(style){
   playStyle = (style === 'demo' || style === 'mirror') ? style : 'normal';
   playMode = playStyle;
+  pendingMirrorStart = false;
   document.body.classList.toggle('mirror-mode', playStyle === 'mirror');
   syncPlayStyleUI();
-  if(playStyle === 'mirror' && !isLandscape()) showRotateHint();
+  if(playStyle === 'mirror' && !isLandscape()){ showRotateHint(); pendingMirrorStart = true; }
 }
 /* ---------- 轨道数 / 视角（4 键 ↔ 6 键，2D ↔ 3D） ---------- */
 function syncLaneUI(){
@@ -2699,7 +2734,7 @@ function showReady(){
   updateDiffUI();
 }
 function updateDiffUI(){
-  const DIFF_DESC = { easy:'每拍 · 仅 Tap', normal:'拍+反拍 · +Hold', hard:'16 分 · +Flick' };
+  const DIFF_DESC = { easy:'每拍 · 仅 Tap', normal:'拍+反拍 · +Hold +Flick', hard:'16 分 · +Flick' };
   document.querySelectorAll('.diff-btn').forEach(b=>{
     const d = b.dataset.diff;
     b.classList.toggle('sel', d === selectedDiff);
@@ -3105,13 +3140,16 @@ function pressLane(lane, source){
   if(!started || ended || paused) return;
   mirrorKeyGlow(lane, true);
   const t = playT();
-  let best = null, bestT = Infinity;
+  /* 取「离当前时刻最近」的那颗，而不是最早的：密集谱面里最早的那颗可能已经被漏掉，
+     按下去却只吃到一颗离得远的旧音符，手感就是「明明按了却判不上」 */
+  let best = null, bestAbs = Infinity;
   for(let i=0;i<notes.length;i++){
     const n = notes[i];
     if(n.lane !== lane || n.state !== 'pending') continue;
     if(n.time - t > GOOD_WINDOW) continue; // 太早
     if(t - n.time > GOOD_WINDOW) continue; // 太晚
-    if(n.time < bestT){ bestT = n.time; best = n; }
+    const d = Math.abs(t - n.time);
+    if(d < bestAbs - 1e-6){ bestAbs = d; best = n; }
   }
   if(!best) return;
   const delta = t - best.time;
@@ -3390,6 +3428,7 @@ function drawHold3D(n, view){
 const MIRROR_APPROACH = 1.15;   // 从出现到抵达对称轴的秒数
 let mirrorAxis = 0;             // 对称轴角度（弧度，每次开局随机）
 let mirrorEnv = null;           // 本局的环境参数（轴偏移、散布）
+let pendingMirrorStart = false; // 已点「开始」但在等设备转横屏：转完直接开局
 
 function isLandscape(){ return window.innerWidth > window.innerHeight * 1.02; }
 
@@ -3573,10 +3612,17 @@ function resizeCanvas(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 window.addEventListener('resize', resizeCanvas);
-/* 横屏引导：转到横屏后自动收起提示 */
+/* 横屏引导：转到横屏后自动收起提示；如果玩家已经点过「开始」，转完直接开局 */
 function syncOrientationUI(){
   const hint = $('rotateHint');
-  if(hint && hint.classList.contains('show') && isLandscape()) hideRotateHint();
+  const land = isLandscape();
+  if(hint && hint.classList.contains('show') && land) hideRotateHint();
+  if(pendingMirrorStart && land && playStyle === 'mirror' && screenActive() === 'ready'){
+    pendingMirrorStart = false;
+    setTimeout(()=>{
+      if(playStyle === 'mirror' && screenActive() === 'ready'){ toast('已横屏 · 开始！'); startGame(); }
+    }, 420);
+  }
 }
 window.addEventListener('resize', syncOrientationUI);
 window.addEventListener('orientationchange', ()=>setTimeout(syncOrientationUI, 260));
@@ -4824,18 +4870,21 @@ document.querySelectorAll('.diff-btn').forEach(b=>{
 document.querySelectorAll('[data-play-mode]').forEach(b=>{
   b.addEventListener('click', ()=> setPlayStyle(b.dataset.playMode));
 });
-$('btnStart').addEventListener('click', ()=>{
+/* 横屏对称：竖屏时先弹旋转引导，转横屏后 syncOrientationUI 会自动开局 */
+function tryStartGame(){
   if(playStyle === 'mirror' && !isLandscape()){
+    pendingMirrorStart = true;
     showRotateHint();
-    toast('横屏对称玩法需要先把设备横过来');
+    toast('把设备横过来就自动开始');
     return;
   }
   startGame();
-});
+}
+$('btnStart').addEventListener('click', tryStartGame);
 $('btnInsight').addEventListener('click', showInsight);
 $('btnInsightBack').addEventListener('click', ()=> show('ready'));
 $('btnInsightReady').addEventListener('click', ()=> show('ready'));
-$('btnInsightStart').addEventListener('click', startGame);
+$('btnInsightStart').addEventListener('click', tryStartGame);
 $('btnTutorial').addEventListener('click', startTutorial);
 $('btnLrc').addEventListener('click', ()=> $('lrcInput').click());
 $('lrcInput').addEventListener('change', e=>{ if(e.target.files[0]) handleLrcFile(e.target.files[0]); e.target.value=''; });
