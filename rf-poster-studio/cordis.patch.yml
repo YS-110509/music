@@ -1,0 +1,9 @@
+# dsh-rf-poster bundle patch
+#
+# Installed through the DSH plugin manager, this row mounts the host half that
+# registers the `rf_poster` tool. It reads index.html + README.md from the
+# calling session's workspace (or an explicit appDir) and writes a 1920×1080
+# SVG poster plus an HTML preview with PNG export.
+- insert:
+    - id: rf-poster
+      name: 'dsh-rf-poster'

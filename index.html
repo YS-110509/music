@@ -53,7 +53,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#041018">
-<title>Rhythm Forge v0.4.1 · 自动谱面音游</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="mask-icon" href="icon.svg" color="#5ff2e4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rhythm Forge">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Rhythm Forge v0.4.2 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -161,10 +169,12 @@
     border-radius:7px; padding:1px 6px; line-height:1.6; letter-spacing:.3px;
     background:color-mix(in srgb, var(--lv,#5de0ff) 10%, transparent);}
   .lv-pill small{font-size:10px; font-weight:600; opacity:.82; letter-spacing:0;}
-  #hud-level{right:16px; bottom:calc(58px + env(safe-area-inset-bottom)); text-align:right;
+  /* 难度徽标：夹在 SCORE 与 ACC 之间（左上角竖排） */
+  #hud-level{top:calc(50px + env(safe-area-inset-top)); left:16px; right:auto; bottom:auto; text-align:left;
+    display:flex; align-items:baseline; gap:7px; line-height:1;
     font-size:15px; font-weight:900; letter-spacing:.5px; color:var(--lv,#5de0ff);
-    text-shadow:0 0 12px color-mix(in srgb, var(--lv,#5de0ff) 55%, transparent); opacity:.92;}
-  #hud-level small{display:block; font-size:9px; font-weight:500; letter-spacing:1.5px; color:var(--dim); text-shadow:none;}
+    text-shadow:0 0 12px color-mix(in srgb, var(--lv,#5de0ff) 55%, transparent); opacity:.95;}
+  #hud-level small{display:inline-block; font-size:9px; font-weight:600; letter-spacing:1.5px; color:var(--dim); text-shadow:none;}
   .result-lv{display:flex; justify-content:center; margin:-2px 0 8px;}
   .builtin-card{flex-wrap:nowrap; align-items:center;}
   .builtin-diffs{display:flex; gap:5px; margin-top:5px; flex-wrap:wrap;}
@@ -211,9 +221,10 @@
   #screen-game{padding:0;}
   #gameCanvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none;}
   .hud{position:absolute; pointer-events:none; z-index:5;}
-  #hud-score{top:14px; left:16px; font-size:clamp(18px,3.5vw,28px); font-weight:800;}
-  #hud-score small{display:block; font-size:11px; color:var(--dim); font-weight:400;}
-  #hud-acc{top:14px; right:16px; text-align:right; font-size:14px; color:var(--dim);}
+  #hud-score{top:14px; left:16px; display:flex; align-items:baseline; gap:8px; font-size:clamp(18px,3.5vw,28px); font-weight:800;}
+  #hud-score small{display:inline-block; font-size:10px; color:var(--dim); font-weight:400; letter-spacing:1.6px;}
+  #hud-acc{top:calc(78px + env(safe-area-inset-top)); left:16px; right:auto; text-align:left; font-size:13px; color:var(--dim);}
+  body.hide-acc #hud-acc{display:none;}
   #hud-combo{top:14px; left:50%; transform:translateX(-50%); text-align:center;}
   #hud-combo .num{font-size:clamp(26px,5vw,42px); font-weight:900; color:var(--accent);}
   #hud-combo .lbl{font-size:11px; color:var(--dim); letter-spacing:2px;}
@@ -325,6 +336,171 @@
   html[data-theme="abyss"] .slider-row input[type=range]::-moz-range-thumb{border-color:#041018;}
   html[data-theme="abyss"] #toast{background:rgba(6,30,42,.96);}
 
+  /* ============================== 霓虹主题（细化版） ============================== */
+  :root[data-theme="neon"]{
+    --bg:#07080f; --panel:#0d1122; --panel2:#141a30; --line:#2a3560;
+    --accent:#5de0ff; --accent2:#ff5da2; --good:#ffd166; --miss:#ff5da2;
+    --text:#eaf3ff; --dim:#8d9bc4;
+    --glow:rgba(93,224,255,.55);
+  }
+  html[data-theme="neon"] body{
+    background:
+      radial-gradient(900px 520px at 50% -6%, rgba(93,224,255,.16) 0%, transparent 62%),
+      radial-gradient(760px 520px at 88% 108%, rgba(255,93,162,.14) 0%, transparent 58%),
+      linear-gradient(180deg,#0a0f20 0%,#07080f 55%,#04050a 100%);
+  }
+  html[data-theme="neon"] body::after{
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:3; opacity:.16; mix-blend-mode:overlay;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.14) 0 1px, transparent 1px 3px);
+  }
+  html[data-theme="neon"] #screen-import h1{
+    background:linear-gradient(96deg,#5de0ff 0%,#9df3ff 30%,#ffffff 50%,#ff8ec4 78%,#ff5da2 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 0 26px rgba(93,224,255,.5)) drop-shadow(0 0 40px rgba(255,93,162,.28));
+    letter-spacing:.02em;
+  }
+  html[data-theme="neon"] .hero-badge{display:none;}
+  html[data-theme="neon"] .lyric.cur{
+    background:linear-gradient(92deg,#5de0ff 0%,#a7f3ff 32%,#ffffff 52%,#ffb3d6 76%,#ff5da2 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 0 14px rgba(93,224,255,.55));
+  }
+  html[data-theme="neon"] button:hover{background:#1a2240; border-color:#3d4c84;}
+  html[data-theme="neon"] button.primary{background:linear-gradient(135deg,#38c8ff,#7af6ff); color:#04202e; box-shadow:0 0 22px rgba(93,224,255,.45);}
+  html[data-theme="neon"] button.ghost{background:rgba(12,18,38,.6);}
+  html[data-theme="neon"] .home-btn{border-color:rgba(93,224,255,.34); background:linear-gradient(160deg, rgba(93,224,255,.10), rgba(255,93,162,.05));}
+  html[data-theme="neon"] .home-btn-main{border-color:rgba(93,224,255,.7); background:linear-gradient(150deg, rgba(93,224,255,.22), rgba(255,93,162,.12)); box-shadow:0 0 30px rgba(93,224,255,.18) inset;}
+  html[data-theme="neon"] .home-btn:hover{box-shadow:0 0 26px rgba(93,224,255,.30), 0 12px 36px rgba(0,0,0,.5);}
+  html[data-theme="neon"] .song-card,html[data-theme="neon"] .settings-card,html[data-theme="neon"] .ready-card,
+  html[data-theme="neon"] .editor-card,html[data-theme="neon"] .result-card,html[data-theme="neon"] .page-body .song-card{
+    box-shadow:0 0 0 1px rgba(93,224,255,.10), 0 18px 48px rgba(0,0,0,.55);
+  }
+  html[data-theme="neon"] .song-card:hover{border-color:var(--accent); background:#151d38; box-shadow:0 0 24px rgba(93,224,255,.22);}
+  html[data-theme="neon"] .diff-btn.sel{background:rgba(93,224,255,.12); box-shadow:0 0 18px rgba(93,224,255,.25);}
+  html[data-theme="neon"] .dropzone-mini{background:rgba(93,224,255,.03);}
+  html[data-theme="neon"] .dropzone-mini:hover,html[data-theme="neon"] .dropzone-mini.drag{border-color:var(--accent); background:rgba(93,224,255,.10); box-shadow:0 0 22px rgba(93,224,255,.2);}
+  html[data-theme="neon"] #analyzeBar{background:linear-gradient(90deg,#38c8ff,#ff5da2); box-shadow:0 0 18px rgba(93,224,255,.6);}
+  html[data-theme="neon"] .cal-box{background:rgba(93,224,255,.07); border-color:rgba(93,224,255,.34);}
+  html[data-theme="neon"] .cal-tap{background:linear-gradient(135deg,#38c8ff,#7af6ff); color:#04202e;}
+  html[data-theme="neon"] .slider-row input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#1a2240,#5de0ff,#ff5da2);}
+  html[data-theme="neon"] .slider-row input[type=range]::-moz-range-track{background:linear-gradient(90deg,#1a2240,#5de0ff,#ff5da2);}
+  html[data-theme="neon"] .slider-row input[type=range]::-webkit-slider-thumb{border-color:#07080f; box-shadow:0 0 14px rgba(93,224,255,.85);}
+  html[data-theme="neon"] .slider-row input[type=range]::-moz-range-thumb{border-color:#07080f; box-shadow:0 0 14px rgba(93,224,255,.85);}
+  html[data-theme="neon"] #toast{background:rgba(10,14,30,.96); border-color:rgba(93,224,255,.4);}
+  html[data-theme="neon"] #hud-combo .num{text-shadow:0 0 18px rgba(93,224,255,.75);}
+  html[data-theme="neon"] #hud-judge{text-shadow:0 0 24px currentColor;}
+  html[data-theme="neon"] .lv-pill{box-shadow:0 0 12px color-mix(in srgb, var(--lv,#5de0ff) 30%, transparent);}
+
+  /* ============================== 星空主题（梵高《星月夜》） ============================== */
+  :root[data-theme="starry"]{
+    --bg:#060a1a; --panel:#0c1732; --panel2:#122046; --line:#2b4076;
+    --accent:#ffd76e; --accent2:#9fe3ff; --good:#ffe08a; --miss:#ff8fa8;
+    --text:#f2f6ff; --dim:#9db0d8;
+    --glow:rgba(255,215,110,.5);
+  }
+  html[data-theme="starry"] body{
+    background:
+      radial-gradient(880px 560px at 50% -8%, rgba(31,72,140,.45) 0%, transparent 62%),
+      radial-gradient(700px 480px at 82% 106%, rgba(255,215,110,.10) 0%, transparent 58%),
+      linear-gradient(180deg,#0b1736 0%,#060a1a 60%,#03060f 100%);
+  }
+  html[data-theme="starry"] #screen-import h1{
+    background:linear-gradient(96deg,#9fe3ff 0%,#d8f2ff 30%,#fffbe8 52%,#ffd76e 80%,#ffb84d 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 0 24px rgba(255,215,110,.32)) drop-shadow(0 0 46px rgba(120,180,255,.22));
+  }
+  html[data-theme="starry"] .lyric.cur{
+    background:linear-gradient(92deg,#9fe3ff 0%,#fff6d0 42%,#ffe08a 70%,#ffd76e 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 0 14px rgba(255,215,110,.45));
+  }
+  html[data-theme="starry"] button:hover{background:#1a2a52; border-color:#48629c;}
+  html[data-theme="starry"] button.primary{background:linear-gradient(135deg,#ffcf5c,#fff3b0); color:#241a02; box-shadow:0 0 22px rgba(255,215,110,.4);}
+  html[data-theme="starry"] button.ghost{background:rgba(10,20,44,.55);}
+  html[data-theme="starry"] .home-btn{border-color:rgba(159,227,255,.28); background:linear-gradient(160deg, rgba(63,110,190,.18), rgba(255,215,110,.06));}
+  html[data-theme="starry"] .home-btn-main{border-color:rgba(255,215,110,.55); background:linear-gradient(150deg, rgba(255,215,110,.18), rgba(93,140,220,.16));}
+  html[data-theme="starry"] .home-btn:hover{border-color:var(--accent); box-shadow:0 0 26px rgba(255,215,110,.22), 0 12px 36px rgba(0,0,0,.5);}
+  html[data-theme="starry"] .song-card,html[data-theme="starry"] .settings-card,html[data-theme="starry"] .ready-card,
+  html[data-theme="starry"] .editor-card,html[data-theme="starry"] .result-card{box-shadow:0 0 0 1px rgba(159,227,255,.08), 0 18px 48px rgba(0,0,0,.55);}
+  html[data-theme="starry"] .song-card:hover{border-color:var(--accent); background:#13224a;}
+  html[data-theme="starry"] .diff-btn.sel{background:rgba(255,215,110,.12); box-shadow:0 0 18px rgba(255,215,110,.22);}
+  html[data-theme="starry"] .dropzone-mini{background:rgba(255,215,110,.03);}
+  html[data-theme="starry"] .dropzone-mini:hover,html[data-theme="starry"] .dropzone-mini.drag{border-color:var(--accent); background:rgba(255,215,110,.09);}
+  html[data-theme="starry"] #analyzeBar{background:linear-gradient(90deg,#ffcf5c,#9fe3ff); box-shadow:0 0 18px rgba(255,215,110,.45);}
+  html[data-theme="starry"] .cal-box{background:rgba(255,215,110,.06); border-color:rgba(255,215,110,.28);}
+  html[data-theme="starry"] .cal-tap{background:linear-gradient(135deg,#ffcf5c,#fff3b0); color:#241a02;}
+  html[data-theme="starry"] .slider-row input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#1a2c5c,#ffd76e,#9fe3ff);}
+  html[data-theme="starry"] .slider-row input[type=range]::-moz-range-track{background:linear-gradient(90deg,#1a2c5c,#ffd76e,#9fe3ff);}
+  html[data-theme="starry"] .slider-row input[type=range]::-webkit-slider-thumb{border-color:#060a1a; box-shadow:0 0 14px rgba(255,215,110,.8);}
+  html[data-theme="starry"] .slider-row input[type=range]::-moz-range-thumb{border-color:#060a1a; box-shadow:0 0 14px rgba(255,215,110,.8);}
+  html[data-theme="starry"] #toast{background:rgba(8,14,32,.96); border-color:rgba(255,215,110,.34);}
+  html[data-theme="starry"] #hud-combo .num{text-shadow:0 0 18px rgba(255,215,110,.7);}
+  html[data-theme="starry"] .lv-pill{box-shadow:0 0 12px color-mix(in srgb, var(--lv,#ffd76e) 26%, transparent);}
+  html[data-theme="starry"] #heroCanvas{filter:saturate(1.08);}
+  #themeHint b{color:var(--accent);}
+
+  /* ============================== 启动加载页 / 旋转提示 ============================== */
+  #boot{position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    background:radial-gradient(900px 620px at 50% 18%, #0b4256 0%, #041018 62%, #01070b 100%);
+    color:var(--text); transition:opacity .5s ease, visibility .5s; }
+  #boot.out{opacity:0; visibility:hidden;}
+  #boot .boot-glow{position:absolute; width:min(62vw,420px); aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle, rgba(95,242,228,.22) 0%, rgba(95,242,228,0) 68%); filter:blur(6px);
+    animation:bootPulse 2.6s ease-in-out infinite;}
+  #boot .boot-icon{width:84px; height:84px; border-radius:22px; position:relative; z-index:1;
+    box-shadow:0 18px 44px rgba(0,0,0,.5), 0 0 0 1px rgba(95,242,228,.28); animation:bootFloat 2.8s ease-in-out infinite;}
+  #boot .boot-title{position:relative; z-index:1; font-size:26px; font-weight:800; letter-spacing:.06em;
+    background:linear-gradient(96deg,#5ff2e4,#bffcff 40%,#ffe9a8); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  #boot .boot-sub{position:relative; z-index:1; font-size:11px; letter-spacing:.32em; color:var(--accent); opacity:.66;}
+  #boot .boot-bar{position:relative; z-index:1; margin-top:18px; width:min(220px,52vw); height:4px; border-radius:99px; overflow:hidden; background:rgba(95,242,228,.16);}
+  #boot .boot-bar i{display:block; width:42%; height:100%; border-radius:99px; background:linear-gradient(90deg,#2fd3c8,#bffcff);
+    animation:bootSlide 1.35s cubic-bezier(.5,0,.5,1) infinite;}
+  #boot .boot-note{position:relative; z-index:1; font-size:11.5px; color:var(--dim); margin-top:2px;}
+  @keyframes bootPulse{0%,100%{transform:scale(.92); opacity:.55;} 50%{transform:scale(1.06); opacity:1;}}
+  @keyframes bootFloat{0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);}}
+  @keyframes bootSlide{0%{transform:translateX(-110%);} 100%{transform:translateX(260%);}}
+  html[data-theme="neon"] #boot{background:radial-gradient(900px 620px at 50% 16%, #1a2450 0%, #07080f 64%, #030408 100%);}
+  html[data-theme="starry"] #boot{background:radial-gradient(900px 640px at 50% 14%, #1b3a6b 0%, #0a1430 62%, #050914 100%);}
+
+  /* 旋转提示（横屏对称玩法） */
+  #rotateHint,#rotateBack{position:fixed; inset:0; z-index:9000; display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    background:rgba(3,10,16,.94); backdrop-filter:blur(6px); color:var(--text); text-align:center; padding:24px;}
+  #rotateHint.show,#rotateBack.show{display:flex; animation:rotIn .3s ease both;}
+  #rotateHint.out,#rotateBack.out{animation:rotOut .42s ease both;}
+  @keyframes rotIn{from{opacity:0;} to{opacity:1;}}
+  @keyframes rotOut{from{opacity:1;} to{opacity:0;}}
+  .rot-phone{position:relative; width:56px; height:92px; border:2.5px solid var(--accent); border-radius:12px; margin-bottom:12px;
+    animation:rotPhone 1.5s ease-in-out infinite; box-shadow:0 0 26px rgba(95,242,228,.28);}
+  .rot-phone span{position:absolute; left:50%; bottom:7px; transform:translateX(-50%); width:16px; height:3px; border-radius:2px; background:var(--accent); opacity:.7;}
+  .rot-phone.back{animation:rotPhoneBack 1.2s ease-in-out infinite;}
+  @keyframes rotPhone{0%{transform:rotate(0deg);} 55%,100%{transform:rotate(-90deg);}}
+  @keyframes rotPhoneBack{0%{transform:rotate(-90deg);} 60%,100%{transform:rotate(0deg);}}
+  .rot-title{font-size:18px; font-weight:800; letter-spacing:.04em;}
+  .rot-sub{font-size:12px; color:var(--dim); max-width:320px; line-height:1.7;}
+
+  /* ================= 横屏对称玩法（mirror） ================= */
+  body.mirror-mode #screen-game{background:#03080d;}
+  body.mirror-mode .hud{font-size:13px;}
+  body.mirror-mode #hud-score{left:calc(18px + env(safe-area-inset-left));}
+  body.mirror-mode #hud-combo{top:calc(12px + env(safe-area-inset-top));}
+  body.mirror-mode #hud-acc{top:calc(64px + env(safe-area-inset-top)); left:calc(18px + env(safe-area-inset-left));}
+  body.mirror-mode #hud-level{top:calc(16px + env(safe-area-inset-top)); left:auto; right:calc(104px + env(safe-area-inset-right)); text-align:right; align-items:flex-end; font-size:12px;}
+  body.mirror-mode #footer{display:none;}
+  body.mirror-mode #hud-judge{top:22%;}
+  body.mirror-mode #lyrics, body.mirror-mode #lyric-prev, body.mirror-mode #lyric-cur,
+  body.mirror-mode #lyric-next, body.mirror-mode #tutorial-banner{display:none !important;}
+  #mirrorKeys{position:absolute; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom));
+    display:none; gap:7px; z-index:6;}
+  body.mirror-mode #mirrorKeys{display:flex;}
+  #mirrorKeys span{min-width:38px; padding:6px 9px; text-align:center; border-radius:9px; border:1px solid var(--line);
+    background:rgba(6,16,26,.6); color:var(--dim); font-size:12.5px; letter-spacing:.04em;}
+  #mirrorKeys span.on{color:#04121a; background:var(--accent); border-color:var(--accent); box-shadow:0 0 18px rgba(95,242,228,.5);}
+  #mirrorTip{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; color:var(--text);
+    pointer-events:none; z-index:4; opacity:0; transition:opacity .3s;}
+  #mirrorTip.show{opacity:.9;}
+  #mirrorTip b{display:block; font-size:20px; letter-spacing:.1em; color:var(--accent); margin-bottom:6px;}
+  #mirrorTip small{font-size:12px; color:var(--dim); letter-spacing:.06em;}
+
   /* 首页 Hero */
   #heroCanvas{position:fixed; inset:0; width:100%; height:100%; display:block; z-index:0; pointer-events:none;}
   #screen-import{overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
@@ -427,12 +603,12 @@
   #countdown b.go{font-size:clamp(54px,14vw,108px); letter-spacing:10px; color:var(--accent);}
 
   /* 设置页扩展 */
-  .setting-block + .setting-block,.setting-block + .cal-box{margin-top:14px;}
+  .setting-block + .setting-block,.setting-block + .cal-box,.cal-box + .setting-block{margin-top:14px;}
   .theme-row{display:flex; gap:8px; margin-top:10px;}
   .theme-btn{flex:1; padding:10px 8px; font-size:13px; border-radius:10px;}
   .theme-btn.sel{border-color:var(--accent); color:var(--accent); background:rgba(95,242,228,.08);}
   .switch-row{display:flex; align-items:center; justify-content:space-between; gap:14px;}
-  .switch{position:relative; width:52px; height:30px; border-radius:15px; background:var(--line); cursor:pointer; transition:background .2s; border:none; padding:0; flex-shrink:0;}
+  .switch{position:relative; width:52px; height:30px; min-height:0; min-width:0; border-radius:15px; background:var(--line); cursor:pointer; transition:background .2s; border:none; padding:0; flex-shrink:0; box-sizing:border-box; line-height:1;}
   .switch::after{content:''; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#dfe9f5; transition:transform .2s, background .2s;}
   .switch.on{background:var(--accent);}
   .switch.on::after{transform:translateX(22px); background:#04202e;}
@@ -476,10 +652,8 @@
   /* 安全区 + 手机 HUD */
   #hud-score{top:calc(14px + env(safe-area-inset-top)); left:calc(16px + env(safe-area-inset-left));}
   #hud-combo{top:calc(14px + env(safe-area-inset-top));}
-  #hud-acc{top:14px; right:16px; text-align:right; font-size:14px; color:var(--dim);}
-  @media (max-width:720px){
-    #hud-acc{top:calc(60px + env(safe-area-inset-top)); left:calc(18px + env(safe-area-inset-left)); right:auto; text-align:left; font-size:12px;}
-  }
+  #hud-level{top:calc(52px + env(safe-area-inset-top)); left:calc(16px + env(safe-area-inset-left));}
+  #hud-acc{top:calc(78px + env(safe-area-inset-top)); left:calc(16px + env(safe-area-inset-left)); right:auto; text-align:left; font-size:12.5px;}
   .game-ctrl{top:calc(12px + env(safe-area-inset-top)); right:calc(16px + env(safe-area-inset-right));}
   #lyrics{bottom:calc(5.5% + env(safe-area-inset-bottom));}
   #footer{bottom:calc(10px + env(safe-area-inset-bottom)) !important;}
@@ -559,6 +733,28 @@
 </head>
 <body>
 
+<!-- 启动加载页 -->
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-glow"></div>
+  <img class="boot-icon" src="icon-192.png" alt="" onerror="this.style.display='none'">
+  <div class="boot-title">Rhythm Forge</div>
+  <div class="boot-sub">深海鲸歌 · Deep Sea Whale Song</div>
+  <div class="boot-bar"><i></i></div>
+  <div class="boot-note" id="bootNote">正在载入曲库…</div>
+</div>
+
+<!-- 横屏对称玩法：请旋转设备 -->
+<div id="rotateHint" aria-hidden="true">
+  <div class="rot-phone"><span></span></div>
+  <div class="rot-title">请把设备横过来</div>
+  <div class="rot-sub">横屏 · 对称判定 · 让两块音符在隐藏的对称轴上重合</div>
+</div>
+<div id="rotateBack" aria-hidden="true">
+  <div class="rot-phone back"><span></span></div>
+  <div class="rot-title">转回竖屏</div>
+  <div class="rot-sub">正在为你整理结算…</div>
+</div>
+
 <!-- 首页（简化版） -->
 <div id="screen-import" class="screen active home-screen">
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
@@ -585,7 +781,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.1</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.2</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -710,8 +906,9 @@
     <div class="mode-row">
       <span class="mode-row-label">演奏方式</span>
       <div class="mode-btns">
-        <button class="mode-btn sel" data-play-mode="normal">普通模式</button>
+        <button class="mode-btn" data-play-mode="normal">普通模式</button>
         <button class="mode-btn" data-play-mode="demo">演示模式</button>
+        <button class="mode-btn" data-play-mode="mirror">横屏对称</button>
       </div>
     </div>
     <div class="mode-hint" id="modeHint">自己演奏 · 按判定计分</div>
@@ -771,12 +968,14 @@
 <div id="screen-game" class="screen">
   <canvas id="gameCanvas"></canvas>
   <div id="countdown"><b id="countdownNum">3</b></div>
+<div id="mirrorKeys"></div>
   <div class="hud" id="hud-score">0<small>SCORE</small></div>
   <div class="hud" id="hud-acc">ACC 100.0%</div>
   <div class="hud" id="hud-combo"><div class="num" id="comboNum">0</div><div class="lbl">COMBO</div></div>
   <div class="hud" id="hud-level">--<small>难度</small></div>
   <div class="hud" id="hud-judge"></div>
   <div class="hud" id="tutorial-banner" style="top:15%;left:50%;transform:translateX(-50%);text-align:center;font-size:clamp(13px,2.8vw,19px);color:var(--accent);text-shadow:0 0 14px rgba(93,224,255,.55);width:94vw;"></div>
+<div id="mirrorTip"><b>横屏 · 对称</b><small>看不到判定线？两个光块重合的瞬间按下对应轨道键</small></div>
   <div class="hud" id="lyrics" style="display:none;">
     <div id="lyric-prev" class="lyric prev"></div>
     <div id="lyric-cur" class="lyric cur"></div>
@@ -889,26 +1088,38 @@
       <div class="theme-row">
         <button class="theme-btn sel" data-theme-btn="abyss">🌊 深海鲸歌</button>
         <button class="theme-btn" data-theme-btn="neon">🌃 霓虹</button>
+        <button class="theme-btn" data-theme-btn="starry">🌌 星空</button>
       </div>
+      <p class="setting-hint" id="themeHint">星空主题参考梵高《星月夜》，画面更浓、粒子更多，<b>低性能设备请慎选</b>。</p>
     </div>
 
     <div class="setting-block">
       <div class="switch-row">
         <div>
           <div class="setting-name">命中震动</div>
-          <p class="setting-hint" style="margin:4px 0 0;">手机触感反馈，仅移动端生效</p>
+          <p class="setting-hint" style="margin:4px 0 0;">手机触感反馈，仅移动端生效 · 开启时会震一下确认</p>
         </div>
         <button class="switch on" id="hapticToggle" aria-label="命中震动" aria-pressed="true"></button>
       </div>
     </div>
 
     <div class="setting-block">
+      <div class="switch-row">
+        <div>
+          <div class="setting-name">显示 ACC 率</div>
+          <p class="setting-hint" style="margin:4px 0 0;">游玩时在 SCORE 与难度下方显示实时准确率</p>
+        </div>
+        <button class="switch on" id="accToggle" aria-label="显示准确率" aria-pressed="true"></button>
+      </div>
+    </div>
+
+    <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.1</span>
+        <span class="setting-val" id="aboutVersion">v0.4.2</span>
       </div>
       <p class="setting-hint">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
-        版本号规则：每次更新第三位 +1（当前 <span id="aboutVersionInline">v0.4.1</span>，构建于 <span id="aboutBuild">2026-12-05</span>）</p>
+        版本号规则：每次更新第三位 +1（当前 <span id="aboutVersionInline">v0.4.2</span>，构建于 <span id="aboutBuild">2026-12-06</span>）</p>
     </div>
 
     <div class="start-row" style="margin-top:20px;">
@@ -958,7 +1169,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.1</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.2</b></span></div>
     </div>
   </div>
 </div>
@@ -995,7 +1206,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 /* ============================== 版本 ============================== */
 /* 版本号规则：每次更新第三位 +1（v0.4.0 → v0.4.1 → v0.4.2 …）。
    改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.1';
+const RF_VERSION = 'v0.4.2';
 const RF_BUILD   = '2026-12-05';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -1030,6 +1241,7 @@ const MUSIC_VOL_KEY = 'rhythmforge_music_vol';
 const SFX_VOL_KEY = 'rhythmforge_sfx_vol';
 const SPEED_KEY = 'rhythmforge_speed';
 const HAPTIC_KEY = 'rhythmforge_haptic';
+const ACC_KEY = 'rhythmforge_show_acc';
 const LANES_KEY = 'rhythmforge_lanes';
 const VIEW_KEY = 'rhythmforge_view';
 const HSCORE_KEY = 'rhythmforge_hs_';   // 旧版每曲最高分（保留兼容）
@@ -1057,10 +1269,23 @@ const THEMES = {
     perfect:'#5de0ff', perfectPlus:'#ffffff', good:'#ffd166', miss:'#ff5da2',
     combo:'#5de0ff', comboHot:'#ffd166',
     rays:'rgba(93,224,255,'
+  },
+  /* 星空：梵高《星月夜》配色，深蓝夜空 + 漩涡 + 暖黄星月 */
+  starry: {
+    bg:'#0a1430', bgTop:'#16295c', bgBottom:'#060a1a',
+    laneA:'rgba(255,236,168,.035)', laneB:'rgba(255,236,168,.075)',
+    laneLine:'rgba(198,220,255,.20)',
+    judge:'#ffd76e', judgeGlow:'rgba(255,215,110,',
+    tap:'#ffe9a8', hold:'#9fe3ff', flick:'#ffb3c7',
+    particles:['#ffd76e','#fff3c4','#9fe3ff','#c9b6ff'],
+    perfect:'#ffe08a', perfectPlus:'#fffbe8', good:'#9fe3ff', miss:'#ff8fa8',
+    combo:'#ffd76e', comboHot:'#fff3c4',
+    rays:'rgba(255,215,110,'
   }
 };
 let uiTheme = 'abyss', theme = THEMES.abyss;
-let musicVol = 0.9, sfxVol = 0.45, noteSpeedMul = 1, hapticOn = true;
+let musicVol = 0.9, sfxVol = 0.45, noteSpeedMul = 1, hapticOn = true, showAcc = true;
+let playMode = 'normal';            // 'normal' | 'demo' | 'mirror'（横屏对称）
 let laneCount = 4;                 // 4 | 6
 let viewMode = '2d';              // '2d' | '3d'
 
@@ -1139,7 +1364,7 @@ function pageBack(){
 function loadPrefs(){
   try{
     const t = localStorage.getItem(THEME_KEY);
-    if(t === 'abyss' || t === 'neon') uiTheme = t;
+    if(t === 'abyss' || t === 'neon' || t === 'starry') uiTheme = t;
     const mv = parseFloat(localStorage.getItem(MUSIC_VOL_KEY));
     if(isFinite(mv)) musicVol = Math.max(0, Math.min(1, mv));
     const sv = parseFloat(localStorage.getItem(SFX_VOL_KEY));
@@ -1148,6 +1373,8 @@ function loadPrefs(){
     if(isFinite(sp)) noteSpeedMul = Math.max(0.7, Math.min(1.6, sp));
     const h = localStorage.getItem(HAPTIC_KEY);
     if(h === '0' || h === '1') hapticOn = (h === '1');
+    const sa = localStorage.getItem(ACC_KEY);
+    if(sa === '0' || sa === '1') showAcc = (sa === '1');
     const ln = parseInt(localStorage.getItem(LANES_KEY), 10);
     if(ln === 4 || ln === 6) laneCount = ln;
     const vw = localStorage.getItem(VIEW_KEY);
@@ -1162,18 +1389,28 @@ function savePrefs(){
     localStorage.setItem(SFX_VOL_KEY, String(sfxVol));
     localStorage.setItem(SPEED_KEY, String(noteSpeedMul));
     localStorage.setItem(HAPTIC_KEY, hapticOn ? '1' : '0');
+    localStorage.setItem(ACC_KEY, showAcc ? '1' : '0');
     localStorage.setItem(LANES_KEY, String(laneCount));
     localStorage.setItem(VIEW_KEY, viewMode);
   }catch(e){}
 }
 function applyTheme(name){
-  uiTheme = (name === 'neon') ? 'neon' : 'abyss';
+  uiTheme = (name === 'neon' || name === 'starry') ? name : 'abyss';
   theme = THEMES[uiTheme];
   document.documentElement.dataset.theme = uiTheme;
   TAP_COLOR = theme.tap; HOLD_COLOR = theme.hold; FLICK_COLOR = theme.flick;
   document.querySelectorAll('[data-theme-btn]').forEach(b=>{
     b.classList.toggle('sel', b.dataset.themeBtn === uiTheme);
   });
+  const hint = $('themeHint');
+  if(hint){
+    hint.innerHTML = uiTheme === 'starry'
+      ? '参考梵高《星月夜》的夜空与漩涡，画面更浓、粒子更多，<b>低性能设备请慎选</b>。'
+      : uiTheme === 'neon'
+      ? '赛博霓虹：加粗描边、扫描线与青粉双色光晕，舞台感更强。'
+      : '深海鲸歌：默认主题，冷色海水与鲸歌光斑，性能最轻。';
+  }
+  starryDirty = true;
   savePrefs();
   if(screenActive() === 'game') updateHUD();
   if(screenActive() === 'insight') renderInsight();
@@ -1198,6 +1435,18 @@ function applySpeed(){
 function syncHaptic(){
   const b = $('hapticToggle');
   if(b){ b.classList.toggle('on', hapticOn); b.setAttribute('aria-pressed', hapticOn ? 'true' : 'false'); }
+}
+function syncShowAcc(){
+  const b = $('accToggle');
+  if(b){ b.classList.toggle('on', showAcc); b.setAttribute('aria-pressed', showAcc ? 'true' : 'false'); }
+  document.body.classList.toggle('hide-acc', !showAcc);
+}
+function vibrate(ms){
+  if(!hapticOn) return false;
+  try{
+    if(navigator.vibrate){ navigator.vibrate(ms); return true; }
+  }catch(e){}
+  return false;
 }
 
 /* ============================== 难度等级（1–14） ==============================
@@ -1501,9 +1750,9 @@ function buildWorker(){
 'var ANALYSIS_SR=22050, FFT_SIZE=1024, HOP=512;\n' +
 'var HOP_SEC=HOP/ANALYSIS_SR;\n' +
 'var DIFF={\n' +
-'  easy:{subdiv:1,holdProb:0.0,flick:false,minGap:0.46,fillProb:0,chordProb:0},\n' +
-'  normal:{subdiv:2,holdProb:0.46,flick:false,minGap:0.16,fillProb:0.24,chordProb:0.22},\n' +
-'  hard:{subdiv:4,holdProb:0.48,flick:true,minGap:0.085,fillProb:0.82,chordProb:0.34}\n' +
+'  easy:{subdiv:1,holdProb:0.16,flick:false,minGap:0.40,fillProb:0.16,chordProb:0.06},\n' +
+'  normal:{subdiv:2,holdProb:0.46,flick:false,minGap:0.13,fillProb:0.34,chordProb:0.26},\n' +
+'  hard:{subdiv:4,holdProb:0.52,flick:true,minGap:0.062,fillProb:0.96,chordProb:0.50}\n' +
 '};\n' +
 'var __rngState=1;\n' +
 'function seedRng(s){__rngState=(s>>>0)||1;}\n' +
@@ -2144,8 +2393,9 @@ function renderLibrarySongs(){
     card.className = 'song-card lib-card';
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
-    const cover = s.coverData
-      ? '<img class="card-cover" src="'+escapeHtml(s.coverData)+'" alt="">'
+    const coverSrc = s.coverData || s.coverUrl || '';
+    const cover = coverSrc
+      ? '<img class="card-cover" loading="lazy" src="'+escapeHtml(coverSrc)+'" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'card-cover lib-cover\',textContent:\'♪\'}))">'
       : '<div class="card-cover lib-cover">♪</div>';
     const li = libSongLevel(s);
     const bits = [];
@@ -2219,6 +2469,11 @@ async function loadLibrarySong(id){
       const img = new Image();
       img.onload = ()=>{ coverImage = img; };
       img.src = rec.coverData;
+    } else if(rec.coverUrl){
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = ()=>{ coverImage = img; };
+      img.src = rec.coverUrl;
     }
     currentLibraryId = id;
     currentBuiltinIndex = -1;
@@ -2266,6 +2521,7 @@ async function persistImportedSong(info){
     mood: snapshot.meta.mood,
     lrcRaw: snapshot.lrcRaw,
     coverData: snapshot.coverData,
+    coverUrl: info.coverUrl || '',
     notesCount: snapshot.charts.normal.notes.length,
     selectedDiff: snapshot.selectedDiff,
     source: info.source || 'local',
@@ -2354,14 +2610,25 @@ function syncPlayStyleUI(){
     b.classList.toggle('sel', b.dataset.playMode === playStyle);
   });
   const hint = $('modeHint');
-  if(hint) hint.textContent = playStyle === 'demo' ? '全曲自动 AP+ · 不记录最高分' : '自己演奏 · 按判定计分';
-  const label = playStyle === 'demo' ? '▶ 开始演示' : ((pendingChallenge && currentBuiltinIndex >= 0) ? '▶ 开始挑战' : '▶ 开始游戏');
+  if(hint){
+    hint.textContent = playStyle === 'demo'
+      ? '全曲自动 AP+ · 不记录最高分'
+      : (playStyle === 'mirror'
+        ? '横屏 · 无判定线 · 两个对称音符重合时按下对应按键'
+        : '自己演奏 · 按判定计分');
+  }
+  const label = playStyle === 'demo' ? '▶ 开始演示'
+    : (playStyle === 'mirror' ? '▶ 横屏开始'
+      : ((pendingChallenge && currentBuiltinIndex >= 0) ? '▶ 开始挑战' : '▶ 开始游戏'));
   if($('btnStart')) $('btnStart').textContent = label;
   if($('btnInsightStart')) $('btnInsightStart').textContent = label;
 }
 function setPlayStyle(style){
-  playStyle = style === 'demo' ? 'demo' : 'normal';
+  playStyle = (style === 'demo' || style === 'mirror') ? style : 'normal';
+  playMode = playStyle;
+  document.body.classList.toggle('mirror-mode', playStyle === 'mirror');
   syncPlayStyleUI();
+  if(playStyle === 'mirror' && !isLandscape()) showRotateHint();
 }
 /* ---------- 轨道数 / 视角（4 键 ↔ 6 键，2D ↔ 3D） ---------- */
 function syncLaneUI(){
@@ -2716,6 +2983,15 @@ function startGame(){
   notes = chart.notes.map(n => ({time:n.time, lane:n.lane, type:n.type, duration:n.duration||0,
     end:n.end||n.time, state:'pending', judged:false, grade:null, headGrade:null}));
   notes.sort((a,b)=>a.time-b.time);
+  /* 横屏对称玩法：把谱面转成「对称对」，并清掉 3D 视角依赖 */
+  mirrorEnv = null;
+  window.__mirrorBackDone = false;
+  if(playStyle === 'mirror'){
+    mirrorPrepare();
+    mirrorKeysBuild();
+    $('mirrorTip').classList.add('show');
+    setTimeout(()=>{ const t=$('mirrorTip'); if(t) t.classList.remove('show'); }, 2200);
+  }
   score = 0; combo = 0; maxCombo = 0;
   counts = {perfectPlus:0, perfect:0, good:0, miss:0};
   mode = 'song';
@@ -2827,6 +3103,7 @@ function finalizeNote(note, grade){
 function pressLane(lane, source){
   if(demoRun) return;
   if(!started || ended || paused) return;
+  mirrorKeyGlow(lane, true);
   const t = playT();
   let best = null, bestT = Infinity;
   for(let i=0;i<notes.length;i++){
@@ -2862,6 +3139,7 @@ function pressLane(lane, source){
 }
 function releaseLane(lane){
   if(demoRun) return;
+  mirrorKeyGlow(lane, false);
   const hold = activeHold[lane];
   if(hold){
     activeHold[lane] = null; holdFill[lane] = 0;
@@ -2915,14 +3193,21 @@ function updateMisses(){
 function spawnFeedback(lane, grade, type){
   const pf = playfield();
   const laneX = pf.x + lane * pf.lane + pf.lane/2;
-  const y = judgeY() - 30;
+  let y = judgeY() - 30;
+  /* 横屏对称：命中特效落在看不见的对称轴上（玩家心里知道「这里对上了」） */
+  let px = laneX;
+  if(playStyle === 'mirror' && mirrorEnv){
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    px = W/2 + Math.sin(mirrorAxis * 2.3) * W * 0.035;
+    y = H/2;
+  }
   const color = grade==='perfectPlus' ? theme.perfectPlus : grade==='perfect' ? theme.perfect : grade==='good' ? theme.good : theme.miss;
   const txt = grade==='perfectPlus' ? 'PERFECT+' : grade.toUpperCase();
   flashJudge(txt, color, grade==='perfectPlus' ? 760 : 520);
   const n = grade==='miss' ? 4 : grade==='perfectPlus' ? 20 : 14;
   for(let i=0;i<n;i++){
     const a = Math.random()*Math.PI*2, sp = 120 + Math.random()*260;
-    particles.push({x:laneX, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 120,
+    particles.push({x:px, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 120,
       life:0.5, ttl:0.5, color, size:2+Math.random()*4});
   }
 }
@@ -3001,44 +3286,79 @@ function drawHold3D(n, view){
   const lH = view.laneEdge(n.lane, uH) + wH * 0.14, rH = view.laneEdge(n.lane, uH) + wH * 0.86;
   const lT = view.laneEdge(n.lane, uT) + wT * 0.14, rT = view.laneEdge(n.lane, uT) + wT * 0.86;
   const yH = view.yAt(n.time), yT = view.yAt(n.end || n.time);
-  // —— 判定线以上：梯形身体 + 白色进度子梯形 ——
-  if(yT < jy - 1 || yH < jy - 1){
-    const yHb = Math.min(yH, jy), yTb = Math.min(yT, jy);
+
+  /* 身体在屏幕上的可见区间：顶部 (尾) —— 底部 (头/判定线) */
+  const yHeadClipped = Math.min(yH, jy);
+  const yBodyTop = yT;                       // 尾部可能已经飞出屏幕上方（负数），保持真实值
+  const bodyH = Math.max(0.001, yHeadClipped - yBodyTop);
+
+  /* 1) 身体：沿屏幕方向做一次线性渐变（不再用透视映射来推动进度条） */
+  if(bodyH > 0.5){
     ctx.beginPath();
-    ctx.moveTo(lH, yHb); ctx.lineTo(rH, yHb); ctx.lineTo(rT, yTb); ctx.lineTo(lT, yTb);
+    ctx.moveTo(lH, yHeadClipped); ctx.lineTo(rH, yHeadClipped);
+    ctx.lineTo(rT, yBodyTop); ctx.lineTo(lT, yBodyTop);
     ctx.closePath();
-    /* 半透明底 + 按住时更亮 */
-    ctx.fillStyle = active ? col : col + '55';
+    const bodyGrad = ctx.createLinearGradient(0, yBodyTop, 0, yHeadClipped);
+    if(active){
+      bodyGrad.addColorStop(0, 'rgba(93,255,155,.30)');
+      bodyGrad.addColorStop(.62, 'rgba(93,255,155,.72)');
+      bodyGrad.addColorStop(1, 'rgba(160,255,200,.95)');
+    } else {
+      bodyGrad.addColorStop(0, 'rgba(93,255,155,.10)');
+      bodyGrad.addColorStop(1, 'rgba(93,255,155,.42)');
+    }
+    ctx.fillStyle = bodyGrad;
     ctx.fill();
+
+    /* 2) 已消耗部分：屏幕空间线性推进（修正原先「先快后慢」） */
     if(active){
       const frac = Math.min(1, holdFill[n.lane] || 0);
-      if(frac > 0.01){
-        const uP = uH + (uT - uH) * frac, wP = view.laneW(uP);
-        const lP = view.laneEdge(n.lane, uP) + wP * 0.14, rP = view.laneEdge(n.lane, uP) + wP * 0.86;
-        const yP = Math.min(view.yAt(n.time + (n.duration || 0) * frac), jy);
+      if(frac > 0.004){
+        const yP = yHeadClipped - bodyH * frac;      // 从判定线往上，均匀推进
+        ctx.save();
         ctx.beginPath();
-        ctx.moveTo(lH, yHb); ctx.lineTo(rH, yHb); ctx.lineTo(rP, yP); ctx.lineTo(lP, yP);
+        ctx.moveTo(lH, yHeadClipped); ctx.lineTo(rH, yHeadClipped);
+        ctx.lineTo(rT, yP); ctx.lineTo(lT, yP);
         ctx.closePath();
-        ctx.fillStyle = 'rgba(255,255,255,.6)';
+        const fillGrad = ctx.createLinearGradient(0, yP, 0, yHeadClipped);
+        fillGrad.addColorStop(0, 'rgba(236,255,248,.10)');
+        fillGrad.addColorStop(.55, 'rgba(236,255,248,.34)');
+        fillGrad.addColorStop(1, 'rgba(255,255,255,.62)');
+        ctx.fillStyle = fillGrad;
         ctx.fill();
+        /* 推进边缘的一抹柔光，避免生硬的白色横切 */
+        const edgeY = Math.max(yP, TOP_Y - 40);
+        const lg = ctx.createLinearGradient(0, edgeY - 10, 0, edgeY + 10);
+        lg.addColorStop(0, 'rgba(255,255,255,0)');
+        lg.addColorStop(.5, 'rgba(255,255,255,.42)');
+        lg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = lg;
+        ctx.fillRect(Math.min(lH, lT) - 2, edgeY - 10, Math.abs(rH - lH) + 4, 20);
+        ctx.restore();
       }
     }
-    /* 头 / 尾块 */
+
+    /* 3) 头 / 尾块 */
     const hH = Math.max(8, wH * 0.34), hT = Math.max(6, wT * 0.26);
-    if(yH >= TOP_Y - 6 && yH <= jy + hH){
+    if(yH >= -40 && yH <= jy + hH){
+      const a = yH < TOP_Y ? Math.max(0, (yH + 40) / (TOP_Y + 40)) : 1;
       ctx.save();
+      ctx.globalAlpha = a;
       ctx.fillStyle = col;
       if(active){ ctx.shadowColor = col; ctx.shadowBlur = 18; }
       roundRect(lH, Math.min(yH, jy) - hH / 2, rH - lH, hH, hH * 0.3); ctx.fill();
       ctx.restore();
     }
-    if(yT >= TOP_Y - 6 && yT <= jy + hT){
-      ctx.globalAlpha = .9; ctx.fillStyle = col;
+    if(yT >= -40 && yT <= jy + hT){
+      const a = yT < TOP_Y ? Math.max(0, (yT + 40) / (TOP_Y + 40)) : 1;
+      ctx.save();
+      ctx.globalAlpha = .9 * a; ctx.fillStyle = col;
       roundRect(lT, Math.min(yT, jy) - hT / 2, rT - lT, hT, hT * 0.3); ctx.fill();
-      ctx.globalAlpha = 1;
+      ctx.restore();
     }
   }
-  // —— 判定线以下：按住拖尾（表明正在被按住 / 消耗进度） ——
+
+  /* 4) 判定线以下：按住拖尾 + 呼吸光带（保持原样） */
   if(n.time <= tNow + 0.001){
     const lx = pf.x + n.lane * pf.lane + pf.lane * 0.14, bw = pf.lane * 0.72;
     const len = Math.max(0, H - jy - 6);
@@ -3055,7 +3375,6 @@ function drawHold3D(n, view){
       roundRect(lx, jy, bw, len * frac, 8); ctx.fill();
     }
     if(active){
-      /* 判定线上的「按住中」光带，呼吸提示 HOLD 仍在生效 */
       const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 110);
       ctx.save();
       ctx.shadowColor = col; ctx.shadowBlur = 14 + 12 * pulse;
@@ -3067,6 +3386,186 @@ function drawHold3D(n, view){
     }
   }
 }
+/* ============================== 横屏对称玩法（Mirror） ============================== */
+const MIRROR_APPROACH = 1.15;   // 从出现到抵达对称轴的秒数
+let mirrorAxis = 0;             // 对称轴角度（弧度，每次开局随机）
+let mirrorEnv = null;           // 本局的环境参数（轴偏移、散布）
+
+function isLandscape(){ return window.innerWidth > window.innerHeight * 1.02; }
+
+function showRotateHint(){
+  const el = $('rotateHint');
+  if(!el) return;
+  el.classList.remove('out'); el.classList.add('show');
+}
+function hideRotateHint(){
+  const el = $('rotateHint');
+  if(!el) return;
+  el.classList.add('out');
+  setTimeout(()=>{ el.classList.remove('show','out'); }, 420);
+}
+/* 结算 / 暂停前，用一段柔和动画提醒转回竖屏 */
+function mirrorRotateBack(after){
+  const el = $('rotateBack');
+  if(!el || !document.body.classList.contains('mirror-mode')){ after && after(); return; }
+  el.classList.remove('out'); el.classList.add('show');
+  setTimeout(()=>{
+    el.classList.add('out');
+    setTimeout(()=>{
+      el.classList.remove('show','out');
+      document.body.classList.remove('mirror-mode');
+      after && after();
+    }, 420);
+  }, 900);
+}
+
+function mirrorKeysBuild(){
+  const box = $('mirrorKeys');
+  if(!box) return;
+  box.innerHTML = '';
+  (LANE_KEY_LABELS[laneCount] || []).forEach((k, i)=>{
+    const s = document.createElement('span');
+    s.textContent = k;
+    s.dataset.lane = i;
+    box.appendChild(s);
+  });
+}
+function mirrorKeyGlow(lane, on){
+  if(playStyle !== 'mirror') return;
+  const box = $('mirrorKeys');
+  if(!box) return;
+  const el = box.querySelector('span[data-lane="' + lane + '"]');
+  if(el) el.classList.toggle('on', !!on);
+}
+
+/* 把普通谱面转成「对称对」：每条音符都有一条关于隐藏轴对称的孪生块 */
+function mirrorPrepare(){
+  mirrorAxis = (seededRnd(hash32(String(currentSeed) + '|axis'))() * 1.1 - 0.55); // ±31°
+  mirrorEnv = { span: 0.42, start: 0.50 };
+  for(let i=0;i<notes.length;i++){
+    const n = notes[i];
+    const r = seededRnd(hash32(String(currentSeed) + '|m|' + i + '|' + n.time.toFixed(2) + '|' + n.lane))();
+    n.mAlong = (r * 2 - 1);
+    n.mSide = (i % 2) ? 1 : -1;
+    n.mHold = n.type === 'hold';
+    n.mFlick = n.type === 'flick';
+    /* 对称玩法统一按「点一下」判定，Hold/Flick 只改变外观 */
+    n.type = 'tap'; n.duration = 0; n.end = n.time;
+  }
+  notes.sort((a,b)=>a.time-b.time);
+}
+
+function drawMirror(W, H){
+  const tNow = playT();
+  const cx = W/2 + Math.sin(mirrorAxis * 2.3) * W * 0.035;
+  const cy = H/2;
+  const ux = Math.cos(mirrorAxis), uy = Math.sin(mirrorAxis);
+  const vx = -uy, vy = ux;
+  const span = Math.min(W, H) * (0.40 + mirrorEnv.span * 0.25);
+  const startDist = Math.max(W, H) * mirrorEnv.start;
+
+  /* 压暗背景：对称玩法靠光块读谱，主题的漩涡/光束要退到后面 */
+  ctx.fillStyle = 'rgba(3,9,14,.42)';
+  ctx.fillRect(0, 0, W, H);
+
+  /* 中心呼吸光：暗示「这里就是对轴」，但不画线 */
+  const breathe = 0.5 + 0.5 * Math.sin(performance.now() / 620);
+  const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.62);
+  halo.addColorStop(0, 'rgba(95,242,228,' + (0.055 + 0.03 * breathe).toFixed(3) + ')');
+  halo.addColorStop(0.55, 'rgba(95,242,228,.02)');
+  halo.addColorStop(1, 'rgba(95,242,228,0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(0, 0, W, H);
+
+  /* 边缘暗角，让四面八方飞来的块更聚焦 */
+  const vg = ctx.createRadialGradient(cx, cy, Math.min(W, H) * 0.28, cx, cy, Math.max(W, H) * 0.72);
+  vg.addColorStop(0, 'rgba(2,8,12,0)');
+  vg.addColorStop(1, 'rgba(2,8,12,.72)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+
+  for(let i=0;i<notes.length;i++){
+    const n = notes[i];
+    if(n.state === 'done') continue;
+    const dt = n.time - tNow;
+    if(dt > MIRROR_APPROACH || dt < -0.42) continue;
+    const p = 1 - dt / MIRROR_APPROACH;          // 0 出现 → 1 重合
+    const d = Math.max(0, startDist * (1 - p));
+    const along = n.mAlong * span;
+    const col = n.lane === undefined ? TAP_COLOR : (LANE_COLORS[n.lane % LANE_COLORS.length] || TAP_COLOR);
+    const bw = n.mHold ? 66 : (n.mFlick ? 46 : 56);
+    const bh = n.mHold ? 30 : 25;
+
+    for(let s = -1; s <= 1; s += 2){
+      const dx = ux * along + vx * d * s;
+      const dy = uy * along + vy * d * s;
+      const px = cx + dx, py = cy + dy;
+      if(px < -90 || px > W + 90 || py < -90 || py > H + 90){
+        /* 另一半还在屏幕外：贴着边缘点一个暗点，提示「它正从那边过来」 */
+        if(s === 1){
+          const ax = Math.max(18, Math.min(W - 18, px)), ay = Math.max(18, Math.min(H - 18, py));
+          ctx.save(); ctx.globalAlpha = .34; ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(ax, ay, 4.5, 0, Math.PI*2); ctx.fill(); ctx.restore();
+        }
+        continue;
+      }
+
+      /* 拖尾：朝对称轴方向的渐隐残影 */
+      if(d > 6){
+        const tail = Math.min(d, 150);
+        const tg = ctx.createLinearGradient(px, py, px - vx * tail * s, py - vy * tail * s);
+        tg.addColorStop(0, col + 'aa');
+        tg.addColorStop(1, col + '00');
+        ctx.strokeStyle = tg; ctx.lineWidth = bh * 0.42; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px - vx * tail * s, py - vy * tail * s);
+        ctx.stroke();
+      }
+
+      /* 方块本体（沿对称轴方向旋转，像一块滑向中线的光砖） */
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(mirrorAxis);
+      ctx.shadowColor = col; ctx.shadowBlur = 16 + 10 * (1 - Math.min(1, d / startDist));
+      const g = ctx.createLinearGradient(-bw/2, 0, bw/2, 0);
+      g.addColorStop(0, col + 'cc'); g.addColorStop(.5, '#ffffff'); g.addColorStop(1, col + 'cc');
+      ctx.fillStyle = g;
+      roundRect(-bw/2, -bh/2, bw, bh, bh * 0.42); ctx.fill();
+      ctx.restore();
+    }
+
+    /* 即将重合：一圈瞄准环，给玩家最后 0.15s 的提示 */
+    if(Math.abs(dt) < 0.16){
+      const k = 1 - Math.abs(dt) / 0.16;
+      ctx.save();
+      ctx.strokeStyle = col + Math.round(k * 150).toString(16).padStart(2,'0');
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx + ux * along, cy + uy * along, 16 + (1 - k) * 26, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* 判定爆点 */
+  for(let i=particles.length-1;i>=0;i--){
+    const q = particles[i];
+    q.life -= 1/60; q.x += q.vx/60; q.y += q.vy/60; q.vy += 300/60;
+    if(q.life <= 0){ particles.splice(i,1); continue; }
+    ctx.globalAlpha = Math.max(0, q.life / q.ttl);
+    ctx.fillStyle = q.color;
+    ctx.beginPath(); ctx.arc(q.x, q.y, q.size, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  /* 节拍呼吸环，稳住节奏感 */
+  const beat = 60 / Math.max(60, (meta && meta.bpm) || 120);
+  const bp = 1 - ((tNow % beat) / beat);
+  ctx.strokeStyle = 'rgba(95,242,228,' + (0.05 + 0.10 * bp).toFixed(3) + ')';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(cx, cy, Math.min(W,H) * (0.20 + 0.02 * bp), 0, Math.PI*2); ctx.stroke();
+}
+
 function resizeCanvas(){
   const dpr = Math.min(2, window.devicePixelRatio||1);
   canvas.width = Math.floor(canvas.clientWidth*dpr);
@@ -3074,6 +3573,13 @@ function resizeCanvas(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 window.addEventListener('resize', resizeCanvas);
+/* 横屏引导：转到横屏后自动收起提示 */
+function syncOrientationUI(){
+  const hint = $('rotateHint');
+  if(hint && hint.classList.contains('show') && isLandscape()) hideRotateHint();
+}
+window.addEventListener('resize', syncOrientationUI);
+window.addEventListener('orientationchange', ()=>setTimeout(syncOrientationUI, 260));
 
 function draw(){
   const W = canvas.clientWidth, H = canvas.clientHeight;
@@ -3088,8 +3594,11 @@ function draw(){
   bg.addColorStop(1, theme.bgBottom);
   ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
   if(uiTheme === 'abyss') drawCaustics(W,H);
+  else if(uiTheme === 'starry') paintStarry(ctx, W, H, playT());
+  else if(uiTheme === 'neon') drawNeonStage(W,H);
   updateAndDrawAmbient(W, H);
-  if(coverImage && mode !== 'tutorial') drawCoverCard(W, H);
+  if(coverImage && mode !== 'tutorial' && playStyle !== 'mirror') drawCoverCard(W, H);
+  if(playStyle === 'mirror' && mirrorEnv){ drawMirror(W, H); return; }
   // 宽屏：两侧压暗，把视线收进舞台
   if(pf.w < W - 1){
     const left = ctx.createLinearGradient(0,0,pf.x,0);
@@ -3112,6 +3621,26 @@ function draw(){
     ctx.lineTo(view.laneEdge(laneCount, 1), TOP_Y); ctx.lineTo(view.laneEdge(0, 1), TOP_Y);
     ctx.closePath(); ctx.fill();
     ctx.fillRect(pf.x, jy, pf.w, H - jy);
+    /* 顶部延展：轨道在 TOP_Y 之上继续向消失点收束并淡出到屏幕外，避免「被切断」的观感 */
+    const vx = (view.laneEdge(0, 1) + view.laneEdge(laneCount, 1)) / 2;
+    const l0 = view.laneEdge(0, 1), lN = view.laneEdge(laneCount, 1);
+    const ext = ctx.createLinearGradient(0, 0, 0, TOP_Y + 96);
+    ext.addColorStop(0, 'rgba(8,34,46,0)');
+    ext.addColorStop(.55, 'rgba(8,34,46,.30)');
+    ext.addColorStop(1, 'rgba(8,34,46,.55)');
+    ctx.fillStyle = ext;
+    ctx.beginPath();
+    ctx.moveTo(l0, TOP_Y); ctx.lineTo(lN, TOP_Y);
+    ctx.lineTo(vx + (lN - vx) * 0.10, 0); ctx.lineTo(vx - (vx - l0) * 0.10, 0);
+    ctx.closePath(); ctx.fill();
+    /* 延伸的轨道线（极淡） */
+    ctx.save();
+    ctx.strokeStyle = 'rgba(95,242,228,.13)'; ctx.lineWidth = 1;
+    for(let l=0;l<=laneCount;l++){
+      const x0 = view.laneEdge(l, 1), x1 = vx + (x0 - vx) * 0.10;
+      ctx.beginPath(); ctx.moveTo(x0, TOP_Y); ctx.lineTo(x1, 0); ctx.stroke();
+    }
+    ctx.restore();
     // 远处的雾/地平线
     const fog = ctx.createLinearGradient(0, TOP_Y, 0, jy * 0.6);
     fog.addColorStop(0, 'rgba(10,40,54,.55)');
@@ -3224,11 +3753,13 @@ function draw(){
     } else {
       if(yHead < -40 || yHead > H+40) continue;
       const h = view.d3 ? Math.max(14, Math.min(nw*0.72, 60*hs)) : Math.max(44, Math.min(laneW*0.5, 60));
+      /* 3D：越过顶部渐隐，看起来是「从消失带里浮现」而不是被切断 */
+      const topFade = view.d3 ? Math.max(0.05, Math.min(1, (yHead + 52) / (TOP_Y + 92))) : 1;
       ctx.save();
-      ctx.shadowColor = col; ctx.shadowBlur = n.type==='flick' ? 16 : 8;
+      ctx.globalAlpha = topFade;
+      ctx.shadowColor = col; ctx.shadowBlur = (n.type==='flick' ? 16 : 8) * topFade;
       ctx.fillStyle = col;
       roundRect(x, yHead - h/2, nw, h, h*0.34); ctx.fill();
-      ctx.restore();
       // 中心线
       ctx.fillStyle = 'rgba(0,0,0,.22)';
       ctx.fillRect(x+nw*0.16, yHead-2, nw*0.68, 4);
@@ -3238,6 +3769,7 @@ function draw(){
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('↥', x+nw/2, yHead+1);
       }
+      ctx.restore();
     }
   }
   // 粒子
@@ -3280,6 +3812,131 @@ function roundRect(x,y,w,h,r){
 }
 
 /* 深海光柱：低帧成本，只做氛围，不影响判定 */
+/* ---------- 星空主题背景（梵高《星月夜》风格，静态层缓存 + 少量闪烁星点） ---------- */
+let starryLayer = null, starryDirty = true, starryW = 0, starryH = 0, starryTwinkle = null;
+function seededRnd(seed){ let s = (seed >>> 0) || 1; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function buildStarry(W, H){
+  W = Math.max(2, Math.round(W)); H = Math.max(2, Math.round(H));
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cv = document.createElement('canvas');
+  cv.width = Math.floor(W*dpr); cv.height = Math.floor(H*dpr);
+  const g = cv.getContext('2d');
+  g.setTransform(dpr,0,0,dpr,0,0);
+  const rnd = seededRnd(20261129);
+  /* 夜空 */
+  const sky = g.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#0a1636'); sky.addColorStop(.38,'#153269');
+  sky.addColorStop(.66,'#1d4a86'); sky.addColorStop(1,'#0a1730');
+  g.fillStyle = sky; g.fillRect(0,0,W,H);
+  /* 大漩涡：多层弧线，模仿厚涂笔触 */
+  const swirls = [
+    {cx:W*.64, cy:H*.30, R:Math.min(W,H)*.34, a0:-.6, turns:2.9, w:26, c:'rgba(126,176,244,.18)'},
+    {cx:W*.32, cy:H*.20, R:Math.min(W,H)*.20, a0:.9,  turns:2.3, w:16, c:'rgba(158,206,255,.15)'},
+    {cx:W*.50, cy:H*.46, R:Math.min(W,H)*.44, a0:-2.0,turns:1.9, w:30, c:'rgba(66,116,196,.16)'}
+  ];
+  swirls.forEach(s=>{
+    for(let band=0; band<3; band++){
+      g.beginPath();
+      const steps = 150;
+      for(let i=0;i<=steps;i++){
+        const k = i/steps, ang = s.a0 + k*Math.PI*2*s.turns;
+        const r = s.R*(0.55 + 0.45*k) + band*s.w*0.9;
+        const x = s.cx + Math.cos(ang)*r, y = s.cy + Math.sin(ang)*r*0.62;
+        if(i===0) g.moveTo(x,y); else g.lineTo(x,y);
+      }
+      g.strokeStyle = s.c; g.lineWidth = s.w*(1-band*0.26);
+      g.lineCap = 'round'; g.stroke();
+    }
+  });
+  /* 星星：黄白光团 + 同心环 */
+  for(let i=0;i<30;i++){
+    const x = rnd()*W, y = rnd()*H*0.66, r = 1.2 + rnd()*2.8;
+    const halo = g.createRadialGradient(x,y,0,x,y,r*8);
+    halo.addColorStop(0,'rgba(255,248,206,.95)');
+    halo.addColorStop(.22,'rgba(255,226,138,.55)');
+    halo.addColorStop(1,'rgba(255,214,110,0)');
+    g.fillStyle = halo;
+    g.beginPath(); g.arc(x,y,r*8,0,Math.PI*2); g.fill();
+    g.strokeStyle = 'rgba(255,238,170,.30)'; g.lineWidth = 1;
+    for(let ring=1; ring<=2; ring++){
+      g.beginPath(); g.arc(x,y,r*(2.4*ring),0,Math.PI*2); g.stroke();
+    }
+  }
+  /* 月亮（右上） */
+  const mx = W*0.82, my = H*0.16, mr = Math.min(W,H)*0.055;
+  const moonHalo = g.createRadialGradient(mx,my,0,mx,my,mr*4.2);
+  moonHalo.addColorStop(0,'rgba(255,240,176,.85)');
+  moonHalo.addColorStop(.3,'rgba(255,224,130,.34)');
+  moonHalo.addColorStop(1,'rgba(255,214,110,0)');
+  g.fillStyle = moonHalo; g.beginPath(); g.arc(mx,my,mr*4.2,0,Math.PI*2); g.fill();
+  for(let ring=0; ring<3; ring++){
+    g.strokeStyle = 'rgba(255,226,140,' + (0.22 - ring*0.05).toFixed(2) + ')';
+    g.lineWidth = 2.2 - ring*0.5;
+    g.beginPath(); g.arc(mx,my,mr*(1.35+ring*0.55),0,Math.PI*2); g.stroke();
+  }
+  g.fillStyle = '#ffe58a';
+  g.beginPath(); g.arc(mx,my,mr,0,Math.PI*2); g.fill();
+  g.fillStyle = 'rgba(255,250,214,.9)';
+  g.beginPath(); g.arc(mx-mr*0.2,my-mr*0.18,mr*0.72,0,Math.PI*2); g.fill();
+  /* 柏树剪影（左侧，火焰状） */
+  const cx0 = W*0.10, baseY = H*0.92, topY = H*0.16;
+  g.beginPath();
+  g.moveTo(cx0 - W*0.035, baseY);
+  g.bezierCurveTo(cx0 - W*0.055, H*0.62, cx0 - W*0.020, H*0.40, cx0 - W*0.010, topY);
+  g.bezierCurveTo(cx0 + W*0.008, H*0.34, cx0 + W*0.030, H*0.58, cx0 + W*0.040, baseY);
+  g.closePath();
+  g.fillStyle = 'rgba(12,26,32,.92)'; g.fill();
+  g.strokeStyle = 'rgba(60,120,120,.35)'; g.lineWidth = 1.4; g.stroke();
+  /* 远山 */
+  const hill = g.createLinearGradient(0,H*0.78,0,H);
+  hill.addColorStop(0,'rgba(18,44,78,.55)'); hill.addColorStop(1,'rgba(6,14,30,.92)');
+  g.fillStyle = hill;
+  g.beginPath();
+  g.moveTo(0,H*0.86);
+  g.bezierCurveTo(W*0.22,H*0.76, W*0.42,H*0.90, W*0.62,H*0.80);
+  g.bezierCurveTo(W*0.80,H*0.72, W*0.92,H*0.84, W,H*0.78);
+  g.lineTo(W,H); g.lineTo(0,H); g.closePath(); g.fill();
+  starryLayer = cv; starryW = W; starryH = H; starryDirty = false;
+  starryTwinkle = [];
+  for(let i=0;i<28;i++) starryTwinkle.push({x:rnd()*W, y:rnd()*H*0.7, r:0.6+rnd()*1.7, ph:rnd()*6.283});
+}
+function paintStarry(g, W, H, t){
+  if(!starryLayer || starryDirty || Math.abs(starryW - W) > 1 || Math.abs(starryH - H) > 1) buildStarry(W, H);
+  if(!starryLayer) return;
+  g.drawImage(starryLayer, 0, 0, W, H);
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const arr = starryTwinkle || [];
+  for(let i=0;i<arr.length;i++){
+    const s = arr[i], a = 0.16 + 0.42*(0.5 + 0.5*Math.sin(t*1.7 + s.ph));
+    g.globalAlpha = a; g.fillStyle = '#fff6cf';
+    g.beginPath(); g.arc(s.x + Math.sin(t*0.5 + s.ph)*2.5, s.y, s.r, 0, 6.2832); g.fill();
+  }
+  g.restore(); g.globalAlpha = 1;
+}
+/* 霓虹主题：地平线网格 + 扫描线，强调「赛博剧场」 */
+function drawNeonStage(W, H){
+  const t = performance.now()/1000;
+  ctx.save();
+  const hz = ctx.createLinearGradient(0,0,0,H*0.8);
+  hz.addColorStop(0,'rgba(255,93,162,.06)');
+  hz.addColorStop(.6,'rgba(93,224,255,.05)');
+  hz.addColorStop(1,'rgba(93,224,255,0)');
+  ctx.fillStyle = hz; ctx.fillRect(0,0,W,H*0.8);
+  ctx.globalAlpha = .16;
+  ctx.strokeStyle = '#5de0ff'; ctx.lineWidth = 1;
+  const y0 = H*0.9, gap = 26;
+  for(let i=0;i<9;i++){
+    const y = y0 + i*i*2.4;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  for(let i=-6;i<=6;i++){
+    const y = y0 + Math.abs(i)*10 + 40;
+    ctx.beginPath(); ctx.moveTo(W/2 + i*W*0.10, y0); ctx.lineTo(W/2 + i*W*0.26, Math.min(H, y + 120)); ctx.stroke();
+  }
+  ctx.globalAlpha = .05; ctx.fillStyle = '#ff5da2';
+  for(let i=0;i<H;i+=4){ ctx.fillRect(0, i, W, 1); }
+  ctx.restore();
+}
 function drawCaustics(W,H){
   const t = performance.now()/1000;
   ctx.save();
@@ -3573,7 +4230,18 @@ function badgeShareLabel(code){
   if(code === 'FC') return 'FC · FULL COMBO';
   return '';
 }
+/* 结算前：横屏玩法先播一段「转回竖屏」的提示动画，再进入结算页 */
 function showResult(){
+  if(playStyle === 'mirror' && !window.__mirrorBackDone){
+    window.__mirrorBackDone = true;
+    if(source){ try{ source.stop(); }catch(e){} }
+    started = false;
+    mirrorRotateBack(()=>{ showResultCore(); });
+    return;
+  }
+  showResultCore();
+}
+function showResultCore(){
   stopCountdown();
   if(source){ try{ source.stop(); }catch(e){} }
   started = false;
@@ -3874,6 +4542,14 @@ function togglePause(){
     audioCtx.suspend();
     paused = true;
     $('pauseOverlay').classList.add('show');
+    /* 横屏玩法：暂停时轻轻提示「可以转回竖屏」 */
+    if(playStyle === 'mirror'){
+      const el = $('rotateBack');
+      if(el){
+        el.classList.remove('out'); el.classList.add('show');
+        setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.classList.remove('show','out'), 380); }, 780);
+      }
+    }
   }
 }
 
@@ -4043,6 +4719,8 @@ function drawWhale(g, x, y, s, alpha){
 }
 function drawHero(dt){
   const W = window.innerWidth, H = window.innerHeight, g = hctx;
+  const starryHero = uiTheme === 'starry';
+  if(starryHero) paintStarry(g, W, H, heroT);
   const bg = g.createLinearGradient(0, 0, 0, H);
   if(uiTheme === 'abyss'){
     bg.addColorStop(0, '#072a3a');
@@ -4053,7 +4731,8 @@ function drawHero(dt){
     bg.addColorStop(0.5, '#0b0d17');
     bg.addColorStop(1, '#05060c');
   }
-  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  if(!starryHero){ g.fillStyle = bg; g.fillRect(0, 0, W, H); }
+  if(!starryHero){
   g.save();
   g.globalCompositeOperation = 'lighter';
   for(let i=0;i<5;i++){
@@ -4072,6 +4751,7 @@ function drawHero(dt){
     g.fill();
   }
   g.restore();
+  }
   if(uiTheme === 'neon' && heroScene){
     for(const s of heroScene.stars){
       const tw = .2 + .3*Math.sin(heroT*1.2 + s.ph);
@@ -4144,7 +4824,14 @@ document.querySelectorAll('.diff-btn').forEach(b=>{
 document.querySelectorAll('[data-play-mode]').forEach(b=>{
   b.addEventListener('click', ()=> setPlayStyle(b.dataset.playMode));
 });
-$('btnStart').addEventListener('click', startGame);
+$('btnStart').addEventListener('click', ()=>{
+  if(playStyle === 'mirror' && !isLandscape()){
+    showRotateHint();
+    toast('横屏对称玩法需要先把设备横过来');
+    return;
+  }
+  startGame();
+});
 $('btnInsight').addEventListener('click', showInsight);
 $('btnInsightBack').addEventListener('click', ()=> show('ready'));
 $('btnInsightReady').addEventListener('click', ()=> show('ready'));
@@ -4214,6 +4901,18 @@ $('hapticToggle').addEventListener('click', ()=>{
   hapticOn = !hapticOn;
   syncHaptic();
   savePrefs();
+  if(hapticOn){
+    const ok = vibrate(38);
+    toast(ok ? '命中震动已开启' : '已开启，但当前设备/浏览器不支持震动');
+  } else {
+    toast('命中震动已关闭');
+  }
+});
+$('accToggle') && $('accToggle').addEventListener('click', ()=>{
+  showAcc = !showAcc;
+  syncShowAcc();
+  savePrefs();
+  toast(showAcc ? '游戏内将显示 ACC 率' : '游戏内已隐藏 ACC 率');
 });
 document.querySelectorAll('[data-theme-btn]').forEach(b=>{
   b.addEventListener('click', ()=> applyTheme(b.dataset.themeBtn));
@@ -4986,6 +5685,14 @@ async function gdLyric(it){
     }).join('\n');
   }catch(e){ return ''; }
 }
+async function gdPic(it){
+  if(!it || !it.gd || !it.gd.picId) return '';
+  const id = gdEnc(it.gd.picId);
+  try{
+    const r = await gdApi('types=pic&id=' + id + '&source=' + gdEnc(it.gd.source) + '&size=300&s=' + crc32Hex(id));
+    return (r && r.url) ? String(r.url) : '';
+  }catch(e){ return ''; }
+}
 async function fillStreamArt(){
   const jobs = streamItems.map((it, i)=>({ it, i })).filter(x=> x.it.gd && x.it.gd.picId && !x.it.art).slice(0, 12);
   let cursor = 0;
@@ -5215,7 +5922,7 @@ async function loadAudioUrl(url, title, key, opts){
     let file = null;
     try{ file = new File([ab], fname, {type:'audio/mpeg'}); }catch(e){ file = new Blob([ab], {type:'audio/mpeg'}); file.name = fname; }
     saveInfo = { file, title: title || '流媒体音频', artist: opts.artist || '流媒体', key: key || url,
-      source: 'stream', audioUrl: url, lrc: lrcRaw,
+      source: 'stream', audioUrl: url, lrc: lrcRaw, coverUrl: opts.cover || '',
       gdSource: curGdSource, gdId: curGdId };
   }
   startAnalysis(buf, title || '流媒体音频', key || url, saveInfo);
@@ -5255,10 +5962,15 @@ async function streamLoad(idx, act){
     }
     if(!url) throw new Error('没有拿到音频地址');
     pendingStreamLrc = lrc;
+    setBtns('取封面…', true);
+    let cover = it.art || (it.artworkUrl || '');
+    if(!cover && it.gd){
+      try{ cover = await gdPic(it); }catch(e){ cover = ''; }
+    }
     setBtns('下载中…', true);
     setStreamStatus('正在下载并分析《' + it.title + '》…', true);
     await loadAudioUrl(url, it.title + (it.artist ? ' - ' + it.artist : ''), key,
-      { save: true, artist: it.artist, gd: it.gd || null });
+      { save: true, artist: it.artist, gd: it.gd || null, cover: cover });
     if(act === 'save'){
       // 导入并留在我的库：返回时能看到新条目
       navStack = ['import', 'library'];
@@ -5458,6 +6170,7 @@ applyTheme(uiTheme);
 syncAudioUI();
 applySpeed();
 syncHaptic();
+syncShowAcc();
 renderBuiltinSongs();
 loadStreamHistory();
 initLibrary();
@@ -5466,6 +6179,30 @@ bindNewUI();
 applyVersionBadges();
 maybeLoadSharedChallenge();
 maybeLoadSharedChart();
+
+/* 启动加载页：等曲库/首页就绪后淡出（不阻塞新手引导） */
+(function bootReady(){
+  const t0 = performance.now();
+  const note = $('bootNote');
+  const finish = ()=>{
+    const b = $('boot');
+    if(!b) return;
+    b.classList.add('out');
+    setTimeout(()=>{ if(b.parentNode) b.parentNode.removeChild(b); }, 620);
+  };
+  if(note) note.textContent = librarySongs && librarySongs.length ? ('曲库就绪 · ' + librarySongs.length + ' 首可玩') : '曲库就绪 · 欢迎回来';
+  const wait = Math.max(0, 520 - (performance.now() - t0));
+  setTimeout(finish, wait);
+  /* 兜底：任何异常都不会把用户挡在加载页 */
+  setTimeout(finish, 2600);
+})();
+
+/* PWA：http(s) 下注册 Service Worker（file:// 打开时自动跳过） */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
 
 // 阻止 iOS 双击缩放
 document.addEventListener('dblclick', e=>{ e.preventDefault(); });

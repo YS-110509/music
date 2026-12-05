@@ -1,0 +1,38 @@
+{
+  "name": "dsh-rf-poster",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rhythm Forge poster studio for DeepSeek Harness — read the live app and generate a 16:9 launch poster.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/**/*.js",
+    "scripts/generate.mjs",
+    "locale/*.json",
+    "detail/*.md",
+    "README.md",
+    "LICENSE",
+    "cordis.patch.yml",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "^0.2.2-rc.2"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "icon": "./icon.svg",
+  "license": "MIT"
+}

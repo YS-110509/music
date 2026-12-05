@@ -1,0 +1,23 @@
+{
+  "name": "Rhythm Forge · 自动谱面音游",
+  "short_name": "Rhythm Forge",
+  "description": "导入本地音频或在线搜索曲目，自动生成 4 / 6 键、2D / 3D 可玩谱面；内置钢琴卷编辑器与二维码分享，横屏对称玩法。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#041018",
+  "theme_color": "#041018",
+  "categories": ["games", "music", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

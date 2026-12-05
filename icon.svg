@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Rhythm Forge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b4a62"/>
+      <stop offset="0.55" stop-color="#061a2a"/>
+      <stop offset="1" stop-color="#02090e"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#5ff2e4" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#5ff2e4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bffcff"/><stop offset="1" stop-color="#5ff2e4"/>
+    </linearGradient>
+    <linearGradient id="barB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8ffe6"/><stop offset="1" stop-color="#6ff0b4"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="113" fill="url(#bg)"/>
+  <circle cx="256" cy="215" r="190" fill="url(#halo)"/>
+
+  <g filter="url(#glow)">
+    <rect x="147" y="174" width="32" height="160" rx="16" fill="url(#barA)"/>
+    <rect x="203" y="133" width="32" height="176" rx="16" fill="url(#barB)"/>
+    <rect x="259" y="154" width="32" height="172" rx="16" fill="url(#barA)"/>
+    <rect x="315" y="112" width="32" height="190" rx="16" fill="url(#barB)"/>
+  </g>
+
+  <path d="M72 378 C 124 338, 176 338, 228 378 C 280 418, 332 418, 384 378"
+        fill="none" stroke="#5ff2e4" stroke-width="16" stroke-linecap="round" opacity="0.35"/>
+  <path d="M72 378 C 124 338, 176 338, 228 378 C 280 418, 332 418, 384 378"
+        fill="none" stroke="#d7feff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="407" cy="146" r="25" fill="#ffe296" opacity="0.35"/>
+  <circle cx="407" cy="146" r="25" fill="#ffe296"/>
+  <circle cx="399" cy="138" r="7" fill="#fffdf0" opacity="0.9"/>
+</svg>
