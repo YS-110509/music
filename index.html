@@ -61,7 +61,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.5 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.7 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -501,6 +501,11 @@
   body.mirror-mode #hud-judge{top:22%;}
   body.mirror-mode #lyrics, body.mirror-mode #lyric-prev, body.mirror-mode #lyric-cur,
   body.mirror-mode #lyric-next, body.mirror-mode #tutorial-banner{display:none !important;}
+  /* 横屏对称教程：教学文案要留在屏幕上，改成顶部居中条 */
+  body.mirror-mode.tut-mirror #tutorial-banner{display:block !important; position:absolute; left:50%; top:calc(56px + env(safe-area-inset-top));
+    transform:translateX(-50%); width:auto; max-width:min(760px, 92vw); margin:0; padding:8px 16px; text-align:center;
+    font-size:13px; line-height:1.5; color:var(--text); background:rgba(4,12,18,.74); border:1px solid rgba(95,242,228,.24);
+    border-radius:12px; letter-spacing:.01em;}
   #mirrorKeys{position:absolute; left:50%; transform:translateX(-50%); bottom:calc(16px + env(safe-area-inset-bottom));
     display:none; gap:7px; z-index:6;}
   body.mirror-mode #mirrorKeys{display:flex;}
@@ -741,6 +746,43 @@
     display:flex; flex-direction:column; align-items:center; gap:10px; max-width:92vw;}
   #qrCanvas{width:min(74vw,340px); height:min(74vw,340px); image-rendering:pixelated; border-radius:10px; background:#fff;}
   .qr-note{font-size:12px; color:var(--dim); text-align:center; line-height:1.7; max-width:340px;}
+/* ---------- 新手教程选择器 ---------- */
+.tut-overlay{position:fixed; inset:0; z-index:64; display:none; align-items:center; justify-content:center; padding:16px;
+  background:rgba(4,8,14,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);}
+.tut-overlay.show{display:flex;}
+.tut-wrap{position:relative; width:min(520px, 94vw); max-height:88vh; overflow:auto; padding:22px 20px 18px;
+  background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line); border-radius:20px;
+  box-shadow:0 24px 70px rgba(0,0,0,.55); animation:tutPop .22s ease;}
+@keyframes tutPop{from{opacity:0; transform:translateY(14px) scale(.97);} to{opacity:1; transform:none;}}
+.tut-x{position:absolute; right:12px; top:12px; width:34px; height:34px; padding:0; border-radius:50%;
+  background:var(--panel2); border:1px solid var(--line); color:var(--text); font-size:15px; line-height:1; min-height:0;}
+.tut-head h2{margin:0 0 6px; font-size:19px; letter-spacing:.02em;}
+.tut-head p{margin:0 0 16px; font-size:12.5px; color:var(--dim); line-height:1.6; padding-right:28px;}
+.tut-list{display:flex; flex-direction:column; gap:10px;}
+.tut-item{display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:13px 14px; min-height:0;
+  background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:14px; color:var(--text);
+  transition:transform .16s ease, border-color .16s ease, background .16s ease;}
+.tut-item:hover,.tut-item:focus-visible{transform:translateY(-2px); border-color:rgba(95,242,228,.5); background:rgba(95,242,228,.07);}
+.tut-item.sel{border-color:rgba(95,242,228,.55); background:rgba(95,242,228,.09); box-shadow:inset 0 0 0 1px rgba(95,242,228,.18);}
+.tut-ico{flex:0 0 auto; width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:17px; color:var(--accent); background:rgba(95,242,228,.10); border:1px solid rgba(95,242,228,.26);}
+.tut-ico-3d{font-size:12px; letter-spacing:.04em;}
+.tut-ico-mirror{font-size:19px; color:#ffd166; background:rgba(255,209,102,.10); border-color:rgba(255,209,102,.3);}
+.tut-main{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px;}
+.tut-main b{font-size:14.5px; font-weight:600;}
+.tut-main small{font-size:11.5px; color:var(--dim); line-height:1.45;}
+.tut-tag{flex:0 0 auto; font-size:10.5px; padding:3px 8px; border-radius:999px; color:var(--dim);
+  background:rgba(255,255,255,.06); border:1px solid var(--line);}
+.tut-tag-new{color:#ffd166; border-color:rgba(255,209,102,.4); background:rgba(255,209,102,.10);}
+.tut-foot{margin:14px 2px 0; font-size:11.5px; color:var(--dim); text-align:center;}
+@media (max-width:420px){
+  .tut-wrap{padding:18px 14px 14px;}
+  .tut-head h2{font-size:17px;}
+  .tut-item{padding:11px 12px; gap:10px;}
+  .tut-ico{width:35px; height:35px; border-radius:10px; font-size:15px;}
+  .tut-main b{font-size:13.5px;}
+  .tut-main small{font-size:11px;}
+}
 </style>
 </head>
 <body>
@@ -793,7 +835,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.5</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.7</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -1128,17 +1170,17 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.5</span>
+        <span class="setting-val" id="aboutVersion">v0.4.7</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-06</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.5</div>
+        <div class="au-head">本版本更新 · v0.4.7</div>
         <ul>
-          <li>横屏对称玩法判定放宽：Perfect+ ±90ms / Perfect ±165ms / Good ±280ms（常规模式仍是 50 / 100 / 180ms）</li>
-          <li>光块错过后多停留 0.16 秒，瞄准环持续时间同步变长，给「目测对称轴」留出余量</li>
-          <li>准备页与开局提示都标注了「判定已放宽」，不用猜手感</li>
-          <li>其它模式判定保持原样，不受影响</li>
+          <li>2D / 横屏对称的点击热区放大到整块画布：手指落在轨道外面也会自动吸附到最近一条轨，不用再瞄线</li>
+          <li>3D 视角的轨道左右也各放宽约 0.85 条轨宽，边缘点按不再落空</li>
+          <li>下落速度整体加快约 15%（Easy 2.05s / Normal 1.70s / Hard 1.36s 抵达判定线），可用「音符速度」再微调</li>
+          <li>判定窗口一个没动：Perfect+ ±50ms / Perfect ±100ms / Good ±180ms，只是速度变快、观赏上留得更久</li>
         </ul>
       </div>
     </div>
@@ -1190,7 +1232,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.5</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.7</b></span></div>
     </div>
   </div>
 </div>
@@ -1204,6 +1246,40 @@
   </div>
   <div id="shareNote" style="margin-top:10px; max-width:min(88vw,620px); text-align:center; font-size:12px; line-height:1.6; color:var(--dim);"></div>
   <button class="primary" id="shareSave" style="margin-top:14px; padding:14px 34px; font-size:16px;">💾 保存至相册</button>
+</div>
+
+<!-- 新手教程：先选玩法，再进教程 -->
+<div id="tutOverlay" class="tut-overlay">
+  <div class="tut-wrap">
+    <button class="tut-x" id="tutClose" aria-label="关闭">✕</button>
+    <div class="tut-head">
+      <h2>📖 新手教程</h2>
+      <p>选一种玩法，30 秒学会按键、长条、滑键，以及横屏对称</p>
+    </div>
+    <div class="tut-list">
+      <button class="tut-item" data-tut="4k">
+        <span class="tut-ico">4</span>
+        <span class="tut-main"><b>4 键 · 2D 平面</b><small>D F J K · 最经典的入门形态</small></span>
+        <span class="tut-tag">入门</span>
+      </button>
+      <button class="tut-item" data-tut="6k">
+        <span class="tut-ico">6</span>
+        <span class="tut-main"><b>6 键 · 2D 平面</b><small>S D F J K L · 多两轨，密度更舒展</small></span>
+        <span class="tut-tag">进阶</span>
+      </button>
+      <button class="tut-item" data-tut="3d">
+        <span class="tut-ico tut-ico-3d">3D</span>
+        <span class="tut-main"><b>6 键 · 3D 透视</b><small>轨道向远处收束 · 空间感更强</small></span>
+        <span class="tut-tag">视觉</span>
+      </button>
+      <button class="tut-item" data-tut="mirror">
+        <span class="tut-ico tut-ico-mirror">⟷</span>
+        <span class="tut-main"><b>横屏对称</b><small>没有判定线 · 两块光在对称轴上重合时按下 · 需转成横屏</small></span>
+        <span class="tut-tag tut-tag-new">新</span>
+      </button>
+    </div>
+    <p class="tut-foot">教程固定谱面、不记录成绩，随时可以暂停或重来</p>
+  </div>
 </div>
 
 <div id="qrOverlay" style="position:fixed; inset:0; z-index:62; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(5,7,15,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);">
@@ -1225,9 +1301,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 'use strict';
 /* ============================== 版本 ============================== */
-/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 …）。
+/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 …）。
    改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.5';
+const RF_VERSION = 'v0.4.7';
 const RF_BUILD   = '2026-12-06';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -1241,7 +1317,11 @@ function judgeWindows(){
 }
 const FLICK_MAX_MS   = 260;     // Flick 快速点按/滑动判定时限
 const FLICK_MIN_DIST = 24;      // Flick 触屏判定为“滑动”的最小位移(px)
-const APPROACH = { easy: 2.4, normal: 2.0, hard: 1.6 }; // 下落提前时间（秒）
+/* 下落提前时间（秒）：越短下落越快。本轮整体加快约 15%，
+   判定窗口（50/100/180ms）保持原样不动 —— 速度只影响“看得见多久”，不影响“按得准不准”。 */
+const APPROACH = { easy: 2.05, normal: 1.70, hard: 1.36 };
+/* 2D 点击热区：横向放大到整块画布，落在轨道外时吸附到最近一条轨 */
+const TAP_EDGE_PAD = 0.85;      // 允许越过判定区左右边缘的比例（相对单轨宽度）
 /* 难度等级 1–14：简单 1–4 / 普通 6–10 / 困难 11–14（以实际曲谱密度为准，再落回本难度区间） */
 const LEVEL_BAND  = { easy:[1,4], normal:[6,10], hard:[11,14] };
 const LEVEL_NAME  = { easy:'简单', normal:'普通', hard:'困难' };
@@ -1364,6 +1444,7 @@ const screens = ['import','analyze','ready','insight','game','result','settings'
 function show(id){
   screens.forEach(s => $('screen-'+s).classList.toggle('active', s===id));
   if(id !== 'ready') pendingMirrorStart = false;
+  if(id !== 'game') document.body.classList.remove('tut-mirror');
   if(id === 'import'){
     const sc = $('screen-import');
     if(sc) sc.scrollTop = 0;
@@ -3630,6 +3711,11 @@ function syncOrientationUI(){
       if(playStyle === 'mirror' && screenActive() === 'ready'){ toast('已横屏 · 开始！'); startGame(); }
     }, 420);
   }
+  /* 横屏对称教程：转成横屏后自动开课 */
+  if(tutPendingMirror && land){
+    tutPendingMirror = false;
+    setTimeout(()=>{ if(isLandscape()) startTutorialNow('mirror'); }, 420);
+  }
 }
 window.addEventListener('resize', syncOrientationUI);
 window.addEventListener('orientationchange', ()=>setTimeout(syncOrientationUI, 260));
@@ -3739,17 +3825,29 @@ function draw(){
     ctx.moveTo(pf.x+0.5, 0); ctx.lineTo(pf.x+0.5, H);
   }
   ctx.stroke();
-  // 判定线
+  // 判定线（2D：点击热区是整块画布，所以线也画满整宽，两端淡出）
   ctx.save();
+  const fullLine = !view.d3;
+  const lx = fullLine ? 0 : pf.x;
+  const lw = fullLine ? W : pf.w;
   const glow = ctx.createLinearGradient(0, jy-30, 0, jy+16);
   glow.addColorStop(0, theme.judgeGlow+'0)');
   glow.addColorStop(0.65, theme.judgeGlow+'.24)');
   glow.addColorStop(1, theme.judgeGlow+'.04)');
-  ctx.fillStyle = glow; ctx.fillRect(pf.x, jy-30, pf.w, 46);
-  ctx.strokeStyle = theme.judge;
+  ctx.fillStyle = glow; ctx.fillRect(lx, jy-30, lw, 46);
+  let lineStroke = theme.judge;
+  if(fullLine){
+    const lg = ctx.createLinearGradient(0, 0, W, 0);
+    lg.addColorStop(0, 'rgba(255,255,255,0)');
+    lg.addColorStop(0.15, theme.judge);
+    lg.addColorStop(0.85, theme.judge);
+    lg.addColorStop(1, 'rgba(255,255,255,0)');
+    lineStroke = lg;
+  }
+  ctx.strokeStyle = lineStroke;
   ctx.lineWidth = 2.4;
   ctx.shadowColor = theme.judge; ctx.shadowBlur = 14;
-  ctx.beginPath(); ctx.moveTo(pf.x, jy); ctx.lineTo(pf.x+pf.w, jy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(lx, jy); ctx.lineTo(lx+lw, jy); ctx.stroke();
   ctx.restore();
 
   // 音符
@@ -4575,8 +4673,15 @@ function laneFromX(clientX){
   const r = canvas.getBoundingClientRect();
   const x = clientX - r.left;
   const pf = playfield();
-  if(x < pf.x || x > pf.x + pf.w) return -1;
-  return Math.min(laneCount-1, Math.max(0, Math.floor((x - pf.x)/pf.lane)));
+  const laneOf = v => Math.min(laneCount-1, Math.max(0, Math.floor((v - pf.x)/pf.lane)));
+  /* 2D / 横屏对称：整块画布都算判定区，落在轨道外自动吸附最近一条轨（手机上不用瞄得很准） */
+  if(viewMode === '2d' || playStyle === 'mirror'){
+    return laneOf(Math.max(pf.x, Math.min(pf.x + pf.w - 0.001, x)));
+  }
+  /* 3D：判定区左右各放宽 TAP_EDGE_PAD 条轨宽，更外侧忽略 */
+  const pad = pf.lane * TAP_EDGE_PAD;
+  if(x < pf.x - pad || x > pf.x + pf.w + pad) return -1;
+  return laneOf(Math.max(pf.x, Math.min(pf.x + pf.w - 0.001, x)));
 }
 
 function screenActive(){
@@ -4631,16 +4736,73 @@ const TUTORIAL_SECTIONS = [
   {t:13, text:'③ FLICK：橙色音符「快速点按」或「滑动」'},
   {t:18, text:'综合练习！'}
 ];
-function startTutorial(){
+function buildMirrorTutorialChart(){
+  const N = [];
+  const tap = (t,l) => N.push({time:t, lane:l, type:'tap', duration:0, end:t});
+  /* 单拍慢速：先让玩家看清「两块光从轴两侧飞来、在轴心重合」，再逐步加密 */
+  [0,2,1,3].forEach((l,i)=> tap(3.2 + i*1.15, l));
+  [0,1,2,3,2,1,0,1].forEach((l,i)=> tap(8.0 + i*0.75, l));
+  [3,0,2,1,3,1,0,2,1,3,0,2].forEach((l,i)=> tap(15.0 + i*0.62, l));
+  return N;
+}
+const MIRROR_TUTORIAL_SECTIONS = [
+  {t:0,   text:'🔄 横屏对称 — 没有判定线，靠对称轴判位'},
+  {t:2.2, text:'① 两块光会同时从对称轴两侧飞来，重合的瞬间按下它对应的轨道键'},
+  {t:7,   text:'② 屏幕中心那圈微光就是对轴位置，用余光估它，不用盯线'},
+  {t:13,  text:'③ 判定已放宽到 0.28 秒，跟着「嗒」声按就好'},
+  {t:19,  text:'④ 连起来试试！左半边和右半边是一对'}
+];
+let tutorialSections = TUTORIAL_SECTIONS;
+let tutorialKind = '4k';
+let tutPendingMirror = false;
+function openTutorialPicker(){
+  const ov = $('tutOverlay');
+  if(!ov) return;
+  hideRotateHint();
+  ov.classList.add('show');
+  document.querySelectorAll('#tutOverlay [data-tut]').forEach(b=>b.classList.toggle('sel', b.dataset.tut === tutorialKind));
+}
+function closeTutorialPicker(){ const ov = $('tutOverlay'); if(ov) ov.classList.remove('show'); }
+/* kind: '4k' | '6k' | '3d' | 'mirror' */
+function startTutorial(kind){
+  kind = (kind === '6k' || kind === '3d' || kind === 'mirror') ? kind : '4k';
+  tutorialKind = kind;
+  const wantLanes = kind === '4k' ? 4 : 6;
+  const wantView = kind === '3d' ? '3d' : '2d';
+  let laneChanged = false;
+  if(laneCount !== wantLanes){
+    laneCount = wantLanes; LANE_KEYS = KEYMAPS[wantLanes]; laneChanged = true;
+  }
+  if(viewMode !== wantView){ viewMode = wantView; laneChanged = true; }
+  if(laneChanged){ savePrefs(); syncLaneUI(); }
+  playStyle = kind === 'mirror' ? 'mirror' : 'normal';
+  playMode = playStyle;
+  pendingMirrorStart = false;
+  document.body.classList.toggle('mirror-mode', playStyle === 'mirror');
+  syncPlayStyleUI();
+  if(kind === 'mirror' && !isLandscape()){
+    tutPendingMirror = true;
+    showRotateHint();
+    toast('把设备横过来，横屏对称教程就开始了');
+    return;
+  }
+  startTutorialNow(kind);
+}
+function startTutorialNow(kind){
+  tutPendingMirror = false;
   ensureAudioCtx();
   mode = 'tutorial';
   demoRun = false;
   pendingChallenge = null;
   currentBuiltinIndex = -1;
-  notes = buildTutorialChart().map(n => ({time:n.time, lane:n.lane + (laneCount === 6 ? 1 : 0), type:n.type, duration:n.duration||0,
+  const isMirror = kind === 'mirror';
+  const raw = isMirror ? buildMirrorTutorialChart() : buildTutorialChart();
+  notes = raw.map(n => ({time:n.time, lane:n.lane + (laneCount === 6 ? 1 : 0), type:n.type, duration:n.duration||0,
     end:n.end||n.time, state:'pending', judged:false, grade:null, headGrade:null, flickSource:'key'}));
   notes.sort((a,b)=>a.time-b.time);
-  tutorialDuration = 26.5;
+  if(isMirror){ mirrorPrepare(); mirrorKeysBuild(); }
+  tutorialSections = isMirror ? MIRROR_TUTORIAL_SECTIONS : TUTORIAL_SECTIONS;
+  tutorialDuration = isMirror ? 23.5 : 26.5;
   tutorialBeats = []; for(let t=0.5; t<tutorialDuration; t+=0.5) tutorialBeats.push(t);
   tutBeatIdx = 0;
   score = 0; combo = 0; maxCombo = 0;
@@ -4653,14 +4815,18 @@ function startTutorial(){
   quitEarly = false;
   songTime = 0;
   const tutLv = $('hud-level');
-  if(tutLv){ tutLv.innerHTML = '教程<small>TUTORIAL</small>'; tutLv.style.setProperty('--lv', '#ffd166'); }
+  if(tutLv){
+    tutLv.innerHTML = isMirror ? '对称<small>TUTORIAL</small>' : '教程<small>TUTORIAL</small>';
+    tutLv.style.setProperty('--lv', isMirror ? '#ffd166' : '#5df2e4');
+  }
   show('game'); resizeCanvas(); updateHUD();
+  document.body.classList.toggle('tut-mirror', isMirror);
   $('pauseOverlay').classList.remove('show');
   $('btnPause').style.display = 'none';
   mood = 'calm'; ambient = []; coverImage = null;
   lyricIndex = -1; lastCurText = '';
   $('lyrics').style.display = 'none';
-  $('tutorial-banner').textContent = TUTORIAL_SECTIONS[0].text;
+  $('tutorial-banner').textContent = tutorialSections[0].text;
   $('tutorial-banner').style.display = 'block';
   if(!gameRaf) gameRaf = requestAnimationFrame(loop);
   beginCountdown(()=>{
@@ -4688,8 +4854,8 @@ function scheduleTutorialClicks(){
   }
 }
 function updateTutorialBanner(){
-  let txt = TUTORIAL_SECTIONS[0].text;
-  for(const s of TUTORIAL_SECTIONS){ if(songTime >= s.t) txt = s.text; else break; }
+  let txt = tutorialSections[0].text;
+  for(const s of tutorialSections){ if(songTime >= s.t) txt = s.text; else break; }
   const el = $('tutorial-banner');
   if(el.textContent !== txt) el.textContent = txt;
 }
@@ -4892,7 +5058,7 @@ $('btnInsight').addEventListener('click', showInsight);
 $('btnInsightBack').addEventListener('click', ()=> show('ready'));
 $('btnInsightReady').addEventListener('click', ()=> show('ready'));
 $('btnInsightStart').addEventListener('click', tryStartGame);
-$('btnTutorial').addEventListener('click', startTutorial);
+$('btnTutorial').addEventListener('click', openTutorialPicker);
 $('btnLrc').addEventListener('click', ()=> $('lrcInput').click());
 $('lrcInput').addEventListener('change', e=>{ if(e.target.files[0]) handleLrcFile(e.target.files[0]); e.target.value=''; });
 $('btnBackImport').addEventListener('click', ()=>{ show('import'); demoRun = false; setPlayStyle('normal'); });
@@ -4911,7 +5077,7 @@ $('btnQuit').addEventListener('click', ()=>{
   if(gameRaf){ cancelAnimationFrame(gameRaf); gameRaf = null; }
   showResult();
 });
-$('btnRetry').addEventListener('click', ()=>{ if(mode==='tutorial') startTutorial(); else startGame(); });
+$('btnRetry').addEventListener('click', ()=>{ if(mode==='tutorial') startTutorial(tutorialKind); else startGame(); });
 $('btnChangeDiff').addEventListener('click', showReady);
 $('btnNewSong').addEventListener('click', ()=>{ show('import'); demoRun = false; setPlayStyle('normal'); });
 $('btnShare').addEventListener('click', showShareOverlay);
@@ -6235,6 +6401,19 @@ bindNewUI();
 applyVersionBadges();
 maybeLoadSharedChallenge();
 maybeLoadSharedChart();
+
+/* 新手教程选择器：关闭 / 点卡片进教程 */
+if($('tutClose')) $('tutClose').addEventListener('click', closeTutorialPicker);
+if($('tutOverlay')) $('tutOverlay').addEventListener('click', e=>{ if(e.target === $('tutOverlay')) closeTutorialPicker(); });
+document.querySelectorAll('#tutOverlay [data-tut]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    closeTutorialPicker();
+    startTutorial(btn.dataset.tut);
+  });
+});
+window.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && $('tutOverlay') && $('tutOverlay').classList.contains('show')) closeTutorialPicker();
+});
 
 /* 启动加载页：等曲库/首页就绪后淡出（不阻塞新手引导） */
 (function bootReady(){
