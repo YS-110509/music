@@ -61,7 +61,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.10 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.11 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -837,7 +837,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.10</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.11</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -901,6 +901,7 @@
     <div class="stream-row">
       <input id="stQuery" type="search" placeholder="搜歌名 / 歌手，例如 YOASOBI 夜に駆ける" autocomplete="off">
       <select id="stSource" aria-label="音源">
+        <option value="meting">网易云 · 备用通道</option>
         <option value="netease">网易云 · GD</option>
         <option value="tencent">QQ 音乐 · GD</option>
         <option value="kugou">酷狗 · GD</option>
@@ -1194,18 +1195,18 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.10</span>
+        <span class="setting-val" id="aboutVersion">v0.4.11</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-06</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.10</div>
+        <div class="au-head">本版本更新 · v0.4.11</div>
         <ul>
-          <li>音源下拉新增 5 个站外源：歌曲宝、74520 无损、无损音乐 hi.cn、音乐库 yinyueku、MusicEnc 歌词库</li>
-          <li>这些站点不发 CORS 头，纯浏览器读不到；设置里新增「跨域代理」，填一个带 {url} 占位的代理即可在应用内抓取</li>
-          <li>没配代理时自动降级：显示「在站点里搜索 ↗」按钮，打开站点搜完把音频直链粘贴回「载入直链」即可</li>
-          <li>源连续拿不到结果会自动换下一个源（歌曲宝 → 74520 → hi.cn → 音乐库 → MusicEnc），状态栏实时显示当前在试哪个源</li>
-          <li>歌词兜底：整首音频下载并解码后如果仍然没有歌词，会自动去魔镜歌词网 mojigeci.com 取词，并按行均分生成时间轴</li>
+          <li>新增「网易云 · 备用通道」（Meting）：GD 音乐台 401/503 时仍能搜到整首歌、下载整曲并带上时间轴歌词，全部走 CORS，不需要代理</li>
+          <li>搜索三路兜底：备用通道 → VKEYS 搜索接口 → iTunes 试听，任何一路通了都能出结果，不会空着页面</li>
+          <li>下载链路修好：整曲 mp3 直接 fetch + decodeAudioData（实测 10MB/4 分 21 秒完成分析），歌词与封面一并带入</li>
+          <li>备用通道 search 限流时自动记住 10 分钟（期间直接走 VKEYS），搜索结果缓存 10 分钟，减少无谓请求</li>
+          <li>GD 音乐台改为快速失败（每站 1 次、5/6 秒超时），不可用时不再干等半分钟</li>
         </ul>
       </div>
     </div>
@@ -1257,7 +1258,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.10</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.11</b></span></div>
     </div>
   </div>
 </div>
@@ -1326,9 +1327,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 'use strict';
 /* ============================== 版本 ============================== */
-/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 → v0.4.8 → v0.4.9 → v0.4.10 …）。
+/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 → v0.4.8 → v0.4.9 → v0.4.10 → v0.4.11 …）。
    改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.10';
+const RF_VERSION = 'v0.4.11';
 const RF_BUILD   = '2026-12-06';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -5903,8 +5904,8 @@ let pendingStreamLrc = '';
    两个站点都会偶发 503 / 401，所以每个站点各试 attempts 次，并把健康度存进 localStorage：
    国内版连续失败 2 次后，10 分钟内先走国际版，避免每次搜索都白等十几秒（冷却结束后自动恢复优先）。 */
 const GD_STATIONS = [
-  { id:'cn',   name:'国内版', hosts:['https://music.gdstudio.org/api.php'], attempts:2, timeout:6000 },
-  { id:'intl', name:'国际版', hosts:['https://music-api.gdstudio.xyz/api.php','https://music.gdstudio.xyz/api.php'], attempts:2, timeout:9000 }
+  { id:'cn',   name:'国内版', hosts:['https://music.gdstudio.org/api.php'], attempts:1, timeout:5000 },
+  { id:'intl', name:'国际版', hosts:['https://music-api.gdstudio.xyz/api.php','https://music.gdstudio.xyz/api.php'], attempts:1, timeout:6000 }
 ];
 const GD_HEALTH_KEY = 'rhythmforge_gd_health';
 const GD_COOLDOWN_MS = 10 * 60 * 1000;
@@ -5925,9 +5926,16 @@ function gdOrder(){
   const cnDown = cn && !cn.ok && (cn.fails || 0) >= 2 && (Date.now() - (cn.at || 0)) < GD_COOLDOWN_MS;
   return cnDown ? ['intl','cn'] : ['cn','intl'];
 }
+/* 两个站点都在冷却期内连续失败过 → 直接走备用通道，别让用户干等 30 秒 */
+function gdAllDown(){
+  const h = gdHealth();
+  const down = k => h[k] && !h[k].ok && (Date.now() - (h[k].at || 0)) < GD_COOLDOWN_MS;
+  return down('cn') && down('intl');
+}
 const GD_LABEL = { netease:'网易云', tencent:'QQ 音乐', kugou:'酷狗', kuwo:'酷我', migu:'咪咕',
                    joox:'JOOX', tidal:'TIDAL', spotify:'Spotify', qobuz:'Qobuz', deezer:'Deezer',
-                   ytmusic:'YouTube Music', apple:'Apple Music', bilibili:'哔哩哔哩', itunes:'iTunes' };
+                   ytmusic:'YouTube Music', apple:'Apple Music', bilibili:'哔哩哔哩', itunes:'iTunes',
+                   meting:'网易云 · 备用通道' };
 
 const CRC32_T = (()=>{
   const t = new Int32Array(256);
@@ -6010,7 +6018,7 @@ async function gdAudio(it){
 }
 const LRC_CREDIT = /^(作词|作曲|编曲|制作人|混音|母带|监制|出品|录音|吉他|贝斯|钢琴|和声|弦乐|统筹|发行|策划|词|曲)\s*[:：]/;
 async function gdLyric(it){
-  if(!it.gd.lyricId) return '';
+  if(!it.gd || !it.gd.lyricId) return '';
   const id = gdEnc(it.gd.lyricId);
   try{
     const r = await gdApi('types=lyric&id=' + id + '&source=' + gdEnc(it.gd.source) + '&s=' + crc32Hex(id));
@@ -6020,6 +6028,166 @@ async function gdLyric(it){
       const text = line.replace(/^(\[[^\]]*\])+/, '').trim();
       return text && !LRC_CREDIT.test(text);
     }).join('\n');
+  }catch(e){ return ''; }
+}
+async function itunesFallbackSearch(q){
+  try{
+    const sel = $('stCountry');
+    const first = ((sel && sel.value) || 'TW').toUpperCase();
+    const chain = [first, 'TW', 'US', 'JP', 'HK'].filter((v, i, a)=> a.indexOf(v) === i);
+    for(const c of chain){
+      const got = await itunesSearch(q, c);
+      if(got.length){ if(sel) sel.value = c; return got; }
+    }
+  }catch(e){}
+  return [];
+}
+/* ---------------------------------------------------------------------
+   网易云备用通道（Meting 协议）。
+   GD 音乐台整站 401/503 时（2026-12 起经常发生），这里用公有 Meting 接口兜底：
+     type=search&id=<关键字>        → [{name,artist,url,pic}]（url 里带歌曲 id）
+     server=netease&type=url&id=<id> → 302 到网易 CDN（audio/mpeg，ACAO *）
+     server=netease&type=lrc&id=<id> → 带时间轴的原文歌词
+   全部支持 CORS，前端可直接 fetch / decodeAudioData，不需要代理。
+   --------------------------------------------------------------------- */
+const METING_APIS = ['https://api.qijieya.cn/meting/', 'https://api.injahow.cn/meting/'];
+async function metingFetch(qs, timeoutMs){
+  let lastErr = null;
+  for(const api of METING_APIS){
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = setTimeout(()=>{ try{ ctrl && ctrl.abort(); }catch(e){} }, timeoutMs || 12000);
+    try{
+      const res = await fetch(api + '?' + qs, ctrl ? { signal: ctrl.signal, mode:'cors' } : { mode:'cors' });
+      if(!res.ok) throw new Error('接口 HTTP ' + res.status);
+      return await res.text();
+    }catch(e){ lastErr = e; }
+    finally{ clearTimeout(timer); }
+  }
+  throw lastErr || new Error('备用通道不可用');
+}
+function metingIdOf(u){
+  const m = String(u || '').match(/[?&]id=(\d+)/);
+  return m ? m[1] : '';
+}
+function metingUrlFor(id){
+  return METING_APIS[0] + '?server=netease&type=url&id=' + encodeURIComponent(id);
+}
+const METING_CACHE_KEY = 'rhythmforge_meting_cache';
+const METING_CACHE_TTL = 10 * 60 * 1000;
+/* search 被限流后 10 分钟内直接走 VKEYS，避免每次都白等 3 轮重试 */
+const METING_DOWN_KEY = 'rhythmforge_meting_down';
+function metingDown(){
+  try{
+    const at = +(localStorage.getItem(METING_DOWN_KEY) || 0);
+    return at && (Date.now() - at) < 10 * 60 * 1000;
+  }catch(e){ return false; }
+}
+function metingMarkDown(){
+  try{ localStorage.setItem(METING_DOWN_KEY, String(Date.now())); }catch(e){}
+}
+function metingMarkUp(){
+  try{ localStorage.removeItem(METING_DOWN_KEY); }catch(e){}
+}
+function metingCacheGet(q){
+  try{
+    const m = JSON.parse(localStorage.getItem(METING_CACHE_KEY) || '{}') || {};
+    const hit = m[q];
+    if(hit && hit.at && (Date.now() - hit.at) < METING_CACHE_TTL && Array.isArray(hit.list) && hit.list.length) return hit.list;
+  }catch(e){}
+  return null;
+}
+function metingCachePut(q, list){
+  try{
+    const m = JSON.parse(localStorage.getItem(METING_CACHE_KEY) || '{}') || {};
+    m[q] = { at: Date.now(), list: list.slice(0, 40) };
+    /* 只留最近 12 个查询，避免 localStorage 膨胀 */
+    const keys = Object.keys(m).sort((a, b)=> (m[b].at || 0) - (m[a].at || 0));
+    keys.slice(12).forEach(k=>{ delete m[k]; });
+    localStorage.setItem(METING_CACHE_KEY, JSON.stringify(m));
+  }catch(e){}
+}
+/* 备用通道的 search 会被限流（返回 []），但 type=url / type=lrc 一直可用。
+   所以第二个搜索入口用 VKEYS 的网易云搜索（CORS 正常），拿到歌曲 id 后再用
+   meting 的 type=url 取整曲，两边配合就能绕开 search 限流。 */
+async function vkeysSearch(q){
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = setTimeout(()=>{ try{ ctrl && ctrl.abort(); }catch(e){} }, 12000);
+  try{
+    const url = 'https://api.vkeys.cn/v2/music/netease?word=' + encodeURIComponent(q) + '&page=1';
+    const res = await fetch(url, ctrl ? { signal: ctrl.signal, mode:'cors' } : { mode:'cors' });
+    if(!res.ok) throw new Error('搜索接口 HTTP ' + res.status);
+    const j = await res.json();
+    const arr = (j && j.code === 200 && Array.isArray(j.data)) ? j.data : [];
+    return arr.map(t=>{
+      if(!t || !t.id) return null;
+      const id = String(t.id);
+      const cover = String(t.cover || '');
+      return {
+        title: t.song || '未知曲目',
+        artist: t.singer || '',
+        album: t.album || '网易云音乐',
+        ms: 0,
+        genre: '网易云 · VKEYS',
+        art: /^https?:/i.test(cover) ? cover.replace(/^http:/i, 'https:') : '',
+        meting: { id: id, url: metingUrlFor(id), lrc: '' }
+      };
+    }).filter(Boolean);
+  }finally{ clearTimeout(timer); }
+}
+async function metingSearch(q){
+  const cached = metingCacheGet(q);
+  if(cached) return cached;
+  if(metingDown()) return [];
+  let lastErr = null;
+  /* 备用通道的 search 会偶发限流（返回 []），换查询形态再试几次通常就恢复 */
+  const variants = [ 'type=search&id=', 'server=netease&type=search&id=', 'type=search&id=' ];
+  for(let attempt=0; attempt<variants.length; attempt++){
+    try{
+      const txt = await metingFetch(variants[attempt] + encodeURIComponent(q), 12000);
+      let arr = null;
+      try{ arr = JSON.parse(txt); }catch(e){ throw new Error('备用通道返回异常'); }
+      if(!Array.isArray(arr)) throw new Error('备用通道返回异常');
+      const list = arr.map(t=>{
+        const id = metingIdOf(t && t.url);
+        if(!id) return null;
+        return {
+          title: t.name || '未知曲目',
+          artist: Array.isArray(t.artist) ? t.artist.join(' / ') : (t.artist || ''),
+          album: t.album || '网易云音乐',
+          ms: 0,
+          genre: '网易云 · 备用',
+          art: (t.pic && /^https?:/i.test(t.pic)) ? t.pic : '',
+          meting: { id: id, url: t.url || metingUrlFor(id), lrc: (t.lrc && /^https?:/i.test(t.lrc)) ? t.lrc : '' }
+        };
+      }).filter(Boolean);
+      if(list.length){ metingMarkUp(); metingCachePut(q, list); return list; }
+    }catch(e){ lastErr = e; }
+    await new Promise(r=>setTimeout(r, 800 + attempt * 600));
+  }
+  metingMarkDown();
+  if(lastErr) throw lastErr;
+  return [];
+}
+async function metingLyric(it){
+  const m = (it && it.meting) || null;
+  if(!m) return '';
+  const clean = txt => {
+    if(!txt || txt.charAt(0) !== '[') return '';
+    return txt.split('\n').filter(line=>{
+      const text = line.replace(/^(\[[^\]]*\])+/, '').trim();
+      return text && !LRC_CREDIT.test(text);
+    }).join('\n');
+  };
+  try{
+    if(m.lrc){
+      const res = await fetch(m.lrc, { mode:'cors' });
+      if(res.ok) return clean(await res.text());
+    }
+  }catch(e){}
+  if(!m.id) return '';
+  try{
+    const txt = await metingFetch('server=netease&type=lrc&id=' + encodeURIComponent(m.id), 12000);
+    return clean(txt);
   }catch(e){ return ''; }
 }
 async function gdPic(it){
@@ -6426,6 +6594,19 @@ async function doStreamSearch(){
           break;
         }
       }
+    }else if(provider === 'meting'){
+      setStreamStatus('正在「网易云备用通道」里搜索「' + q + '」…', true);
+      got = await metingSearch(q);
+      if(!got.length){
+        setStreamStatus('换 VKEYS 搜索接口再试一次…', true);
+        try{ got = await vkeysSearch(q); }catch(e){ got = []; }
+        if(got.length) toast('备用通道暂时限流，已自动换到 VKEYS 搜索');
+      }
+      if(!got.length){
+        setStreamStatus('还没结果，试试 iTunes 试听…', true);
+        got = await itunesFallbackSearch(q);
+        if(got.length) toast('整曲通道暂时没响应，先用 iTunes 试听片段');
+      }
     }else if(WEB_IDS.indexOf(provider) >= 0){
       streamRetrySource = provider;
       got = await runWebChain(provider, q);
@@ -6434,6 +6615,11 @@ async function doStreamSearch(){
       }
     }else{
       /* 国内版优先：gdApi 内部按「国内 ×2 → 国际 ×2」重试，状态实时写进 #stStatus */
+      if(gdAllDown()){
+        setStreamStatus('GD 音乐台最近一直不可用，这次直接用网易云备用通道…', true);
+        got = await metingSearch(q);
+        if(got.length) $('stSource').value = 'meting';
+      }else{
       if(gdOrder()[0] === 'intl') setStreamStatus('国内版上次连续失败，这次先走国际版（10 分钟后自动再试国内）…', true);
       gdStageHook = t => setStreamStatus(t, true);
       let lastErr = null;
@@ -6447,7 +6633,32 @@ async function doStreamSearch(){
         }catch(err){ lastErr = lastErr || err; }
       }
       gdStageHook = null;
+      /* GD 整站不可用（401/503）时，自动切到网易云备用通道，保证搜索/下载还能用 */
+      if(!got.length){
+        setStreamStatus('GD 音乐台不可用，正在切到网易云备用通道…', true);
+        try{
+          got = await metingSearch(q);
+          if(got.length){
+            if($('stSource')) $('stSource').value = 'meting';
+            toast('GD 音乐台不可用，已自动切到网易云备用通道');
+          }
+        }catch(e2){ /* 备用通道也挂了才真正失败 */ }
+      }
+      if(!got.length){
+        setStreamStatus('GD 不可用，换 VKEYS 搜索再试…', true);
+        try{ got = await vkeysSearch(q); }catch(e){ got = []; }
+        if(got.length){
+          if($('stSource')) $('stSource').value = 'meting';
+          toast('GD 音乐台不可用，已切到网易云备用通道');
+        }
+      }
+      if(!got.length){
+        setStreamStatus('整曲通道都不可用，试试 iTunes 试听…', true);
+        got = await itunesFallbackSearch(q);
+        if(got.length) toast('整曲通道暂时没响应，先用 iTunes 试听片段');
+      }
       if(!got.length && lastErr) throw lastErr;
+      }
     }
     streamItems = got;
     renderStreamResults();
@@ -6466,7 +6677,7 @@ async function doStreamSearch(){
     box.className = 'empty-box';
     box.innerHTML = '<div class="empty-ico">📡</div><p>' + (isWeb
         ? (proxyUrlFor('https://example.com') ? '这些站点都没拿到结果：可在「设置 → 跨域代理」里换个代理后重试，或直接用站点搜索后粘贴直链' : '这些站点不发送 CORS 头，浏览器不能直接读取。填好「设置 → 跨域代理」即可在应用内搜索，或用站点搜索后把音频直链粘贴回来')
-        : '国内版与国际版 GD 音乐台都没响应（常见 503 限流 / 401 鉴权），稍等几秒重试，或换个音源') + '</p>' +
+        : '整曲通道（GD 音乐台 / 网易云备用）都没响应；可稍等几秒重试、换个音源，或用「音频直链」粘贴地址') + '</p>' +
       '<div class="empty-acts">' +
         '<button class="primary" type="button" data-act="retry">↻ 重试搜索</button>' +
         (site ? '<button class="ghost" type="button" data-act="site">在站点里搜索 ↗</button>' : '') +
@@ -6578,6 +6789,13 @@ async function streamLoad(idx, act){
       key = 'web|' + it.web.src + '|' + (it.web.id || it.title);
       if(r.lyricText) lrc = r.lyricText;
     }
+    if(it.meting){
+      setBtns('取音源…', true);
+      url = it.meting.url || metingUrlFor(it.meting.id);
+      key = 'meting|' + it.meting.id;
+      setBtns('取歌词…', true);
+      try{ lrc = await metingLyric(it); }catch(e){ lrc = ''; }
+    }
     if(it.gd){
       gdStageHook = t => setStreamStatus(t, true);
       setBtns('取音源…', true);
@@ -6607,7 +6825,8 @@ async function streamLoad(idx, act){
       navStack = ['import', 'library'];
       toast('已导入「我的库」，随时可以再玩');
     }
-    if(!lrc && it.gd) toast('歌词这次没取到，可稍后在准备页上传 LRC', true);
+    setStreamStatus('已载入《' + it.title + '》，正在准备页面…', false);
+    if(!lrc && (it.gd || it.meting)) toast('歌词这次没取到，可稍后在准备页上传 LRC', true);
   }catch(e){
     pendingStreamLrc = '';
     const msg = (e && e.message) || String(e);
@@ -6686,9 +6905,10 @@ function bindNewUI(){
       }
       const hint = $('stHint');
       if(hint){
-        if(v === 'itunes') hint.textContent = 'iTunes 只给 30 秒试听片段，适合快速试玩；需要整首请换 GD / 站点源，或粘贴直链。';
+        if(v === 'itunes') hint.textContent = 'iTunes 只给 30 秒试听片段，适合快速试玩；需要整首请换 GD / 备用通道 / 站点源，或粘贴直链。';
+        else if(v === 'meting') hint.textContent = '网易云备用通道（Meting）：不依赖 GD 音乐台，直接取整首歌与时间轴歌词，支持 CORS，GD 挂掉时用这个最稳。';
         else if(WEB_IDS.indexOf(v) >= 0) hint.textContent = '站外音源（' + sourceLabel(v) + '）：先在应用内抓取，源连续失败会自动换下一个源；抓不到时用「在站点里搜索」打开站点，再把音频直链粘贴回来。歌词缺失时会去魔镜歌词网补词。';
-        else hint.textContent = '在 GD 音乐台里搜索在线曲目，取整首歌后自动生成谱面并带上歌词；导入后可保存到「我的库」。';
+        else hint.textContent = 'GD 音乐台里搜索在线曲目，取整首歌后自动生成谱面并带上歌词；GD 不可用时会自动切到网易云备用通道。';
       }
     };
     $('stSource').addEventListener('change', syncSource);

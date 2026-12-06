@@ -1,4 +1,4 @@
-/* Rhythm Forge · Service Worker
+﻿/* Rhythm Forge · Service Worker
  * 目的：让「添加到主屏幕」后的游戏可离线启动（shell 级缓存），
  *      在线时优先拿最新页面，离线时回退到上次缓存。
  * 策略：
@@ -7,7 +7,7 @@
  *   - 音频 / 音乐台接口：不缓存（体积大且有时效）。
  * 升级版本时改 CACHE_VERSION 即可让旧缓存自动清理。
  */
-const CACHE_VERSION = 'rf-v0.4.10-1';
+const CACHE_VERSION = 'rf-v0.4.11-1';
 const SHELL = [
   './',
   './index.html',
