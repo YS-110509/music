@@ -61,7 +61,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.8 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.10 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -575,6 +575,8 @@
     background:rgba(255,255,255,.04); color:var(--dim); cursor:pointer; font-family:inherit;}
   .st-history .chip:hover{border-color:var(--accent); color:var(--accent);}
   .st-status{font-size:12px; color:var(--dim); min-height:18px; display:flex; align-items:center; gap:8px;}
+.st-site-note{flex:1 1 auto; min-width:0; font-size:11.5px; line-height:1.45; color:var(--dim);}
+#stOpenSite{flex:0 0 auto; white-space:nowrap;}
   .st-status.busy::before{content:''; width:13px; height:13px; border-radius:50%; flex:none;
     border:2px solid rgba(93,224,255,.25); border-top-color:var(--accent); animation:rf-spin .8s linear infinite;}
   @keyframes rf-spin{to{transform:rotate(360deg);}}
@@ -835,7 +837,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.8</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.10</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -899,11 +901,16 @@
     <div class="stream-row">
       <input id="stQuery" type="search" placeholder="搜歌名 / 歌手，例如 YOASOBI 夜に駆ける" autocomplete="off">
       <select id="stSource" aria-label="音源">
-        <option value="netease">网易云</option>
-        <option value="tencent">QQ 音乐</option>
-        <option value="kugou">酷狗</option>
-        <option value="kuwo">酷我</option>
-        <option value="migu">咪咕</option>
+        <option value="netease">网易云 · GD</option>
+        <option value="tencent">QQ 音乐 · GD</option>
+        <option value="kugou">酷狗 · GD</option>
+        <option value="kuwo">酷我 · GD</option>
+        <option value="migu">咪咕 · GD</option>
+        <option value="gequbao">歌曲宝 gequbao.com</option>
+        <option value="dl74520">74520 无损</option>
+        <option value="flac">无损音乐 hi.cn</option>
+        <option value="yinyueku">音乐库 yinyueku.cn</option>
+        <option value="musicenc">MusicEnc 歌词库</option>
         <option value="itunes">iTunes 试听</option>
       </select>
       <select id="stCountry" aria-label="地区" style="display:none;">
@@ -919,6 +926,10 @@
     <div class="stream-row">
       <input id="stUrl" type="url" placeholder="或粘贴音频直链 https://…">
       <button class="ghost small" id="stUrlGo">载入直链</button>
+    </div>
+    <div class="stream-row" id="stSiteRow" style="display:none;">
+      <span class="st-site-note" id="stSiteNote">该站不发送 CORS 头，浏览器读不到结果</span>
+      <button class="ghost small" id="stOpenSite">在站点里搜索 ↗</button>
     </div>
     <div id="stStatus" class="st-status"></div>
     <div id="stResults" class="song-grid"></div>
@@ -1169,18 +1180,32 @@
 
     <div class="setting-block">
       <div class="setting-head">
+        <span class="setting-name">跨域代理（可选）</span>
+        <span class="setting-val" id="proxyState">未设置</span>
+      </div>
+      <p class="setting-hint" style="margin:2px 0 8px;">歌曲宝 / 74520 / 无损音乐 / 音乐库 / MusicEnc 这些站点不发 CORS 头，浏览器不能直接读取。
+        填一个把地址拼进参数的代理即可启用站外音源，例如 <code>https://your-worker.example/?url={url}</code>（<code>{url}</code> 会被替换成地址编码后的目标链接）。</p>
+      <div class="stream-row" style="margin:0;">
+        <input id="proxyInput" type="url" placeholder="https://…/?url={url}" autocomplete="off">
+        <button class="ghost small" id="proxySave">保存</button>
+      </div>
+    </div>
+
+    <div class="setting-block">
+      <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.8</span>
+        <span class="setting-val" id="aboutVersion">v0.4.10</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-06</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.8</div>
+        <div class="au-head">本版本更新 · v0.4.10</div>
         <ul>
-          <li>修掉一个提示残留：选过「横屏对称」再切回普通/演示，顶部「请把设备横过来」不再赖在屏幕上</li>
-          <li>提示的显示/收起加了定时器互斥，快速来回切换模式也不会出现「收一半又弹回来」</li>
-          <li>横屏对称支持直接点判定：手机端点两块光中间那一圈（或任一光块本体）就能判，键位照旧可用</li>
-          <li>圆圈热区按屏幕尺寸自适应（约 0.115 × 短边），一组光只判一次，不会误连按</li>
+          <li>音源下拉新增 5 个站外源：歌曲宝、74520 无损、无损音乐 hi.cn、音乐库 yinyueku、MusicEnc 歌词库</li>
+          <li>这些站点不发 CORS 头，纯浏览器读不到；设置里新增「跨域代理」，填一个带 {url} 占位的代理即可在应用内抓取</li>
+          <li>没配代理时自动降级：显示「在站点里搜索 ↗」按钮，打开站点搜完把音频直链粘贴回「载入直链」即可</li>
+          <li>源连续拿不到结果会自动换下一个源（歌曲宝 → 74520 → hi.cn → 音乐库 → MusicEnc），状态栏实时显示当前在试哪个源</li>
+          <li>歌词兜底：整首音频下载并解码后如果仍然没有歌词，会自动去魔镜歌词网 mojigeci.com 取词，并按行均分生成时间轴</li>
         </ul>
       </div>
     </div>
@@ -1232,7 +1257,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.8</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.10</b></span></div>
     </div>
   </div>
 </div>
@@ -1301,9 +1326,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 'use strict';
 /* ============================== 版本 ============================== */
-/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 → v0.4.8 …）。
+/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 → v0.4.8 → v0.4.9 → v0.4.10 …）。
    改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.8';
+const RF_VERSION = 'v0.4.10';
 const RF_BUILD   = '2026-12-06';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -1438,6 +1463,7 @@ let libFilterBand = 'all', libSortMode = 'recent';   // 我的库：难度区间
 let navStack = ['import'];                          // 页面返回栈
 let streamHistory = [];                             // 流媒体搜索历史
 let streamRetry = null;                             // 失败重试回调
+let streamRetrySource = '';                          // 上次搜索用的站外源（失败时用来展示「在站点里搜索」）
 
 const $ = id => document.getElementById(id);
 const screens = ['import','analyze','ready','insight','game','result','settings','editor','library','stream','builtin'];
@@ -5873,8 +5899,32 @@ let streamItems = [];
 let pendingStreamLrc = '';
 
 /* GD 音乐台：公有接口走 JSONP（api.php 不带 CORS 头，但支持 callback 包裹）。
-   两个域名互为备份，偶发 503，所以按 host × 轮次重试。 */
-const GD_HOSTS = ['https://music-api.gdstudio.xyz/api.php', 'https://music.gdstudio.org/api.php'];
+   搜索顺序按需求「国内版（music.gdstudio.org）优先，反复重试仍失败再切国际版（music-api.gdstudio.xyz）」；
+   两个站点都会偶发 503 / 401，所以每个站点各试 attempts 次，并把健康度存进 localStorage：
+   国内版连续失败 2 次后，10 分钟内先走国际版，避免每次搜索都白等十几秒（冷却结束后自动恢复优先）。 */
+const GD_STATIONS = [
+  { id:'cn',   name:'国内版', hosts:['https://music.gdstudio.org/api.php'], attempts:2, timeout:6000 },
+  { id:'intl', name:'国际版', hosts:['https://music-api.gdstudio.xyz/api.php','https://music.gdstudio.xyz/api.php'], attempts:2, timeout:9000 }
+];
+const GD_HEALTH_KEY = 'rhythmforge_gd_health';
+const GD_COOLDOWN_MS = 10 * 60 * 1000;
+let gdStageHook = null;
+function gdStage(text){ if(gdStageHook){ try{ gdStageHook(text); }catch(e){} } }
+function gdHealth(){
+  try{ return JSON.parse(localStorage.getItem(GD_HEALTH_KEY) || '{}') || {}; }catch(e){ return {}; }
+}
+function gdMark(id, ok){
+  const h = gdHealth();
+  const prev = h[id] || {};
+  h[id] = { ok: !!ok, at: Date.now(), fails: ok ? 0 : ((prev.fails || 0) + 1) };
+  try{ localStorage.setItem(GD_HEALTH_KEY, JSON.stringify(h)); }catch(e){}
+}
+function gdOrder(){
+  const h = gdHealth();
+  const cn = h.cn;
+  const cnDown = cn && !cn.ok && (cn.fails || 0) >= 2 && (Date.now() - (cn.at || 0)) < GD_COOLDOWN_MS;
+  return cnDown ? ['intl','cn'] : ['cn','intl'];
+}
 const GD_LABEL = { netease:'网易云', tencent:'QQ 音乐', kugou:'酷狗', kuwo:'酷我', migu:'咪咕',
                    joox:'JOOX', tidal:'TIDAL', spotify:'Spotify', qobuz:'Qobuz', deezer:'Deezer',
                    ytmusic:'YouTube Music', apple:'Apple Music', bilibili:'哔哩哔哩', itunes:'iTunes' };
@@ -5913,12 +5963,24 @@ function gdJsonpOnce(qs, host, timeoutMs){
   });
 }
 async function gdApi(qs){
+  const order = gdOrder();
   let lastErr = null;
-  for(let round=0; round<2; round++){
-    for(const host of GD_HOSTS){
-      try{ return await gdJsonpOnce(qs, host); }
-      catch(e){ lastErr = e; }
+  for(let i=0; i<order.length; i++){
+    const st = GD_STATIONS.find(s => s.id === order[i]);
+    if(!st) continue;
+    for(let attempt=0; attempt<st.attempts; attempt++){
+      for(const host of st.hosts){
+        gdStage('GD 音乐台（' + st.name + '）第 ' + (attempt + 1) + '/' + st.attempts + ' 次尝试…');
+        try{
+          const data = await gdJsonpOnce(qs, host, st.timeout);
+          gdMark(st.id, true);
+          return data;
+        }catch(e){ lastErr = e; }
+      }
+      if(attempt < st.attempts - 1) await new Promise(r => setTimeout(r, 900 + attempt * 800));
     }
+    gdMark(st.id, false);
+    if(st.id === 'cn' && i < order.length - 1) gdStage('国内版没响应，自动切到国际版…');
   }
   throw lastErr || new Error('GD 音乐台接口不可用');
 }
@@ -5987,6 +6049,250 @@ async function fillStreamArt(){
     }
   };
   await Promise.all([worker(), worker(), worker()]);
+}
+
+/* ===================== 站外搜索源（需要跨域代理） ===================== */
+/* 这几个站都不发 Access-Control-Allow-Origin，浏览器直连必然失败：
+   1) 设置里填了代理 → 走代理抓页面；
+   2) 没填 → 抛出 SITE_ONLY，界面给「在站点里搜索 ↗」+ 直链输入。
+   源失败会自动换下一个源（见 runWebChain）。 */
+const PROXY_KEY = 'rhythmforge_proxy';
+function getProxy(){ try{ return (localStorage.getItem(PROXY_KEY) || '').trim(); }catch(e){ return ''; } }
+function setProxy(v){ try{ localStorage.setItem(PROXY_KEY, (v || '').trim()); }catch(e){} }
+function proxyUrlFor(url){
+  const tpl = getProxy();
+  if(!tpl) return '';
+  const enc = encodeURIComponent(url);
+  if(tpl.indexOf('{url}') >= 0) return tpl.replace(/\{url\}/g, enc);
+  return tpl + (tpl.indexOf('?') >= 0 ? '' : '?') + enc;
+}
+async function webGet(url, timeoutMs){
+  const timeout = timeoutMs || 12000;
+  const tryOne = async (u)=>{
+    const ctl = new AbortController();
+    const timer = setTimeout(()=> ctl.abort(), timeout);
+    try{
+      const r = await fetch(u, { signal: ctl.signal, mode: 'cors', credentials: 'omit' });
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.text();
+    }finally{ clearTimeout(timer); }
+  };
+  let lastErr = null;
+  try{ return await tryOne(url); }catch(e){ lastErr = e; }
+  const viaProxy = proxyUrlFor(url);
+  if(viaProxy){
+    try{ return await tryOne(viaProxy); }catch(e){ lastErr = e; }
+  }else{
+    const err = new Error('站点不允许跨域读取');
+    err.code = 'SITE_ONLY';
+    throw err;
+  }
+  throw lastErr || new Error('站点读取失败');
+}
+const SITE_ONLY = () => { const e = new Error('站点不允许跨域读取，请用「在站点里搜索」后粘贴直链'); e.code = 'SITE_ONLY'; return e; };
+
+/* ---- 歌曲宝 gequbao.com ---- */
+function parseGequbao(html){
+  const out = [], seen = new Set();
+  const re = /<a[^>]+href="\/music\/(\d+)"[^>]*>([\s\S]*?)<\/a>/g;
+  let m;
+  while((m = re.exec(html))){
+    const id = m[1];
+    const text = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if(!text || /播放|下载|收藏|评论/.test(text)) continue;
+    if(seen.has(id)) continue;
+    seen.add(id);
+    const seg = text.split(/\s+-\s+/);
+    let title = (seg[0] || text).trim();
+    let artist = (seg[1] || '').trim();
+    if(!artist){
+      const m2 = title.match(/^(.*?)\s*[-－]\s*(.+)$/);
+      if(m2){ title = m2[1].trim(); artist = m2[2].trim(); }
+    }
+    out.push({ title, artist, album: '', ms: 0, genre: '歌曲宝', art: '',
+      web: { src: 'gequbao', id, page: 'https://gequbao.com/music/' + id } });
+    if(out.length >= 24) break;
+  }
+  return out;
+}
+function looksAudioUrl(u){
+  if(!/^https?:/i.test(u)) return false;
+  return /\.(mp3|m4a|flac|aac|ogg|wav)(\?|#|$)/i.test(u) || /\/audio\/|music\.126\.net|\.music\.126\.net/i.test(u);
+}
+function parseGequbaoAudio(html){
+  const patterns = [
+    /<audio[^>]+src="(https?:\/\/[^"]+)"/i,
+    /["'](https?:\/\/[^"'\s]+\.(?:mp3|m4a|flac|aac))["']/i,
+    /id="btn-download-mp3"[^>]*href="([^"]+)"/i
+  ];
+  for(const re of patterns){
+    const m = html.match(re);
+    if(!m) continue;
+    let u = m[1];
+    if(u.indexOf('/dp/') === 0){
+      try{ u = atob(u.slice(4)); }catch(e){}
+    }
+    /* 歌曲宝多数曲目只给夸克网盘链接，那种不能直接当音频播 */
+    if(looksAudioUrl(u)) return u;
+  }
+  return '';
+}
+
+/* ---- 74520 无损音乐站 ---- */
+function parse74520(json){
+  let data = json;
+  if(typeof data === 'string'){ try{ data = JSON.parse(data); }catch(e){ return []; } }
+  const arr = (data && (data.data && (data.data.list || data.data.items || data.data)) ) || data.list || data.items || data.results || data.songs || [];
+  if(!Array.isArray(arr)) return [];
+  return arr.slice(0, 24).map(t=>{
+    const title = t.title || t.name || t.songName || t.song || '未知曲目';
+    const artist = (Array.isArray(t.artists) ? t.artists.join(' / ') : (t.artist || t.singer || t.author || ''));
+    const page = t.url || t.link || t.pageUrl || '';
+    return { title, artist, album: t.album || '', ms: (t.duration || t.time || 0) * (t.duration && t.duration < 10000 ? 1000 : 1),
+      genre: '74520 无损', art: t.cover || t.pic || '',
+      web: { src: 'dl74520', id: String(t.id || t.songId || title), page, audioUrl: t.playUrl || t.audioUrl || t.mp3 || t.url_mp3 || '' } };
+  });
+}
+
+/* ---- 歌词兜底：魔镜歌词网 mojigeci.com ---- */
+const MOJI_CREDIT = /^(作[词詞]|作曲|編曲|编曲|製作人?|制作人?|混音|母帶|母带|監制|监制|出品|錄音|录音|吉他|貝斯|鋼琴|钢琴|和聲|和声|弦樂|弦乐|統籌|统筹|發行|发行|策劃|策划|翻譯|翻译|羅馬拼音|罗马拼音)\s*[:：]/;
+function parseMojigeci(html){
+  const clean = s => s.replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  /* 魔镜歌詞网的正文按「行组」排列，每组的 original-text 就是一行原词 */
+  let lines = [];
+  const reOrig = /<div[^>]+class="[^"]*original-text[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
+  let m;
+  while((m = reOrig.exec(html))){ const t = clean(m[1]); if(t) lines.push(t); }
+  if(!lines.length){
+    const reTrans = /<div[^>]+class="[^"]*translation-text[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
+    while((m = reTrans.exec(html))){ const t = clean(m[1]); if(t) lines.push(t); }
+  }
+  if(!lines.length){
+    const m2 = html.match(/<meta[^>]+property="og:description"[^>]+content="([^"]*)"/i);
+    if(m2){
+      const text = clean(m2[1].replace(/^[^：:]{0,40}[：:]\s*/, ''));
+      lines = text.split(/[。！？!?]\s*/).map(s=> s.trim()).filter(Boolean);
+    }
+  }
+  return lines
+    .filter(s=> s && s.length < 120 && !MOJI_CREDIT.test(s))
+    .filter(s=> !/^(原歌詞|原歌词|羅馬音|罗马音|翻譯|翻译|中文歌詞|中文歌词)$/.test(s))
+    .slice(0, 60);
+}
+async function mojigeciLyric(title){
+  if(!title) return [];
+  const slug = encodeURIComponent(String(title).trim().replace(/\s+/g, ' '));
+  const html = await webGet('https://mojigeci.com/lyrics/' + slug, 12000);
+  return parseMojigeci(html);
+}
+const LRC_TS = /^\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/;
+function lrcTime(t){
+  const m = Math.floor(t / 60), s = t - m * 60;
+  return '[' + String(m).padStart(2, '0') + ':' + s.toFixed(2).padStart(5, '0') + ']';
+}
+/* 纯文本歌词 → 按行均分到整首曲子的 LRC（没有时间轴时用） */
+function linesToLRC(lines, duration){
+  const arr = (lines || []).filter(Boolean);
+  if(!arr.length) return '';
+  const start = 0.6;
+  const end = Math.max(start + 2, (duration || 60) - 1.2);
+  const step = (end - start) / arr.length;
+  return arr.map((t, i)=> lrcTime(start + i * step) + t).join('\n');
+}
+
+/* ---- 源的表与自动换源 ---- */
+const WEB_SOURCES = {
+  gequbao: {
+    id: 'gequbao', label: '歌曲宝', home: 'https://gequbao.com/',
+    searchUrl: q => 'https://gequbao.com/search-fallback?keyword=' + encodeURIComponent(q),
+    async search(q){
+      const html = await webGet(this.searchUrl(q));
+      const items = parseGequbao(html);
+      if(!items.length) throw new Error('歌曲宝没有解析到结果');
+      return items;
+    },
+    async resolve(it){
+      const html = await webGet(it.web.page);
+      const audio = parseGequbaoAudio(html) || it.web.audioUrl || '';
+      if(!audio) throw new Error('这首在歌曲宝没有直链音频（站点给的是网盘链接），换一首或换音源');
+      return { url: audio, lyricText: '' };
+    }
+  },
+  dl74520: {
+    id: 'dl74520', label: '74520 无损', home: 'https://dl.74520.xyz/',
+    searchUrl: q => 'https://dl.74520.xyz/search?keyword=' + encodeURIComponent(q),
+    async search(q){
+      const txt = await webGet('https://dl.74520.xyz/api/music/search?keyword=' + encodeURIComponent(q) + '&page=1&pageSize=24');
+      const items = parse74520(txt);
+      if(!items.length) throw new Error('74520 接口没有返回曲目');
+      return items;
+    },
+    async resolve(it){
+      if(it.web.audioUrl) return { url: it.web.audioUrl, lyricText: '' };
+      const txt = await webGet('https://dl.74520.xyz/api/music/resolve?id=' + encodeURIComponent(it.web.id));
+      let data = txt;
+      try{ data = JSON.parse(txt); }catch(e){}
+      const url = (data && (data.url || (data.data && (data.data.url || data.data.playUrl)))) || '';
+      if(!/^https?:/i.test(url)) throw new Error('74520 没有解析出音频地址');
+      return { url, lyricText: '' };
+    }
+  },
+  flac: {
+    id: 'flac', label: '无损音乐 hi.cn', home: 'https://flac.music.hi.cn/',
+    searchUrl: q => 'https://flac.music.hi.cn/?s=' + encodeURIComponent(q),
+    async search(){ throw SITE_ONLY(); },
+    async resolve(){ throw SITE_ONLY(); }
+  },
+  yinyueku: {
+    id: 'yinyueku', label: '音乐库 yinyueku.cn', home: 'https://yinyueku.cn/',
+    searchUrl: q => 'https://yinyueku.cn/?keyword=' + encodeURIComponent(q),
+    async search(){ throw SITE_ONLY(); },
+    async resolve(){ throw SITE_ONLY(); }
+  },
+  musicenc: {
+    id: 'musicenc', label: 'MusicEnc 歌词库', home: 'https://musicenc.com/',
+    searchUrl: q => 'https://musicenc.com/?search=' + encodeURIComponent(q),
+    async search(){ throw SITE_ONLY(); },
+    async resolve(){ throw SITE_ONLY(); }
+  }
+};
+const WEB_IDS = ['gequbao', 'dl74520', 'flac', 'yinyueku', 'musicenc'];
+function sourceLabel(id){
+  if(WEB_SOURCES[id]) return WEB_SOURCES[id].label;
+  if(id === 'itunes') return 'iTunes';
+  return GD_LABEL[id] || id;
+}
+/* 失败就换下一个源：primary 试 2 次，其余各 1 次；返回结果并记住来源 */
+let lastUsedSource = '';
+async function runWebChain(primary, q){
+  const order = [primary].concat(WEB_IDS.filter(id=> id !== primary));
+  let lastErr = null, tries = 0;
+  for(const id of order){
+    const src = WEB_SOURCES[id];
+    if(!src) continue;
+    const attempts = id === primary ? 2 : 1;
+    for(let attempt = 0; attempt < attempts; attempt++){
+      tries++;
+      setStreamStatus('正在「' + src.label + '」里搜索「' + q + '」' + (attempt ? '（第 ' + (attempt + 1) + ' 次）' : '') + '…', true);
+      try{
+        const got = await src.search(q);
+        if(got && got.length){ lastUsedSource = id; return got; }
+      }catch(e){
+        lastErr = e;
+        if(e && e.code === 'SITE_ONLY') break;   /* 没有代理，直接换下一个源 */
+      }
+    }
+    if(tries && id !== order[order.length - 1]){
+      setStreamStatus('「' + src.label + '」没拿到，自动换到下一个源…', true);
+    }
+  }
+  const err = lastErr || new Error('这些站点都没返回结果');
+  if(err.code !== 'SITE_ONLY') err.message = err.message || '站外音源都失败了';
+  throw err;
 }
 
 async function itunesSearch(q, country){
@@ -6120,12 +6426,18 @@ async function doStreamSearch(){
           break;
         }
       }
-    }else{
-      let lastErr = null;
-      for(let attempt=0; attempt<2 && !got.length; attempt++){
-        if(attempt) setStreamStatus('「' + (GD_LABEL[provider] || provider) + '」没响应，正在重试…', true);
-        try{ got = await gdSearch(q, provider); }catch(err){ lastErr = err; }
+    }else if(WEB_IDS.indexOf(provider) >= 0){
+      streamRetrySource = provider;
+      got = await runWebChain(provider, q);
+      if(got.length && lastUsedSource && lastUsedSource !== provider){
+        toast('「' + sourceLabel(provider) + '」没拿到，已自动换源到「' + sourceLabel(lastUsedSource) + '」');
       }
+    }else{
+      /* 国内版优先：gdApi 内部按「国内 ×2 → 国际 ×2」重试，状态实时写进 #stStatus */
+      if(gdOrder()[0] === 'intl') setStreamStatus('国内版上次连续失败，这次先走国际版（10 分钟后自动再试国内）…', true);
+      gdStageHook = t => setStreamStatus(t, true);
+      let lastErr = null;
+      try{ got = await gdSearch(q, provider); }catch(err){ lastErr = err; }
       if(!got.length && provider !== 'netease'){
         setStreamStatus('换成网易云再试一次…', true);
         try{
@@ -6134,6 +6446,7 @@ async function doStreamSearch(){
           if(got.length) toast('「' + (GD_LABEL[provider] || provider) + '」这个音源暂时取不到，已自动换成网易云');
         }catch(err){ lastErr = lastErr || err; }
       }
+      gdStageHook = null;
       if(!got.length && lastErr) throw lastErr;
     }
     streamItems = got;
@@ -6147,16 +6460,26 @@ async function doStreamSearch(){
     if(list) list.innerHTML = '';
     setStreamStatus('搜索失败：' + (e.message || e), false);
     streamRetry = ()=> doStreamSearch();
+    const isWeb = WEB_IDS.indexOf(streamRetrySource) >= 0 || (e && e.code === 'SITE_ONLY');
+    const site = WEB_SOURCES[streamRetrySource];
     const box = document.createElement('div');
     box.className = 'empty-box';
-    box.innerHTML = '<div class="empty-ico">📡</div><p>GD 音乐台偶尔会限流（503），稍等几秒重试，或换个音源</p>' +
-      '<div class="empty-acts"><button class="primary" type="button" data-act="retry">↻ 重试搜索</button>' +
-      '<button class="ghost" type="button" data-act="nostream">换个音源</button></div>';
+    box.innerHTML = '<div class="empty-ico">📡</div><p>' + (isWeb
+        ? (proxyUrlFor('https://example.com') ? '这些站点都没拿到结果：可在「设置 → 跨域代理」里换个代理后重试，或直接用站点搜索后粘贴直链' : '这些站点不发送 CORS 头，浏览器不能直接读取。填好「设置 → 跨域代理」即可在应用内搜索，或用站点搜索后把音频直链粘贴回来')
+        : '国内版与国际版 GD 音乐台都没响应（常见 503 限流 / 401 鉴权），稍等几秒重试，或换个音源') + '</p>' +
+      '<div class="empty-acts">' +
+        '<button class="primary" type="button" data-act="retry">↻ 重试搜索</button>' +
+        (site ? '<button class="ghost" type="button" data-act="site">在站点里搜索 ↗</button>' : '') +
+        '<button class="ghost" type="button" data-act="nostream">换个音源</button>' +
+      '</div>';
     box.addEventListener('click', ev=>{
       const b = ev.target.closest('[data-act]');
       if(!b) return;
       if(b.dataset.act === 'retry') doStreamSearch();
-      else if($('stSource')){ $('stSource').focus(); toast('在顶部下拉里换个音源再搜'); }
+      else if(b.dataset.act === 'site' && site){
+        const q2 = ($('stQuery') && $('stQuery').value || '').trim();
+        window.open(site.searchUrl(q2), '_blank', 'noopener');
+      }else if($('stSource')){ $('stSource').focus(); toast('在顶部下拉里换个音源再搜'); }
     });
     if(list) list.appendChild(box);
   }
@@ -6191,6 +6514,27 @@ async function loadAudioUrl(url, title, key, opts){
   const buf = await audioCtx.decodeAudioData(ab.slice(0));
   if(!buf || !buf.duration) throw new Error('无法解码该音频');
   if(buf.duration < 5) throw new Error('音频过短（至少 5 秒）');
+  /* 歌词兜底：音频下载好了但一直没有歌词 → 去魔镜歌词网找词，按行均分生成时间轴 */
+  if(!lyrics.length && !lrcRaw){
+    const wantTitle = (opts.lyricTitle || title || '').trim();
+    const bareTitle = wantTitle.split(/\s+-\s+/)[0].trim();
+    if(bareTitle){
+      $('analyzeText').textContent = '找歌词…';
+      $('analyzeBar').style.width = '8%';
+      try{
+        let lines = [];
+        try{ lines = await mojigeciLyric(bareTitle); }catch(e){ lines = []; }
+        if(!lines.length && opts.lyricTitle2){ try{ lines = await mojigeciLyric(opts.lyricTitle2); }catch(e){} }
+        if(lines.length){
+          lrcRaw = linesToLRC(lines, buf.duration);
+          lyrics = parseLRC(lrcRaw);
+          lyricIndex = -1; lastCurText = '';
+          if($('lrcStatus')) $('lrcStatus').textContent = '歌词已加载：' + lyrics.length + ' 行（魔镜歌词网）';
+          toast('没找到时间轴歌词，已从魔镜歌词网取词并按行对齐');
+        }
+      }catch(e){ /* 歌词是可选装饰 */ }
+    }
+  }
   let saveInfo = null;
   if(opts.save){
     const fname = (title || '流媒体音频').replace(/[\\/:*?"<>|]/g, '_').slice(0, 60) + '.mp3';
@@ -6224,7 +6568,18 @@ async function streamLoad(idx, act){
     let url = it.preview;
     let key = 'itunes|' + it.title + '|' + it.artist;
     let lrc = '';
+    if(it.web){
+      const src = WEB_SOURCES[it.web.src];
+      if(!src) throw new Error('未知的站外音源');
+      setBtns('解析站点…', true);
+      setStreamStatus('正在「' + src.label + '」里解析《' + it.title + '》的音频地址…', true);
+      const r = await src.resolve(it);
+      url = r.url;
+      key = 'web|' + it.web.src + '|' + (it.web.id || it.title);
+      if(r.lyricText) lrc = r.lyricText;
+    }
     if(it.gd){
+      gdStageHook = t => setStreamStatus(t, true);
       setBtns('取音源…', true);
       url = await gdAudio(it);
       key = 'gd|' + it.gd.source + '|' + it.gd.id;
@@ -6245,7 +6600,8 @@ async function streamLoad(idx, act){
     setBtns('下载中…', true);
     setStreamStatus('正在下载并分析《' + it.title + '》…', true);
     await loadAudioUrl(url, it.title + (it.artist ? ' - ' + it.artist : ''), key,
-      { save: true, artist: it.artist, gd: it.gd || null, cover: cover });
+      { save: true, artist: it.artist, gd: it.gd || null, cover: cover,
+        lyricTitle: it.title, lyricTitle2: it.artist ? it.title + ' ' + it.artist : '' });
     if(act === 'save'){
       // 导入并留在我的库：返回时能看到新条目
       navStack = ['import', 'library'];
@@ -6265,6 +6621,7 @@ async function streamLoad(idx, act){
     }
     setStreamStatus('导入失败：' + msg, false);
   }finally{
+    gdStageHook = null;
     if(row) row.classList.remove('loading');
     setBtns('', false);
   }
@@ -6316,11 +6673,49 @@ function bindNewUI(){
   if($('stGo')) $('stGo').addEventListener('click', doStreamSearch);
   if($('stSource')){
     const syncSource = ()=>{
+      const v = $('stSource').value;
       const sel = $('stCountry');
-      if(sel) sel.style.display = ($('stSource').value === 'itunes') ? '' : 'none';
+      if(sel) sel.style.display = (v === 'itunes') ? '' : 'none';
+      const siteRow = $('stSiteRow');
+      if(siteRow) siteRow.style.display = (WEB_IDS.indexOf(v) >= 0) ? '' : 'none';
+      const note = $('stSiteNote');
+      if(note){
+        note.textContent = proxyUrlFor('https://example.com')
+          ? '已配置代理：会先尝试在应用内抓取结果'
+          : '该站不发送 CORS 头，浏览器读不到结果（可在设置里填代理，或点右侧按钮去站点搜索）';
+      }
+      const hint = $('stHint');
+      if(hint){
+        if(v === 'itunes') hint.textContent = 'iTunes 只给 30 秒试听片段，适合快速试玩；需要整首请换 GD / 站点源，或粘贴直链。';
+        else if(WEB_IDS.indexOf(v) >= 0) hint.textContent = '站外音源（' + sourceLabel(v) + '）：先在应用内抓取，源连续失败会自动换下一个源；抓不到时用「在站点里搜索」打开站点，再把音频直链粘贴回来。歌词缺失时会去魔镜歌词网补词。';
+        else hint.textContent = '在 GD 音乐台里搜索在线曲目，取整首歌后自动生成谱面并带上歌词；导入后可保存到「我的库」。';
+      }
     };
     $('stSource').addEventListener('change', syncSource);
     syncSource();
+  }
+  if($('stOpenSite')) $('stOpenSite').addEventListener('click', ()=>{
+    const id = $('stSource') ? $('stSource').value : '';
+    const src = WEB_SOURCES[id];
+    const q = ($('stQuery') && $('stQuery').value || '').trim();
+    if(src){
+      window.open(src.searchUrl(q), '_blank', 'noopener');
+      toast('已在新标签打开「' + src.label + '」，找到音频后复制直链粘贴回来');
+    }else{
+      toast('当前音源不需要打开站点', true);
+    }
+  });
+  if($('proxyInput') && $('proxySave')){
+    $('proxyInput').value = getProxy();
+    const paintProxy = ()=>{ if($('proxyState')) $('proxyState').textContent = getProxy() ? '已设置' : '未设置'; };
+    paintProxy();
+    $('proxySave').addEventListener('click', ()=>{
+      setProxy($('proxyInput').value);
+      paintProxy();
+      const ss = $('stSource');
+      if(ss) ss.dispatchEvent(new Event('change'));
+      toast(getProxy() ? '代理已保存，站外音源现在可以尝试直接抓取' : '已清空代理，站外音源改用「打开站点搜索」');
+    });
   }
   if($('stQuery')) $('stQuery').addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); doStreamSearch(); } });
   if($('stResults')) $('stResults').addEventListener('click', e=>{

@@ -2,12 +2,48 @@
 
 导入任意音频，自动分析并生成可游玩谱面的节奏游戏（单文件 HTML，无外部依赖）。
 
-**当前版本：v0.4.8**（2026-12-06）· 版本号定义在 `index.html` 顶部的 `RF_VERSION`，
+**当前版本：v0.4.10**（2026-12-06）· 版本号定义在 `index.html` 顶部的 `RF_VERSION`，
 首页页脚 / 设置「关于」/ 游戏内页脚 / 谱面编辑器底部 / 分享卡 / 网页标题同步展示。
 
 > 版本号规则：每次更新把第三位 +1（v0.4.0 → v0.4.1 → v0.4.2 …）。设置页「关于」展示当前版本更新内容。
 
 ## 更新日志
+
+### v0.4.10 · 2026-12-06
+
+- **新增 5 个站外音源**（`WEB_SOURCES`）：歌曲宝 `gequbao.com`、74520 无损 `dl.74520.xyz`、
+  无损音乐 `flac.music.hi.cn`、音乐库 `yinyueku.cn`、MusicEnc 歌词库 `musicenc.com`
+- 这 5 个站**都不发 `Access-Control-Allow-Origin`**，浏览器直连必然失败，因此做了两条路径：
+  1. 设置页「跨域代理（可选）」：填一个带 `{url}` 占位的地址（如 `https://your-worker.example/?url={url}`），
+     `webGet()` 会自动把目标地址编码后拼进去，站外源即可在应用内搜索；
+  2. 没配代理：界面显示「在站点里搜索 ↗」（`window.open` 打开该站搜索页，如
+     `https://gequbao.com/search-fallback?keyword=`、`https://musicenc.com/?search=`），
+     找到音频后用「载入直链」粘贴回来。
+- **自动换源**：`runWebChain()` 先试选中的源（2 次），失败后按
+  `gequbao → dl74520 → flac → yinyueku → musicenc` 依次尝试（各 1 次），
+  命中后 toast「已自动换源到「xxx」」，状态栏实时显示当前在试哪个源、第几次。
+- **歌词兜底**：`loadAudioUrl()` 在 `decodeAudioData` 之后仍没有歌词时，用 `mojigeciLyric()` 抓
+  `https://mojigeci.com/lyrics/<歌名>`，解析 `.original-text` 行组（自动剔除作词/作曲/製作人等行），
+  再用 `linesToLRC()` 按整曲时长均分生成时间轴（提示「已从魔镜歌词网取词并按行对齐」）。
+- 解析器：`parseGequbao()`（搜索页 `/music/ID` 卡片 → 标题/歌手）、`parseGequbaoAudio()`（页面里的直链或 `/dp/<base64>`，非音频/网盘链接会明确报错）、
+  `parse74520()`（兼容 `data.list` / `data[]` / `results[]` 三种 JSON 形状）、`parseMojigeci()`。
+- 实测：歌曲宝搜索解析 19 条（群青 / 夜に駆ける / 勇者 …）；魔镜歌詞网同一页解析出 56 行原词并生成 56 行 LRC；
+  自动换源（从 flac 起跑）在 0.4s 内切到歌曲宝并返回 19 条；无代理时 5 个源全部 `SITE_ONLY`，3s 内给出「在站点里搜索」入口。
+- 版本号 v0.4.10，`sw.js` 缓存 `rf-v0.4.10-1`
+
+### v0.4.9 · 2026-12-06
+
+- **GD 音乐台改为「国内版优先」**：`GD_STATIONS` 定义两个站点，
+  `cn = https://music.gdstudio.org/api.php`（`attempts:2`、超时 6s），
+  `intl = https://music-api.gdstudio.xyz/api.php` + 备用 `https://music.gdstudio.xyz/api.php`（`attempts:2`、超时 9s）
+- `gdApi()` 按 `gdOrder()` 顺序逐个站点尝试；国内版两次都失败才切国际版，中间 `gdStage()` 把进度写进搜索状态栏
+- **健康缓存**：`rhythmforge_gd_health` 记录每个站点的失败次数；国内版连续失败 2 次后 10 分钟内先走国际版，
+  国内版成功后立刻恢复优先（避免每次搜索都白等十几秒）
+- 搜索失败时的空态文案改为「国内版与国际版都没响应（常见 503 限流 / 401 鉴权）」
+- 实测（2026-12-06 本机网络）：`.org` 返回 **401**、`music-api.gdstudio.xyz` 返回 **503**，UI 依次显示
+  「国内版第 1/2 次尝试 → 第 2/2 次 → 已切到国际版 → 第 1/2 次」后给出重试入口；路由逻辑用 stub 验证：
+  `cn 全失败 → intl 成功`、连败 2 次后直连 intl、`gdMark('cn',true)` 后立刻回到国内优先
+- 版本号升到 v0.4.9，`sw.js` 缓存版本 `rf-v0.4.9-1`
 
 ### v0.4.8 · 2026-12-06
 
