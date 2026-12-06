@@ -37,7 +37,7 @@
 
   延迟校准（设置页）：
   - 首页「⚙️ 设置」或暂停菜单「⚙️ 延迟设置」进入，-300ms ~ +300ms 可调；
-  - 「🎯 自动校准」播放 8 拍节拍器，跟着「嗒」声点 TAP（或按空格），按中位数自动应用；
+  - 「🎯 自动校准」播放 16 拍节拍器：前 8 拍先听、后 8 拍跟着「嗒」声点 TAP（或按空格），按中位数自动应用；
   - 偏移统一作用于落点/判定/Hold 进度/Miss 判定（playT() = songTime - offset），
     正值 = 音符更晚抵达判定线；值写入 localStorage，刷新后保留。
 
@@ -61,7 +61,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.11 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.12 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -233,6 +233,12 @@
   #lyrics{left:50%; transform:translateX(-50%); bottom:calc(5.5% + env(safe-area-inset-bottom)); text-align:center; width:min(680px,90vw); pointer-events:none; z-index:4;}
   .lyric{transition:opacity .4s ease; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:2px 0;}
   .lyric.prev,.lyric.next{display:none;}
+  /* 歌词太长时改成来回滚动，保证整句都能看完 */
+  .lyric.cur.marquee{text-overflow:clip; -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);}
+  .lyric.cur.marquee > span{display:inline-block; white-space:nowrap; will-change:transform;
+    animation:lyricRoll var(--dur,6s) ease-in-out infinite alternate;}
+  @keyframes lyricRoll{from{transform:translateX(0);} to{transform:translateX(var(--shift,0px));}}
   .lyric.cur{font-size:clamp(15px,3.2vw,22px); font-weight:700; letter-spacing:.4px; opacity:.92;
     background:linear-gradient(92deg,#5de0ff 0%,#9ae6ff 30%,#ffffff 55%,#ffd166 100%);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
@@ -366,7 +372,6 @@
     filter:drop-shadow(0 0 26px rgba(93,224,255,.5)) drop-shadow(0 0 40px rgba(255,93,162,.28));
     letter-spacing:.02em;
   }
-  html[data-theme="neon"] .hero-badge{display:none;}
   html[data-theme="neon"] .lyric.cur{
     background:linear-gradient(92deg,#5de0ff 0%,#a7f3ff 32%,#ffffff 52%,#ffb3d6 76%,#ff5da2 100%);
     -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
@@ -445,6 +450,117 @@
   html[data-theme="starry"] .lv-pill{box-shadow:0 0 12px color-mix(in srgb, var(--lv,#ffd76e) 26%, transparent);}
   html[data-theme="starry"] #heroCanvas{filter:saturate(1.08);}
   #themeHint b{color:var(--accent);}
+
+  /* ============================== MIUIX 浅色 / 深色主题 ============================== */
+  :root[data-theme="miuix-light"]{
+    --bg:#eef2fa; --panel:#ffffff; --panel2:#f4f7fd; --line:rgba(47,107,255,.18);
+    --accent:#2f6bff; --accent2:#e0479b; --good:#0fb56a; --miss:#e23b4e;
+    --text:#16203a; --dim:#68758f;
+    --glow:rgba(47,107,255,.28);
+  }
+  html[data-theme="miuix-light"] body{
+    background:
+      radial-gradient(1100px 620px at 50% -12%, #ffffff 0%, transparent 62%),
+      radial-gradient(900px 560px at 88% 108%, #e3ecff 0%, transparent 58%),
+      linear-gradient(180deg,#f7f9ff 0%,#eef2fa 52%,#e6ecf8 100%);
+    color:var(--text);
+  }
+  html[data-theme="miuix-light"] #screen-import h1{
+    background:linear-gradient(96deg,#2f6bff 0%,#6a5cff 38%,#a855f7 62%,#e0479b 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 6px 18px rgba(47,107,255,.18));
+  }
+  html[data-theme="miuix-light"] .lyric.cur{
+    background:linear-gradient(92deg,#2f6bff 0%,#5b6bff 45%,#8b5cf6 78%,#e0479b 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 2px 6px rgba(255,255,255,.9));
+  }
+  html[data-theme="miuix-light"] button{background:#fff; border-color:rgba(47,107,255,.2); color:var(--text);
+    box-shadow:0 2px 8px rgba(40,70,140,.06);}
+  html[data-theme="miuix-light"] button:hover{background:#f2f6ff; border-color:rgba(47,107,255,.42);}
+  html[data-theme="miuix-light"] button.primary{background:linear-gradient(135deg,#2f6bff,#6a8cff); color:#fff; border:none;
+    box-shadow:0 10px 24px rgba(47,107,255,.28);}
+  html[data-theme="miuix-light"] button.ghost{background:rgba(255,255,255,.7);}
+  html[data-theme="miuix-light"] .home-btn{border-color:rgba(47,107,255,.22); background:linear-gradient(160deg,#ffffff,#f1f5ff);}
+  html[data-theme="miuix-light"] .home-btn-main{border-color:rgba(47,107,255,.5); background:linear-gradient(150deg,#ffffff,#eaf1ff); box-shadow:0 12px 30px rgba(47,107,255,.14);}
+  html[data-theme="miuix-light"] .home-btn:hover{border-color:var(--accent); box-shadow:0 10px 26px rgba(47,107,255,.16);}
+  html[data-theme="miuix-light"] .song-card,html[data-theme="miuix-light"] .settings-card,html[data-theme="miuix-light"] .ready-card,
+  html[data-theme="miuix-light"] .editor-card,html[data-theme="miuix-light"] .result-card,html[data-theme="miuix-light"] .lib-card{box-shadow:0 8px 26px rgba(40,70,140,.08);}
+  html[data-theme="miuix-light"] .song-card:hover{border-color:var(--accent); background:#f4f8ff;}
+  html[data-theme="miuix-light"] .song-card:active{background:#eaf1ff;}
+  html[data-theme="miuix-light"] .diff-btn.sel{background:rgba(47,107,255,.08); box-shadow:0 0 0 1px rgba(47,107,255,.34) inset;}
+  html[data-theme="miuix-light"] .dropzone-mini{background:rgba(47,107,255,.03);}
+  html[data-theme="miuix-light"] .dropzone-mini:hover,html[data-theme="miuix-light"] .dropzone-mini.drag{border-color:var(--accent); background:rgba(47,107,255,.07);}
+  html[data-theme="miuix-light"] #analyzeBar{background:linear-gradient(90deg,#2f6bff,#8b5cf6);}
+  html[data-theme="miuix-light"] .cal-box{background:rgba(47,107,255,.05); border-color:rgba(47,107,255,.24);}
+  html[data-theme="miuix-light"] .cal-tap{background:linear-gradient(135deg,#2f6bff,#6a8cff); color:#fff;}
+  html[data-theme="miuix-light"] .slider-row input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#dbe4f7,#2f6bff,#dbe4f7);}
+  html[data-theme="miuix-light"] .slider-row input[type=range]::-moz-range-track{background:linear-gradient(90deg,#dbe4f7,#2f6bff,#dbe4f7);}
+  html[data-theme="miuix-light"] .slider-row input[type=range]::-webkit-slider-thumb{border-color:#fff; box-shadow:0 2px 10px rgba(47,107,255,.4);}
+  html[data-theme="miuix-light"] .slider-row input[type=range]::-moz-range-thumb{border-color:#fff; box-shadow:0 2px 10px rgba(47,107,255,.4);}
+  html[data-theme="miuix-light"] #toast{background:rgba(255,255,255,.97); border-color:rgba(47,107,255,.24); color:var(--text);
+    box-shadow:0 10px 30px rgba(40,70,140,.14);}
+  html[data-theme="miuix-light"] .hud{color:var(--text);}
+  html[data-theme="miuix-light"] .hud small{color:var(--dim);}
+  html[data-theme="miuix-light"] #hud-combo .num{text-shadow:0 2px 12px rgba(47,107,255,.28);}
+  html[data-theme="miuix-light"] .page-head{background:rgba(255,255,255,.8); border-bottom:1px solid rgba(47,107,255,.12);}
+  html[data-theme="miuix-light"] #boot{background:radial-gradient(900px 620px at 50% 18%, #ffffff 0%, #eef2fa 62%, #e2e9f7 100%);}
+  html[data-theme="miuix-light"] #boot .boot-glow{background:radial-gradient(circle, rgba(47,107,255,.16) 0%, rgba(47,107,255,0) 68%);}
+  html[data-theme="miuix-light"] #boot .boot-bar{background:rgba(47,107,255,.14);}
+  html[data-theme="miuix-light"] #boot .boot-bar i{background:linear-gradient(90deg,#2f6bff,#8b5cf6);}
+  html[data-theme="miuix-light"] #boot .boot-title{background:linear-gradient(96deg,#2f6bff,#6a5cff 45%,#e0479b); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  html[data-theme="miuix-light"] #rotateHint{background:rgba(255,255,255,.94); border-color:rgba(47,107,255,.3); box-shadow:0 18px 40px rgba(40,70,140,.16);}
+  html[data-theme="miuix-light"] .lv-pill{box-shadow:0 0 0 1px rgba(47,107,255,.12);}
+  html[data-theme="miuix-light"] body.mirror-mode #screen-game{background:#eef2fa;}
+
+  :root[data-theme="miuix-dark"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:rgba(255,255,255,.12);
+    --accent:#79b0ff; --accent2:#ff7aa8; --good:#4ad991; --miss:#ff6b8a;
+    --text:#e8ecf5; --dim:#8b93a6;
+    --glow:rgba(121,176,255,.42);
+  }
+  html[data-theme="miuix-dark"] body{
+    background:
+      radial-gradient(1000px 620px at 50% -10%, #1d2434 0%, transparent 62%),
+      radial-gradient(860px 560px at 86% 110%, #161a24 0%, transparent 58%),
+      linear-gradient(180deg,#131519 0%,#0f1115 55%,#080a0d 100%);
+    color:var(--text);
+  }
+  html[data-theme="miuix-dark"] #screen-import h1{
+    background:linear-gradient(96deg,#79b0ff 0%,#9ec2ff 40%,#c9b6ff 68%,#ff9ec0 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 6px 22px rgba(121,176,255,.28));
+  }
+  html[data-theme="miuix-dark"] .lyric.cur{
+    background:linear-gradient(92deg,#79b0ff 0%,#a9c8ff 42%,#ffffff 62%,#ffc266 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(0,0,0,.7));
+  }
+  html[data-theme="miuix-dark"] button:hover{background:#252b36; border-color:rgba(255,255,255,.22);}
+  html[data-theme="miuix-dark"] button.primary{background:linear-gradient(135deg,#4d90e8,#8fc0ff); color:#06131f; border:none; font-weight:700;}
+  html[data-theme="miuix-dark"] button.ghost{background:rgba(255,255,255,.04);}
+  html[data-theme="miuix-dark"] .home-btn{border-color:rgba(121,176,255,.26); background:linear-gradient(160deg,rgba(121,176,255,.10),rgba(255,255,255,.02));}
+  html[data-theme="miuix-dark"] .home-btn-main{border-color:rgba(121,176,255,.5); background:linear-gradient(150deg,rgba(121,176,255,.18),rgba(201,182,255,.08));}
+  html[data-theme="miuix-dark"] .home-btn:hover{border-color:var(--accent); box-shadow:0 0 24px rgba(121,176,255,.18);}
+  html[data-theme="miuix-dark"] .song-card:hover{border-color:var(--accent); background:#20252f;}
+  html[data-theme="miuix-dark"] .song-card:active{background:#1b1f27;}
+  html[data-theme="miuix-dark"] .diff-btn.sel{background:rgba(121,176,255,.12);}
+  html[data-theme="miuix-dark"] .dropzone-mini{background:rgba(121,176,255,.03);}
+  html[data-theme="miuix-dark"] .dropzone-mini:hover,html[data-theme="miuix-dark"] .dropzone-mini.drag{border-color:var(--accent); background:rgba(121,176,255,.08);}
+  html[data-theme="miuix-dark"] #analyzeBar{background:linear-gradient(90deg,#4d90e8,#8fc0ff);}
+  html[data-theme="miuix-dark"] .cal-box{background:rgba(121,176,255,.06); border-color:rgba(121,176,255,.26);}
+  html[data-theme="miuix-dark"] .cal-tap{background:linear-gradient(135deg,#4d90e8,#8fc0ff); color:#06131f;}
+  html[data-theme="miuix-dark"] .slider-row input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#242a36,#79b0ff,#242a36);}
+  html[data-theme="miuix-dark"] .slider-row input[type=range]::-moz-range-track{background:linear-gradient(90deg,#242a36,#79b0ff,#242a36);}
+  html[data-theme="miuix-dark"] .slider-row input[type=range]::-webkit-slider-thumb{border-color:#0f1115; box-shadow:0 0 12px rgba(121,176,255,.6);}
+  html[data-theme="miuix-dark"] .slider-row input[type=range]::-moz-range-thumb{border-color:#0f1115; box-shadow:0 0 12px rgba(121,176,255,.6);}
+  html[data-theme="miuix-dark"] #toast{background:rgba(23,26,33,.96); border-color:rgba(121,176,255,.26);}
+  html[data-theme="miuix-dark"] #hud-combo .num{text-shadow:0 0 18px rgba(121,176,255,.7);}
+  html[data-theme="miuix-dark"] #boot{background:radial-gradient(900px 620px at 50% 16%, #1b2232 0%, #0f1115 64%, #070810 100%);}
+  html[data-theme="miuix-dark"] #boot .boot-bar i{background:linear-gradient(90deg,#4d90e8,#8fc0ff);}
+  html[data-theme="miuix-dark"] #boot .boot-title{background:linear-gradient(96deg,#79b0ff,#c9b6ff 50%,#ff9ec0); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  html[data-theme="miuix-dark"] #rotateHint{background:rgba(20,23,30,.94); border-color:rgba(121,176,255,.3);}
+  html[data-theme="miuix-dark"] body.mirror-mode #screen-game{background:#06070a;}
 
   /* ============================== 启动加载页 / 旋转提示 ============================== */
   #boot{position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
@@ -526,7 +642,6 @@
   #screen-import > :not(#heroCanvas){position:relative; z-index:1;}
   .home-inner{width:min(880px,100%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; margin:auto 0;}
   .hero-badge{font-size:10px; letter-spacing:4px; color:var(--accent); opacity:.75; margin-bottom:10px; text-transform:uppercase;}
-  html[data-theme="neon"] .hero-badge{display:none;}
   .home-actions{display:grid; grid-template-columns:1fr 1fr; gap:14px; width:min(720px,100%); margin:26px 0 12px;}
   .home-btn{display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:20px 20px 18px; min-height:132px;
     border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text);
@@ -623,9 +738,10 @@
 
   /* 设置页扩展 */
   .setting-block + .setting-block,.setting-block + .cal-box,.cal-box + .setting-block{margin-top:14px;}
-  .theme-row{display:flex; gap:8px; margin-top:10px;}
-  .theme-btn{flex:1; padding:10px 8px; font-size:13px; border-radius:10px;}
+  .theme-row{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  .theme-btn{flex:1 1 104px; padding:10px 8px; font-size:13px; border-radius:10px; white-space:nowrap;}
   .theme-btn.sel{border-color:var(--accent); color:var(--accent); background:rgba(95,242,228,.08);}
+  html[data-theme="miuix-light"] .theme-btn.sel{background:rgba(47,107,255,.10);}
   .switch-row{display:flex; align-items:center; justify-content:space-between; gap:14px;}
   .switch{position:relative; width:52px; height:30px; min-height:0; min-width:0; border-radius:15px; background:var(--line); cursor:pointer; transition:background .2s; border:none; padding:0; flex-shrink:0; box-sizing:border-box; line-height:1;}
   .switch::after{content:''; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#dfe9f5; transition:transform .2s, background .2s;}
@@ -666,6 +782,31 @@
     #lrcRow{flex-wrap:wrap;}
     #btnLrc{width:100%; white-space:nowrap;}
     #lrcStatus{width:100%; max-width:100%; text-align:center; margin-top:2px;}
+  }
+
+  /* 窄屏手机：去掉底部多余留白，把标题顶上去、按钮压到底，画面铺满一屏 */
+  @media (max-width:520px){
+    #screen-import{
+      justify-content:flex-start;
+      padding:clamp(12px,3.2vh,26px) max(14px, env(safe-area-inset-right)) calc(2px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+    .home-inner{min-height:100%; margin:0; justify-content:flex-start;}
+    .home-inner .hero-badge{margin-top:auto; margin-bottom:8px;}
+    .home-actions{margin-top:auto; margin-bottom:10px;}
+    .home-minor{margin-top:0;}
+    .home-inner .app-version{margin-top:12px; margin-bottom:0;}
+    .page-body{padding-bottom:calc(6px + env(safe-area-inset-bottom));}
+    .page-screen{padding-bottom:0;}
+    #screen-settings{padding:10px 12px calc(4px + env(safe-area-inset-bottom));}
+    .settings-card{margin-bottom:0;}
+    #screen-ready,#screen-result{padding:10px 12px calc(4px + env(safe-area-inset-bottom));}
+  }
+  @media (max-height:640px){
+    #screen-import{padding-top:8px; padding-bottom:calc(2px + env(safe-area-inset-bottom));}
+    #screen-import .hero-badge{margin-top:2px; margin-bottom:4px;}
+    #screen-import .subtitle{margin:6px 0 10px;}
+    .home-actions{margin-top:auto; margin-bottom:8px;}
+    .home-btn{min-height:104px; padding:13px 14px;}
   }
 
   /* 安全区 + 手机 HUD */
@@ -785,6 +926,39 @@
   .tut-main b{font-size:13.5px;}
   .tut-main small{font-size:11px;}
 }
+
+/* ---------- 安装到桌面（PWA） ---------- */
+.inst-overlay{position:fixed; inset:0; z-index:66; display:none; align-items:center; justify-content:center; padding:16px;
+  background:rgba(4,8,14,.74); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);}
+.inst-overlay.show{display:flex;}
+.inst-wrap{position:relative; width:min(480px, 94vw); max-height:88vh; overflow:auto; padding:22px 20px 16px;
+  background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line); border-radius:20px;
+  box-shadow:0 24px 70px rgba(0,0,0,.55); animation:tutPop .22s ease;}
+.inst-head h2{margin:0 0 6px; font-size:19px;}
+.inst-head p{margin:0 0 14px; font-size:12.5px; color:var(--dim); line-height:1.6; padding-right:28px;}
+.inst-steps{display:flex; flex-direction:column; gap:9px;}
+.inst-step{display:flex; gap:11px; align-items:flex-start; padding:11px 12px; border-radius:12px;
+  background:rgba(255,255,255,.035); border:1px solid var(--line);}
+.inst-step .n{flex:0 0 auto; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:var(--accent); background:rgba(95,242,228,.12); border:1px solid rgba(95,242,228,.3);}
+.inst-step .t{flex:1; font-size:12.8px; line-height:1.55; color:var(--text);}
+.inst-step .t b{color:var(--accent); font-weight:700;}
+.inst-step .t small{display:block; margin-top:3px; font-size:11px; color:var(--dim);}
+.inst-note{margin:12px 2px 0; font-size:11px; color:var(--dim); line-height:1.6;}
+.inst-foot{display:flex; gap:10px; margin-top:14px;}
+.inst-foot button{flex:1;}
+.inst-badge{display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; color:var(--dim);
+  background:rgba(255,255,255,.06); border:1px solid var(--line);}
+.inst-badge.ok{color:var(--accent); border-color:rgba(95,242,228,.4); background:rgba(95,242,228,.10);}
+
+/* iOS 首次提示条 */
+#iosTip{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom));
+  z-index:70; display:none; align-items:center; gap:10px; max-width:min(92vw,440px); padding:10px 12px 10px 14px;
+  background:rgba(6,20,30,.94); border:1px solid rgba(95,242,228,.3); border-radius:14px;
+  box-shadow:0 14px 40px rgba(0,0,0,.5); color:var(--text); font-size:12.5px; line-height:1.5;}
+#iosTip.show{display:flex; animation:tutPop .24s ease;}
+#iosTip b{color:var(--accent);}
+#iosTip button{flex:0 0 auto; min-width:30px; min-height:30px; padding:0 8px; border-radius:9px; font-size:14px; line-height:1;}
 </style>
 </head>
 <body>
@@ -815,7 +989,7 @@
 <div id="screen-import" class="screen active home-screen">
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="home-inner">
-    <div class="hero-badge">深海鲸歌 · Deep Sea Whale Song</div>
+    <div class="hero-badge" id="heroBadge">深海鲸歌 · Deep Sea Whale Song</div>
     <h1>Rhythm Forge</h1>
     <p class="subtitle">随音入梦，化曲为谱，指尖生花</p>
 
@@ -837,7 +1011,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.11</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.12</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -1109,7 +1283,7 @@
         <button class="ghost" id="btnCalibrate">🎯 自动校准</button>
         <button class="ghost" id="btnOffsetReset">↺ 重置</button>
       </div>
-      <p class="setting-hint">自动校准会播放 8 拍节拍器，跟着「嗒」声点击 TAP（或按空格键）8 次，自动计算并应用偏移。</p>
+      <p class="setting-hint">自动校准会播放 16 拍节拍器：前 8 拍只听、熟悉节奏，第 9 拍起跟着「嗒」声敲 8 下 TAP（或按空格键），自动计算并应用偏移。</p>
     </div>
 
     <div class="cal-box" id="calBox">
@@ -1155,6 +1329,8 @@
         <button class="theme-btn sel" data-theme-btn="abyss">🌊 深海鲸歌</button>
         <button class="theme-btn" data-theme-btn="neon">🌃 霓虹</button>
         <button class="theme-btn" data-theme-btn="starry">🌌 星空</button>
+        <button class="theme-btn" data-theme-btn="miuix-light">☀️ 浅色</button>
+        <button class="theme-btn" data-theme-btn="miuix-dark">🌙 深色</button>
       </div>
       <p class="setting-hint" id="themeHint">星空主题参考梵高《星月夜》，画面更浓、粒子更多，<b>低性能设备请慎选</b>。</p>
     </div>
@@ -1194,19 +1370,32 @@
 
     <div class="setting-block">
       <div class="setting-head">
+        <span class="setting-name">安装到桌面</span>
+        <span class="setting-val" id="installState">未安装</span>
+      </div>
+      <p class="setting-hint" style="margin:2px 0 8px;">装到主屏幕后可以全屏、离线打开，和原生 App 一样。iOS 需用 <b>Safari</b> 打开，Android / Chrome 会直接弹出安装提示。</p>
+      <div class="stream-row" style="margin:0;">
+        <button class="ghost small" id="btnInstallHelp" style="flex:1;">查看安装方法</button>
+        <button class="primary small" id="btnInstall" style="flex:1;">安装应用</button>
+      </div>
+    </div>
+
+    <div class="setting-block">
+      <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.11</span>
+        <span class="setting-val" id="aboutVersion">v0.4.12</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-06</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.11</div>
+        <div class="au-head">本版本更新 · v0.4.12</div>
         <ul>
-          <li>新增「网易云 · 备用通道」（Meting）：GD 音乐台 401/503 时仍能搜到整首歌、下载整曲并带上时间轴歌词，全部走 CORS，不需要代理</li>
-          <li>搜索三路兜底：备用通道 → VKEYS 搜索接口 → iTunes 试听，任何一路通了都能出结果，不会空着页面</li>
-          <li>下载链路修好：整曲 mp3 直接 fetch + decodeAudioData（实测 10MB/4 分 21 秒完成分析），歌词与封面一并带入</li>
-          <li>备用通道 search 限流时自动记住 10 分钟（期间直接走 VKEYS），搜索结果缓存 10 分钟，减少无谓请求</li>
-          <li>GD 音乐台改为快速失败（每站 1 次、5/6 秒超时），不可用时不再干等半分钟</li>
+          <li>新增 <b>MIUIX 浅色 / 深色</b>两套主题：设置页现在有五个主题，标题上方的小标签会随主题变化（星空下不再显示「深海鲸歌」）</li>
+          <li>新增「<b>安装到桌面</b>」：设置页可查看分平台图文步骤，iOS 用 Safari「分享 → 添加到主屏幕」，Android / Chrome 直接弹安装；iOS 首次打开还会出现一条可关闭的提示</li>
+          <li>超长歌词不再被截断：宽度放不下时自动来回滚动，短句照常居中</li>
+          <li>延迟校准改为 <b>16 拍</b>：前 8 拍先听节奏，第 9 拍起再跟着敲 8 下，取中位数应用</li>
+          <li>窄屏手机首页重新排布：标题在上、按钮压到底、版本号贴底，不再留下一截空白</li>
+          <li>Perfect+ 判定音效收敛：音量 0.56 → 0.44，音调 700Hz → 660Hz（滑动键 1180 → 1105Hz），连打不刺耳</li>
         </ul>
       </div>
     </div>
@@ -1258,7 +1447,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.11</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.12</b></span></div>
     </div>
   </div>
 </div>
@@ -1308,6 +1497,27 @@
   </div>
 </div>
 
+<div id="installOverlay" class="inst-overlay" role="dialog" aria-modal="true" aria-label="安装到桌面">
+  <div class="inst-wrap">
+    <button class="tut-x" id="instClose" aria-label="关闭">✕</button>
+    <div class="inst-head">
+      <h2>📲 安装到桌面</h2>
+      <p>Rhythm Forge 是单文件 PWA，装到主屏幕后能全屏运行、离线也能开。</p>
+    </div>
+    <div class="inst-steps" id="instSteps"></div>
+    <p class="inst-note" id="instNote"></p>
+    <div class="inst-foot">
+      <button class="ghost" id="instCloseBtn">知道了</button>
+      <button class="primary" id="instGo">立即安装</button>
+    </div>
+  </div>
+</div>
+
+<div id="iosTip" role="note">
+  <span id="iosTipText">装到桌面：点底部的「分享」→「添加到主屏幕」</span>
+  <button id="iosTipClose" aria-label="关闭">✕</button>
+</div>
+
 <div id="qrOverlay" style="position:fixed; inset:0; z-index:62; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(5,7,15,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);">
   <div class="qr-card">
     <div style="font-size:15px; font-weight:600; text-align:center;" id="qrTitle">谱面二维码</div>
@@ -1327,9 +1537,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 'use strict';
 /* ============================== 版本 ============================== */
-/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 → v0.4.8 → v0.4.9 → v0.4.10 → v0.4.11 …）。
+/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 → v0.4.8 → v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 …）。
    改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.11';
+const RF_VERSION = 'v0.4.12';
 const RF_BUILD   = '2026-12-06';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -1414,9 +1624,40 @@ const THEMES = {
     perfect:'#ffe08a', perfectPlus:'#fffbe8', good:'#9fe3ff', miss:'#ff8fa8',
     combo:'#ffd76e', comboHot:'#fff3c4',
     rays:'rgba(255,215,110,'
+  },
+  /* MIUIX 浅色：晴天纸感，蓝紫主色、白色面板，白天/户外更清楚 */
+  'miuix-light': {
+    bg:'#eef2fa', bgTop:'#ffffff', bgBottom:'#e0e8f8',
+    laneA:'rgba(47,107,255,.045)', laneB:'rgba(47,107,255,.085)',
+    laneLine:'rgba(47,107,255,.26)',
+    judge:'#2f6bff', judgeGlow:'rgba(47,107,255,',
+    tap:'#2f6bff', hold:'#0fb56a', flick:'#f08a1a',
+    particles:['#2f6bff','#0fb56a','#f08a1a','#e0479b'],
+    perfect:'#1d4ed8', perfectPlus:'#7c3aed', good:'#d98300', miss:'#e23b4e',
+    combo:'#1d4ed8', comboHot:'#d1338f',
+    rays:'rgba(47,107,255,'
+  },
+  /* MIUIX 深色：静夜蓝调，低亮度护眼，面板深灰蓝 */
+  'miuix-dark': {
+    bg:'#0f1115', bgTop:'#1c2230', bgBottom:'#07090d',
+    laneA:'rgba(255,255,255,.03)', laneB:'rgba(255,255,255,.062)',
+    laneLine:'rgba(255,255,255,.17)',
+    judge:'#79b0ff', judgeGlow:'rgba(121,176,255,',
+    tap:'#7cb3ff', hold:'#4ad991', flick:'#ffab45',
+    particles:['#79b0ff','#4ad991','#ffc266','#ff7aa8'],
+    perfect:'#8ab8ff', perfectPlus:'#ffffff', good:'#ffc266', miss:'#ff6b8a',
+    combo:'#8ab8ff', comboHot:'#ffc266',
+    rays:'rgba(121,176,255,'
   }
 };
 let uiTheme = 'abyss', theme = THEMES.abyss;
+const THEME_BADGE = {
+  abyss:'深海鲸歌 · Deep Sea Whale Song',
+  neon:'霓虹夜行 · Neon Night Drive',
+  starry:'星月夜 · The Starry Night',
+  'miuix-light':'晴日节拍 · Miuix Light',
+  'miuix-dark':'静夜蓝调 · Miuix Dark'
+};
 let musicVol = 0.9, sfxVol = 0.45, noteSpeedMul = 1, hapticOn = true, showAcc = true;
 let playMode = 'normal';            // 'normal' | 'demo' | 'mirror'（横屏对称）
 let laneCount = 4;                 // 4 | 6
@@ -1500,7 +1741,7 @@ function pageBack(){
 function loadPrefs(){
   try{
     const t = localStorage.getItem(THEME_KEY);
-    if(t === 'abyss' || t === 'neon' || t === 'starry') uiTheme = t;
+    if(THEMES[t]) uiTheme = t;
     const mv = parseFloat(localStorage.getItem(MUSIC_VOL_KEY));
     if(isFinite(mv)) musicVol = Math.max(0, Math.min(1, mv));
     const sv = parseFloat(localStorage.getItem(SFX_VOL_KEY));
@@ -1531,9 +1772,12 @@ function savePrefs(){
   }catch(e){}
 }
 function applyTheme(name){
-  uiTheme = (name === 'neon' || name === 'starry') ? name : 'abyss';
+  uiTheme = THEMES[name] ? name : 'abyss';
   theme = THEMES[uiTheme];
   document.documentElement.dataset.theme = uiTheme;
+  /* 标题上方的主题小标签跟着主题走（星空下不能还写「深海鲸歌」） */
+  const badge = $('heroBadge');
+  if(badge) badge.textContent = THEME_BADGE[uiTheme] || THEME_BADGE.abyss;
   /* PWA / 独立窗口里，页面之外的填充色由 html 背景 + theme-color 决定，必须跟着主题走，
      否则霓虹 / 星空下会露出版白边或白底 */
   document.documentElement.style.backgroundColor = theme.bg;
@@ -1549,6 +1793,10 @@ function applyTheme(name){
       ? '参考梵高《星月夜》的夜空与漩涡，画面更浓、粒子更多，<b>低性能设备请慎选</b>。'
       : uiTheme === 'neon'
       ? '赛博霓虹：加粗描边、扫描线与青粉双色光晕，舞台感更强。'
+      : uiTheme === 'miuix-light'
+      ? 'MIUIX 浅色：晴天纸感 + 蓝紫主色，白天户外、强光环境下最清楚。'
+      : uiTheme === 'miuix-dark'
+      ? 'MIUIX 深色：静夜蓝调，低亮度更护眼，夜里玩不刺眼。'
       : '深海鲸歌：默认主题，冷色海水与鲸歌光斑，性能最轻。';
   }
   starryDirty = true;
@@ -1650,8 +1898,9 @@ function levelPillHTML(info){
 /* ============================== 延迟设置 ============================== */
 let timeOffset = 0;                    // 秒：正 = 音符更晚抵达判定线（延迟补偿）
 let settingsReturn = 'import';         // 设置页返回目标：'import' | 'game'
-const cal = { active:false, startCtx:0, taps:[], usedBeats:new Set(), timer:null };
-const CAL_BEATS = 8, CAL_BEAT_S = 0.5; // 校准节拍器：8 拍 @ 120 BPM
+const cal = { active:false, startCtx:0, taps:[], usedBeats:new Set(), timer:null, warmNotified:false };
+/* 16 拍：前 8 拍只听不记（跟着找感觉），第 9 拍起再敲 8 下，用这 8 下算中位数 */
+const CAL_BEATS = 16, CAL_TAP_BEATS = 8, CAL_WARMUP = 8, CAL_BEAT_S = 0.5;
 
 function loadOffset(){
   try{
@@ -1709,11 +1958,16 @@ function startCalibration(){
   cal.active = true;
   cal.taps = [];
   cal.usedBeats = new Set();
+  cal.warmNotified = false;
   cal.startCtx = audioCtx.currentTime + 0.6;
-  for(let i=0;i<CAL_BEATS;i++) scheduleClick(cal.startCtx + i*CAL_BEAT_S, i%4===0 ? 990 : 775);
+  for(let i=0;i<CAL_BEATS;i++){
+    /* 第 9 拍起是「敲」的阶段，用更高更亮的一声提示换段 */
+    const accent = i === 0 || i === CAL_WARMUP ? 1180 : (i % 4 === 0 ? 990 : 775);
+    scheduleClick(cal.startCtx + i*CAL_BEAT_S, accent);
+  }
   $('calBox').classList.add('show');
-  $('calStatus').textContent = '跟着节拍点击 TAP（或按空格键）';
-  $('calCount').textContent = '0 / ' + CAL_BEATS;
+  $('calStatus').textContent = '先听 8 拍（第 1 组），听到第 9 拍再跟着「嗒」声敲 8 下';
+  $('calCount').textContent = '听… 0 / ' + CAL_WARMUP;
   $('calDevs').textContent = '';
   const btn = $('btnCalibrate'); btn.disabled = true; btn.textContent = '校准中…';
   const totalMs = (0.6 + (CAL_BEATS-1)*CAL_BEAT_S + 1.3) * 1000;
@@ -1728,13 +1982,23 @@ function calTap(){
     if(Math.abs(d) < bestAbs){ bestAbs = Math.abs(d); idx = i; }
   }
   if(idx < 0 || bestAbs > 0.35) return;       // 离节拍太远，忽略
+  if(idx < CAL_WARMUP){
+    /* 听录音阶段：不记录，只提示一次 */
+    if(!cal.warmNotified){
+      cal.warmNotified = true;
+      $('calStatus').textContent = '先听 8 拍，第 9 拍开始再敲（还有 ' + (CAL_WARMUP-idx) + ' 拍）';
+    }
+    $('calCount').textContent = '听… ' + Math.min(CAL_WARMUP, idx+1) + ' / ' + CAL_WARMUP;
+    return;
+  }
   if(cal.usedBeats.has(idx)) return;           // 同一拍只记一次
   cal.usedBeats.add(idx);
   const dev = t - (cal.startCtx + idx*CAL_BEAT_S);
   cal.taps.push(dev);
-  $('calCount').textContent = cal.taps.length + ' / ' + CAL_BEATS;
+  if(cal.taps.length === 1) $('calStatus').textContent = '很好，继续敲满 8 下';
+  $('calCount').textContent = cal.taps.length + ' / ' + CAL_TAP_BEATS;
   $('calDevs').textContent = cal.taps.map(d => (d>=0?'+':'') + Math.round(d*1000) + 'ms').join(' · ');
-  if(cal.taps.length >= CAL_BEATS) finishCalibration();
+  if(cal.taps.length >= CAL_TAP_BEATS) finishCalibration();
 }
 function finishCalibration(){
   if(!cal.active) return;
@@ -1742,7 +2006,7 @@ function finishCalibration(){
   if(cal.timer){ clearTimeout(cal.timer); cal.timer = null; }
   const btn = $('btnCalibrate'); btn.disabled = false; btn.textContent = '🎯 自动校准';
   if(cal.taps.length < 3){
-    $('calStatus').textContent = '有效点击太少，校准已取消 — 请跟着「嗒」声再试一次';
+    $('calStatus').textContent = '有效敲击太少，校准已取消 — 等第 9 拍响起后再跟着敲 8 下';
     setTimeout(()=>{ $('calBox').classList.remove('show'); }, 2000);
     return;
   }
@@ -1776,10 +2040,11 @@ function playHitSound(kind, plus){
   const g = audioCtx.createGain();
   o.type = 'sine';
   let base = kind === 'flick' ? 980 : 520;
-  if(plus) base = kind === 'flick' ? 1180 : 700;
+  /* Perfect+ 只比 Perfect 略高一点点，音调与音量都比以前收敛，避免连续 P+ 时刺耳 */
+  if(plus) base = kind === 'flick' ? 1105 : 660;
   o.frequency.setValueAtTime(base, t);
   o.frequency.exponentialRampToValueAtTime(base*0.45, t + 0.09);
-  g.gain.setValueAtTime(plus ? 0.56 : 0.5, t);
+  g.gain.setValueAtTime(plus ? 0.44 : 0.5, t);
   g.gain.exponentialRampToValueAtTime(0.001, t + (plus ? 0.13 : 0.11));
   o.connect(g); g.connect(sfxGain);
   o.start(t); o.stop(t + (plus ? 0.14 : 0.12));
@@ -4410,6 +4675,27 @@ function handleLrcFile(file){
   reader.onerror = ()=>{ toast('读取歌词文件失败', true); };
   reader.readAsArrayBuffer(file);
 }
+/* 当前这句歌词超出容器宽度时，包一层 span 做水平来回滚动 */
+function fitLyricScroll(){
+  const el = $('lyric-cur');
+  if(!el) return;
+  const raw = el.dataset.raw || '';
+  el.classList.remove('marquee');
+  el.style.removeProperty('--shift');
+  el.style.removeProperty('--dur');
+  el.textContent = raw;
+  if(!raw) return;
+  const over = el.scrollWidth - el.clientWidth;
+  if(over <= 4) return;
+  el.textContent = '';
+  const sp = document.createElement('span');
+  sp.textContent = raw;
+  el.appendChild(sp);
+  el.style.setProperty('--shift', (-(over + 12)) + 'px');
+  el.style.setProperty('--dur', Math.max(3.4, Math.min(11, (over + 12) / 34)).toFixed(2) + 's');
+  el.classList.add('marquee');
+}
+
 function updateLyrics(t){
   if(!lyrics.length || mode !== 'song') return;
   while(lyricIndex + 1 < lyrics.length && lyrics[lyricIndex+1].time <= t) lyricIndex++;
@@ -4419,8 +4705,11 @@ function updateLyrics(t){
   if(cur !== lastCurText){
     lastCurText = cur;
     $('lyric-prev').textContent = prev;
-    $('lyric-cur').textContent = cur;
+    const curEl = $('lyric-cur');
+    curEl.dataset.raw = cur;
+    curEl.textContent = cur;
     $('lyric-next').textContent = next;
+    requestAnimationFrame(fitLyricScroll);
     if(cur) $('lyric-cur').animate([{opacity:.15, transform:'translateY(8px)'},{opacity:1, transform:'translateY(0)'}], {duration:340, easing:'ease-out'});
   }
 }
@@ -5019,12 +5308,22 @@ function drawWhale(g, x, y, s, alpha){
 function drawHero(dt){
   const W = window.innerWidth, H = window.innerHeight, g = hctx;
   const starryHero = uiTheme === 'starry';
+  const lightHero = uiTheme === 'miuix-light';
+  const darkHero = uiTheme === 'miuix-dark';
   if(starryHero) paintStarry(g, W, H, heroT);
   const bg = g.createLinearGradient(0, 0, 0, H);
   if(uiTheme === 'abyss'){
     bg.addColorStop(0, '#072a3a');
     bg.addColorStop(0.42, '#04141f');
     bg.addColorStop(1, '#020a10');
+  } else if(lightHero){
+    bg.addColorStop(0, '#fbfdff');
+    bg.addColorStop(0.46, '#eef3fe');
+    bg.addColorStop(1, '#dfe8f8');
+  } else if(darkHero){
+    bg.addColorStop(0, '#1a202c');
+    bg.addColorStop(0.5, '#11141a');
+    bg.addColorStop(1, '#080a0e');
   } else {
     bg.addColorStop(0, '#121a33');
     bg.addColorStop(0.5, '#0b0d17');
@@ -5033,12 +5332,20 @@ function drawHero(dt){
   if(!starryHero){ g.fillStyle = bg; g.fillRect(0, 0, W, H); }
   if(!starryHero){
   g.save();
-  g.globalCompositeOperation = 'lighter';
+  g.globalCompositeOperation = lightHero ? 'source-over' : 'lighter';
   for(let i=0;i<5;i++){
     const x = W*(0.08 + i*0.2) + Math.sin(heroT*0.16 + i*1.4)*W*0.03;
     const gr = g.createLinearGradient(x, 0, x + W*0.16, H*0.9);
-    gr.addColorStop(0, uiTheme === 'abyss' ? 'rgba(95,242,228,.10)' : 'rgba(93,224,255,.055)');
-    gr.addColorStop(0.5, uiTheme === 'abyss' ? 'rgba(95,242,228,.022)' : 'rgba(93,224,255,.012)');
+    if(lightHero){
+      gr.addColorStop(0, 'rgba(47,107,255,.055)');
+      gr.addColorStop(0.5, 'rgba(120,90,255,.022)');
+    } else if(darkHero){
+      gr.addColorStop(0, 'rgba(121,176,255,.055)');
+      gr.addColorStop(0.5, 'rgba(121,176,255,.016)');
+    } else {
+      gr.addColorStop(0, uiTheme === 'abyss' ? 'rgba(95,242,228,.10)' : 'rgba(93,224,255,.055)');
+      gr.addColorStop(0.5, uiTheme === 'abyss' ? 'rgba(95,242,228,.022)' : 'rgba(93,224,255,.012)');
+    }
     gr.addColorStop(1, 'rgba(95,242,228,0)');
     g.fillStyle = gr;
     g.beginPath();
@@ -5066,21 +5373,27 @@ function drawHero(dt){
     }
   }
   if(heroScene){
+    const bubStroke = lightHero ? 'rgba(47,107,255,' : 'rgba(170,250,255,';
     for(const b of heroScene.bubbles){
       b.y += b.vy*dt;
       if(b.y < -20){ b.y = H + 20; b.x = Math.random()*W; }
       const wob = Math.sin(heroT*0.7 + b.ph)*5;
-      g.strokeStyle = 'rgba(170,250,255,'+b.a.toFixed(2)+')';
+      g.strokeStyle = bubStroke + (lightHero ? b.a*0.5 : b.a).toFixed(2) + ')';
       g.lineWidth = 1;
       g.beginPath(); g.arc(b.x + wob, b.y, b.r, 0, Math.PI*2); g.stroke();
-      g.fillStyle = 'rgba(130,235,245,.05)'; g.fill();
-      g.fillStyle = 'rgba(255,255,255,.42)';
+      g.fillStyle = lightHero ? 'rgba(47,107,255,.035)' : 'rgba(130,235,245,.05)'; g.fill();
+      g.fillStyle = lightHero ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.42)';
       g.beginPath(); g.arc(b.x + wob - b.r*.35, b.y - b.r*.35, Math.max(.5, b.r*.18), 0, Math.PI*2); g.fill();
     }
   }
   const vg = g.createLinearGradient(0, H*0.45, 0, H);
-  vg.addColorStop(0, 'rgba(2,8,12,0)');
-  vg.addColorStop(1, 'rgba(2,8,12,.72)');
+  if(lightHero){
+    vg.addColorStop(0, 'rgba(223,232,248,0)');
+    vg.addColorStop(1, 'rgba(206,220,242,.72)');
+  } else {
+    vg.addColorStop(0, 'rgba(2,8,12,0)');
+    vg.addColorStop(1, 'rgba(2,8,12,.72)');
+  }
   g.fillStyle = vg; g.fillRect(0, H*0.45, W, H*0.55);
 }
 function heroLoop(ts){
@@ -7042,6 +7355,133 @@ function bindNewUI(){
 }
 
 
+/* ---------- 安装到桌面（PWA）：iOS 走 Safari「添加到主屏幕」，Android/Chrome 走 beforeinstallprompt ---------- */
+let deferredInstallPrompt = null;
+function isIOSDevice(){
+  const ua = navigator.userAgent || '';
+  if(/iPad|iPhone|iPod/.test(ua)) return true;
+  /* iPadOS 13+ 会伪装成 Mac，用触摸点判断 */
+  return (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function isStandaloneMode(){
+  try{
+    if(window.matchMedia('(display-mode: standalone)').matches) return true;
+    if(window.matchMedia('(display-mode: fullscreen)').matches) return true;
+  }catch(e){}
+  return navigator.standalone === true;
+}
+function isSecureContextForPWA(){
+  return location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
+}
+function installSteps(){
+  const ios = isIOSDevice(), ua = navigator.userAgent || '';
+  const inApp = /MicroMessenger|QQ\/|Weibo|Alipay|DingTalk|FBAN|FBAV|Instagram/i.test(ua);
+  if(ios){
+    return [
+      { t:'用 <b>Safari</b> 打开这个页面', s:'iOS 只有 Safari 支持「添加到主屏幕」；微信/QQ 内置浏览器请点右上角「…」→ 在 Safari 中打开。' },
+      { t:'点底部工具栏的 <b>分享</b> 按钮', s:'就是那个方框里向上箭头的图标，可能在「更多」里。' },
+      { t:'在菜单里选 <b>「添加到主屏幕」</b>', s:'往下滑一点就能看到；名字会自动填成 Rhythm Forge。' },
+      { t:'点右上角 <b>「添加」</b>', s:'主屏幕会出现鲸鱼图标，从图标打开就是全屏无地址栏。' }
+    ];
+  }
+  if(inApp){
+    return [
+      { t:'先跳出 App 内置浏览器', s:'点右上角「…」或「在浏览器中打开」，用 Chrome / Edge / Safari 打开本页。' },
+      { t:'再按浏览器提示安装', s:'地址栏右侧会出现安装图标，或菜单里选「安装应用 / 添加到主屏幕」。' }
+    ];
+  }
+  return [
+    { t:'点浏览器地址栏右侧的 <b>安装图标</b>', s:'Chrome / Edge / 三星浏览器都会显示；也可以点右上角菜单。' },
+    { t:'或选菜单里的 <b>「安装应用」/「添加到主屏幕」</b>', s:'桌面版 Chrome 会作为独立窗口打开。' },
+    { t:'确认安装', s:'之后从桌面/开始菜单启动，就是全屏无地址栏的 Rhythm Forge。' }
+  ];
+}
+function renderInstallSteps(){
+  const box = $('instSteps');
+  if(box){
+    box.innerHTML = installSteps().map((s,i)=>
+      '<div class="inst-step"><span class="n">'+(i+1)+'</span><span class="t">'+s.t+'<small>'+s.s+'</small></span></div>'
+    ).join('');
+  }
+  const go = $('instGo');
+  if(go){
+    const canPrompt = !!deferredInstallPrompt;
+    go.style.display = canPrompt ? '' : 'none';
+    go.textContent = canPrompt ? '立即安装' : '知道了';
+  }
+  const note = $('instNote');
+  if(note){
+    note.innerHTML = isSecureContextForPWA()
+      ? '安装后浏览器地址栏会消失，首次启动仍然需要联网加载一次；之后 Service Worker 会缓存界面，断网也能进。'
+      : '注意：当前页面不是 https，浏览器不会提供安装能力（localhost 除外）。把这几个文件放到任意 https 静态托管上再安装即可。';
+  }
+}
+function openInstallOverlay(){
+  renderInstallSteps();
+  const ov = $('installOverlay');
+  if(ov) ov.classList.add('show');
+}
+function closeInstallOverlay(){
+  const ov = $('installOverlay');
+  if(ov) ov.classList.remove('show');
+}
+async function doInstall(){
+  if(deferredInstallPrompt){
+    try{
+      deferredInstallPrompt.prompt();
+      const res = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if(res && res.outcome === 'accepted') toast('正在安装 Rhythm Forge…');
+    }catch(e){
+      openInstallOverlay();
+    }
+    return;
+  }
+  /* iOS / 不支持自动安装的浏览器：给出图文步骤 */
+  openInstallOverlay();
+}
+function syncInstallUI(){
+  const st = $('installState');
+  const btn = $('btnInstall');
+  const standalone = isStandaloneMode();
+  if(st) st.textContent = standalone ? '已安装' : (deferredInstallPrompt ? '可安装' : '未安装');
+  if(st) st.classList.toggle('inst-badge', true);
+  if(btn){
+    btn.textContent = standalone ? '已安装' : (isIOSDevice() ? '安装方法' : (deferredInstallPrompt ? '安装应用' : '安装方法'));
+    btn.disabled = standalone;
+  }
+}
+function initInstall(){
+  window.addEventListener('beforeinstallprompt', e=>{
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    syncInstallUI();
+  });
+  window.addEventListener('appinstalled', ()=>{
+    deferredInstallPrompt = null;
+    syncInstallUI();
+    toast('已安装到桌面，可以全屏玩了');
+  });
+  if($('btnInstall')) $('btnInstall').addEventListener('click', doInstall);
+  if($('btnInstallHelp')) $('btnInstallHelp').addEventListener('click', openInstallOverlay);
+  if($('instClose')) $('instClose').addEventListener('click', closeInstallOverlay);
+  if($('instCloseBtn')) $('instCloseBtn').addEventListener('click', closeInstallOverlay);
+  if($('instOverlay')) $('instOverlay').addEventListener('click', e=>{ if(e.target === $('instOverlay')) closeInstallOverlay(); });
+  if($('instGo')) $('instGo').addEventListener('click', ()=>{
+    if(deferredInstallPrompt) doInstall();
+    else closeInstallOverlay();
+  });
+  /* iOS Safari 首次打开：底部给一条可关闭的提示（只在未安装时出现一次） */
+  if($('iosTip')){
+    $('iosTipClose').addEventListener('click', ()=>{ $('iosTip').classList.remove('show'); try{ localStorage.setItem('rhythmforge_ios_tip','1'); }catch(e){} });
+    const seen = (()=>{ try{ return localStorage.getItem('rhythmforge_ios_tip') === '1'; }catch(e){ return false; } })();
+    if(isIOSDevice() && !isStandaloneMode() && !seen){
+      setTimeout(()=>{ if(!isStandaloneMode()) $('iosTip').classList.add('show'); }, 2600);
+    }
+  }
+  syncInstallUI();
+}
+
 /* ---------- 版本号：一处定义，多处展示 ---------- */
 function applyVersionBadges(){
   const map = { appVersion: RF_VERSION, footerVersion: RF_VERSION, aboutVersion: RF_VERSION, aboutVersionInline: RF_VERSION, aboutBuild: RF_BUILD, editorVersion: RF_VERSION };
@@ -7066,6 +7506,7 @@ loadStreamHistory();
 initLibrary();
 startHero();
 bindNewUI();
+initInstall();
 applyVersionBadges();
 maybeLoadSharedChallenge();
 maybeLoadSharedChart();
