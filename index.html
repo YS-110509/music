@@ -61,7 +61,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.12 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.13 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -79,7 +79,8 @@
     font-family:"Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
     overflow:hidden; height:100dvh; user-select:none; -webkit-user-select:none;
   }
-  .screen{position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; padding:20px;}
+  .screen{position:fixed; inset:0; height:100dvh; display:none; flex-direction:column; align-items:center; justify-content:center; padding:20px;
+    background:transparent;}
   .screen.active{display:flex;}
   h1{font-size:clamp(26px,5vw,44px); margin:0 0 4px; letter-spacing:2px;}
   .subtitle{color:var(--dim); margin:0 0 28px; font-size:14px;}
@@ -449,6 +450,55 @@
   html[data-theme="starry"] #hud-combo .num{text-shadow:0 0 18px rgba(255,215,110,.7);}
   html[data-theme="starry"] .lv-pill{box-shadow:0 0 12px color-mix(in srgb, var(--lv,#ffd76e) 26%, transparent);}
   html[data-theme="starry"] #heroCanvas{filter:saturate(1.08);}
+  /* ===== 特色主题：极光 / 银河 ===== */
+  :root[data-theme="aurora"]{
+    --bg:#04101f; --panel:#0a1c2e; --panel2:#0f2740; --line:#1f4a5e;
+    --accent:#5cf0c0; --accent2:#7fd6ff; --good:#a8ffe8; --miss:#ff7d9c;
+    --text:#eafcff; --dim:#8fb6c8; --glow:rgba(92,240,192,.5);
+  }
+  :root[data-theme="galaxy"]{
+    --bg:#070515; --panel:#120a2a; --panel2:#1a1040; --line:#3a2a68;
+    --accent:#b79bff; --accent2:#8fe6ff; --good:#ffd9a8; --miss:#ff7fa8;
+    --text:#f4f0ff; --dim:#a99bd0; --glow:rgba(183,155,255,.5);
+  }
+  html[data-theme="aurora"] body{
+    background:
+      radial-gradient(820px 520px at 22% -6%, rgba(92,240,192,.20) 0%, transparent 60%),
+      radial-gradient(760px 520px at 82% 8%, rgba(127,214,255,.16) 0%, transparent 62%),
+      linear-gradient(180deg,#082c3a 0%,#04101f 62%,#020a12 100%);
+  }
+  html[data-theme="galaxy"] body{
+    background:
+      radial-gradient(880px 620px at 70% -4%, rgba(150,110,255,.30) 0%, transparent 62%),
+      radial-gradient(700px 520px at 16% 12%, rgba(255,120,190,.16) 0%, transparent 60%),
+      linear-gradient(180deg,#1a1040 0%,#080518 62%,#030109 100%);
+  }
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) #screen-import h1{
+    background:linear-gradient(96deg,var(--accent2) 0%,#ffffff 34%,var(--accent) 72%,#ffffff 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 0 22px var(--glow)) drop-shadow(0 0 44px rgba(120,200,255,.18));
+  }
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .lyric.cur{
+    background:linear-gradient(92deg,var(--accent2) 0%,#ffffff 46%,var(--accent) 78%,var(--accent2) 100%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+    filter:drop-shadow(0 0 14px var(--glow));
+  }
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) button:hover{background:var(--panel2); border-color:var(--accent2);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) button.primary{background:linear-gradient(135deg,var(--accent),#ffffff); color:#06121a; box-shadow:0 0 22px var(--glow);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) button.ghost{background:rgba(6,14,26,.55);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .home-btn{border-color:color-mix(in srgb, var(--accent2) 30%, transparent); background:linear-gradient(160deg, color-mix(in srgb, var(--panel) 70%, transparent), color-mix(in srgb, var(--accent) 8%, transparent));}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .home-btn-main{border-color:color-mix(in srgb, var(--accent) 55%, transparent); background:linear-gradient(150deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--panel2) 80%, transparent));}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .home-btn:hover{border-color:var(--accent); box-shadow:0 0 26px var(--glow), 0 12px 36px rgba(0,0,0,.5);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .song-card:hover{border-color:var(--accent); background:var(--panel2);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .diff-btn.sel{background:color-mix(in srgb, var(--accent) 16%, transparent); box-shadow:0 0 18px var(--glow);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .dropzone-mini:hover,html:is([data-theme="aurora"],[data-theme="galaxy"]) .dropzone-mini.drag{border-color:var(--accent);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) #analyzeBar{background:linear-gradient(90deg,var(--accent),var(--accent2)); box-shadow:0 0 18px var(--glow);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .cal-box{background:color-mix(in srgb, var(--accent) 8%, transparent); border-color:color-mix(in srgb, var(--accent) 30%, transparent);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .cal-tap{background:linear-gradient(135deg,var(--accent),#ffffff); color:#06121a;}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .slider-row input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--panel2),var(--accent),var(--accent2));}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) .slider-row input[type=range]::-moz-range-track{background:linear-gradient(90deg,var(--panel2),var(--accent),var(--accent2));}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) #toast{background:rgba(5,12,22,.96); border-color:color-mix(in srgb, var(--accent) 38%, transparent);}
+  html:is([data-theme="aurora"],[data-theme="galaxy"]) #hud-combo .num{text-shadow:0 0 18px var(--glow);}
   #themeHint b{color:var(--accent);}
 
   /* ============================== MIUIX 浅色 / 深色主题 ============================== */
@@ -959,6 +1009,131 @@
 #iosTip.show{display:flex; animation:tutPop .24s ease;}
 #iosTip b{color:var(--accent);}
 #iosTip button{flex:0 0 auto; min-width:30px; min-height:30px; padding:0 8px; border-radius:9px; font-size:14px; line-height:1;}
+/* ============================ v0.4.13 新功能 ============================ */
+/* 首页开发者入口 */
+.home-dev{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:min(720px,100%); margin-top:4px;}
+.home-btn-dev{display:flex; flex-direction:row; align-items:center; justify-content:center; gap:8px;
+  min-height:52px; padding:10px 12px; background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border:1px dashed var(--line); border-radius:16px;}
+.home-btn-dev .hb-ico{font-size:16px; line-height:1;}
+.home-btn-dev b{font-size:13.5px; white-space:nowrap;}
+.home-btn-dev small{display:none;}
+
+/* 准备页：最高分卡 */
+.best-info{display:none; align-items:center; gap:10px; flex-wrap:wrap; margin:2px 0 10px; padding:9px 12px;
+  border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line); font-size:12.5px; color:var(--dim);}
+.best-info.on{display:flex;}
+.best-info b{color:var(--text); font-size:15px;}
+.best-info .bi-mode{font-size:11px; padding:2px 7px; border-radius:999px; background:rgba(255,255,255,.07); color:var(--text);}
+.best-info .bi-lv{font-size:11px;}
+
+/* 我的库：更多菜单 / 多选 */
+.lib-more{width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.05);
+  color:var(--dim); font-size:16px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto;}
+.lib-more:hover,.lib-more:focus-visible{color:var(--text); border-color:var(--accent);}
+.lib-check{width:22px; height:22px; border-radius:7px; border:1.6px solid var(--line); flex:0 0 auto; display:flex;
+  align-items:center; justify-content:center; font-size:13px; color:transparent; cursor:pointer;}
+.lib-check.on{background:var(--accent); border-color:var(--accent); color:#04121a;}
+.lib-card.sel{outline:1.5px solid var(--accent); outline-offset:-1px;}
+.lib-card.pick{cursor:pointer;}
+.lib-batch{display:none; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px; padding:9px 12px;
+  border-radius:12px; background:rgba(93,224,255,.08); border:1px solid rgba(93,224,255,.28); font-size:12.5px;}
+.lib-batch.on{display:flex;}
+.lib-batch .grow{flex:1 1 auto; color:var(--dim);}
+.lib-batch button{padding:6px 11px; font-size:12px; border-radius:9px;}
+.lib-batch button[disabled]{opacity:.42; cursor:not-allowed;}
+
+/* 通用底部弹层（曲目更多操作 / 主题分类等） */
+.sheet-mask{position:fixed; inset:0; z-index:68; display:none; align-items:flex-end; justify-content:center;
+  background:rgba(3,7,12,.5); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);}
+.sheet-mask.show{display:flex;}
+.sheet{width:min(520px,100%); background:var(--panel); border:1px solid var(--line); border-radius:20px 20px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom)); animation:sheetUp .22s ease;}
+@keyframes sheetUp{from{transform:translateY(24px); opacity:.6} to{transform:none; opacity:1}}
+.sheet h3{margin:2px 0 4px; font-size:16px;}
+.sheet .sh-sub{font-size:12px; color:var(--dim); margin-bottom:12px; word-break:break-all;}
+.sheet .sh-act{width:100%; justify-content:flex-start; gap:10px; margin-bottom:8px; height:46px;}
+.sheet .sh-act.danger{color:#ff8fa8; border-color:rgba(255,143,168,.32);}
+.sheet .sh-close{width:100%; margin-top:4px;}
+
+/* 主题分类 */
+.theme-cat{margin:10px 0 6px; font-size:11.5px; letter-spacing:2px; color:var(--dim); text-transform:uppercase;
+  display:flex; align-items:center; gap:8px;}
+.theme-cat:after{content:''; flex:1; height:1px; background:var(--line);}
+.theme-cat em{font-style:normal; letter-spacing:0; color:#ffc266; font-size:10.5px; text-transform:none;}
+.theme-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:4px;}
+
+/* 主题编辑器 */
+.te-overlay{position:fixed; inset:0; z-index:70; display:none; align-items:center; justify-content:center; padding:14px;
+  background:rgba(3,7,12,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);}
+.te-overlay.show{display:flex;}
+.te-wrap{width:min(560px,96vw); max-height:92vh; overflow:auto; background:var(--panel); border:1px solid var(--line);
+  border-radius:20px; padding:16px; animation:tutPop .22s;}
+.te-wrap h3{margin:0 0 4px; font-size:17px;}
+.te-wrap .te-sub{font-size:11.5px; color:var(--dim); margin-bottom:12px; line-height:1.55;}
+.te-preview{height:96px; border-radius:14px; border:1px solid var(--line); margin-bottom:12px; position:relative; overflow:hidden;}
+.te-preview .tp-judge{position:absolute; left:0; right:0; bottom:26px; height:3px;}
+.te-preview .tp-note{position:absolute; width:34px; height:16px; border-radius:8px; bottom:8px;}
+.te-preview .tp-title{position:absolute; left:10px; top:8px; font-weight:800; font-size:13px; letter-spacing:1px;}
+.te-row{display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:12.5px;}
+.te-row label{flex:1 1 auto; color:var(--dim);}
+.te-row input[type=color]{width:44px; height:30px; border:1px solid var(--line); border-radius:8px; background:none; padding:2px;}
+.te-row input:not([type="color"]){width:96px; font-size:11.5px; padding:5px 8px; border-radius:8px; border:1px solid var(--line);
+  background:rgba(0,0,0,.22); color:var(--text);}
+.te-foot{display:flex; gap:10px; margin-top:12px;}
+.te-foot button{flex:1; height:44px;}
+
+/* 编辑器曲库 / 反馈 / 编辑器头部字段 */
+.edlib-card{display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; border:1px solid var(--line);
+  background:rgba(255,255,255,.035); margin-bottom:10px;}
+.edlib-card .ec-main{flex:1 1 auto; min-width:0;}
+.edlib-card .ec-title{font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.edlib-card .ec-meta{font-size:11.5px; color:var(--dim); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.edlib-card .ec-act{display:flex; gap:8px; flex:0 0 auto;}
+.ed-head-fields{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 10px;}
+.ed-head-fields > label{display:flex; flex-direction:column; gap:4px; font-size:11px; color:var(--dim); min-width:0;}
+.ed-seg-row{grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:end;}
+.ed-seg-row label{display:flex; flex-direction:column; gap:4px; font-size:11px; color:var(--dim); min-width:0;}
+.ed-seg-row button{height:38px; white-space:nowrap;}
+.ed-head-fields input{height:38px; padding:0 10px; border-radius:10px; border:1px solid var(--line);
+  background:rgba(0,0,0,.22); color:var(--text); font-size:13px;}
+.fb-wrap{width:min(560px,94vw); margin:0 auto;}
+.fb-kinds{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px;}
+.fb-kind{padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.04);
+  font-size:12.5px; color:var(--dim); cursor:pointer;}
+.fb-kind.on{border-color:var(--accent); color:var(--text); background:rgba(93,224,255,.12);}
+.fb-wrap textarea{width:100%; min-height:120px; padding:11px; border-radius:12px; border:1px solid var(--line);
+  background:rgba(0,0,0,.22); color:var(--text); font-size:13px; line-height:1.6; resize:vertical;}
+.fb-note{font-size:11.5px; color:var(--dim); line-height:1.6; margin:8px 0 14px;}
+
+.theme-cat i{font-style:normal; letter-spacing:0; font-size:10.5px; text-transform:none; color:var(--dim);}
+.theme-cat b{color:#ffc266; font-weight:600;}
+.te-head h2{margin:2px 0 4px; font-size:17px;}
+.te-head p{font-size:11.5px; color:var(--dim); margin:0 0 12px; line-height:1.55;}
+.te-row span{flex:0 0 72px; font-size:12px; color:var(--dim);}
+.te-row input[type=color]{flex:0 0 auto;}
+.te-row input:not([type="color"]){flex:1 1 auto; min-width:0; height:32px; padding:0 9px; border-radius:9px;
+  border:1px solid var(--line); background:rgba(0,0,0,.22); color:var(--text); font-size:12.5px;}
+.te-grid{display:grid; grid-template-columns:1fr 1fr; gap:2px 14px;}
+.te-fx{display:flex; flex-wrap:wrap; gap:12px; margin:6px 0 12px; font-size:12.5px; color:var(--dim);}
+.te-fx label{display:flex; align-items:center; gap:6px;}
+.te-col{flex-direction:column; align-items:stretch; gap:6px;}
+.te-col span{flex:none;}
+.te-col textarea{width:100%; padding:10px; border-radius:10px; border:1px solid var(--line);
+  background:rgba(0,0,0,.24); color:var(--text); font-size:12px; line-height:1.55; font-family:inherit; resize:vertical;}
+.te-preview{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px;}
+.te-preview b{font-size:15px; letter-spacing:1px;}
+.te-preview i{font-style:normal; font-size:11px;}
+@media (max-width:520px){
+  .te-grid{grid-template-columns:1fr;}
+}
+
+@media (max-width:520px){
+  .home-btn-dev{min-height:46px; padding:8px 10px; gap:6px;}
+  .home-btn-dev b{font-size:12.5px;}
+  .home-btn-dev .hb-ico{font-size:14px;}
+  .home-btn-dev small{display:none;}
+}
 </style>
 </head>
 <body>
@@ -1006,12 +1181,25 @@
       </button>
     </div>
 
+    <div class="home-dev dev-only" id="homeDevRow" style="display:none;">
+      <button class="home-btn home-btn-dev" id="btnHomeEditor">
+        <span class="hb-ico">✏️</span>
+        <b>谱面编辑器</b>
+        <small>新建 · 编辑 · 分享谱面</small>
+      </button>
+      <button class="home-btn home-btn-dev" id="btnHomeFeedback">
+        <span class="hb-ico">💬</span>
+        <b>向开发者反馈</b>
+        <small>问题直达邮箱</small>
+      </button>
+    </div>
+
     <div class="home-minor">
       <button class="ghost" id="btnTutorial">📖 新手教程</button>
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.12</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.13</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -1022,7 +1210,7 @@
   <header class="page-head">
     <button class="ghost small page-back" id="btnLibBack">← 返回</button>
     <h2>游玩我的库</h2>
-    <button class="ghost small" id="btnLibImport">＋ 本地导入</button>
+    <button class="ghost small" id="btnLibImport">🔑 密钥导入</button>
   </header>
   <div class="page-body">
     <div id="dropZone" class="dropzone-mini lib-drop">
@@ -1038,17 +1226,35 @@
     </div>
     <div class="lib-tools">
       <div class="seg-group" id="libFilter">
-        <button class="seg-note on" data-lib-band="all">全部</button>
-        <button class="seg-note" data-lib-band="low">≤ Lv.6</button>
-        <button class="seg-note" data-lib-band="mid">Lv.7–8</button>
-        <button class="seg-note" data-lib-band="high">≥ Lv.9</button>
+        <button class="seg-note on" data-lib-band="all">全部等级</button>
+        <button class="seg-note" data-lib-band="low">简单 1–4</button>
+        <button class="seg-note" data-lib-band="mid">普通 6–10</button>
+        <button class="seg-note" data-lib-band="high">困难 11–14</button>
       </div>
       <select id="libSort" class="mini-select" aria-label="排序">
         <option value="recent">最近添加</option>
         <option value="name">名称 A→Z</option>
         <option value="bpm">BPM 高→低</option>
         <option value="level">难度 高→低</option>
+        <option value="plays">游玩次数 多→少</option>
       </select>
+    </div>
+    <div class="lib-tools" style="margin-top:-2px;">
+      <select id="libFilterNum" class="mini-select" aria-label="按难度数字筛选">
+        <option value="all">全部数字等级</option>
+        <option value="1">Lv.1</option><option value="2">Lv.2</option><option value="3">Lv.3</option><option value="4">Lv.4</option>
+        <option value="5">Lv.5</option><option value="6">Lv.6</option><option value="7">Lv.7</option><option value="8">Lv.8</option>
+        <option value="9">Lv.9</option><option value="10">Lv.10</option><option value="11">Lv.11</option><option value="12">Lv.12</option>
+        <option value="13">Lv.13</option><option value="14">Lv.14</option>
+      </select>
+    </div>
+    <div class="lib-batch" id="libBatch">
+      <span class="grow" id="libBatchCount">已选 0 首</span>
+      <button class="ghost small" id="libBatchAll">全选</button>
+      <button class="ghost small" id="libBatchNone">取消本地</button>
+      <button class="ghost small" id="libBatchShare">分享</button>
+      <button class="ghost small danger" id="libBatchDel">删除</button>
+      <button class="ghost small" id="libBatchExit">退出多选</button>
     </div>
     <div id="libList" class="song-grid"></div>
     <div id="libEmpty" class="empty-box" style="display:none">
@@ -1112,6 +1318,60 @@
   </div>
 </div>
 
+<!-- 编辑器曲库（开发者模式） -->
+<div id="screen-editorlib" class="screen page-screen">
+  <header class="page-head">
+    <button class="ghost small page-back" id="btnEdlibBack">← 返回</button>
+    <h2>谱面编辑器</h2>
+    <button class="ghost small" id="btnEdlibKey">🔑 密钥导入</button>
+  </header>
+  <div class="page-body">
+    <p class="page-hint">这里只放你自己建的谱面。新建时可以从流媒体搜歌、也可以从「我的库」里挑一首。</p>
+    <div class="start-row" style="margin-bottom:12px;">
+      <button class="primary" id="btnEdlibNew">＋ 新建曲谱</button>
+      <button class="ghost" id="btnEdlibToLib">去我的库挑一首</button>
+    </div>
+    <div id="edlibBatch" class="lib-batch">
+      <span class="grow" id="edlibBatchCount">已选 0 首</span>
+      <button class="ghost small" id="edlibBatchAll">全选</button>
+      <button class="ghost small" id="edlibBatchShare">分享</button>
+      <button class="ghost small danger" id="edlibBatchDel">删除</button>
+      <button class="ghost small" id="edlibBatchExit">退出多选</button>
+    </div>
+    <div id="edlibList" class="song-grid"></div>
+    <div id="edlibEmpty" class="empty-box" style="display:none">
+      <div class="empty-ico">✏️</div>
+      <p id="edlibEmptyText">还没有自建谱面 · 点「新建曲谱」开始</p>
+    </div>
+  </div>
+</div>
+
+<!-- 向开发者反馈（开发者模式） -->
+<div id="screen-feedback" class="screen page-screen">
+  <header class="page-head">
+    <button class="ghost small page-back" id="btnFbBack">← 返回</button>
+    <h2>向开发者反馈</h2>
+  </header>
+  <div class="page-body">
+    <div class="fb-wrap">
+      <p class="page-hint">选一个最接近的问题类型，写两句具体情况，点发送会打开你设备上的邮箱 App，内容已自动填好。</p>
+      <div class="fb-kinds" id="fbKinds">
+        <button class="fb-kind on" data-fb-kind="bug">🐞 遇到 Bug</button>
+        <button class="fb-kind" data-fb-kind="audio">🎵 音频/谱面</button>
+        <button class="fb-kind" data-fb-kind="ui">🎨 界面/主题</button>
+        <button class="fb-kind" data-fb-kind="idea">💡 功能建议</button>
+        <button class="fb-kind" data-fb-kind="other">✨ 其他</button>
+      </div>
+      <textarea id="fbText" placeholder="发生了什么？你期望它怎样？"></textarea>
+      <p class="fb-note" id="fbNote"></p>
+      <div class="start-row">
+        <button class="ghost" id="btnFbBack2">取消</button>
+        <button class="primary" id="btnFbSend">发送反馈</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 示例曲目页 -->
 <div id="screen-builtin" class="screen page-screen">
   <header class="page-head">
@@ -1146,12 +1406,18 @@
     <div class="mode-row">
       <span class="mode-row-label">演奏方式</span>
       <div class="mode-btns">
-        <button class="mode-btn" data-play-mode="normal">普通模式</button>
-        <button class="mode-btn" data-play-mode="demo">演示模式</button>
+        <button class="mode-btn sel" data-play-mode="normal">普通模式</button>
         <button class="mode-btn" data-play-mode="mirror">横屏对称</button>
       </div>
     </div>
     <div class="mode-hint" id="modeHint">自己演奏 · 按判定计分</div>
+    <div class="mode-row">
+      <span class="mode-row-label">演示模式</span>
+      <div class="mode-btns">
+        <button class="mode-btn" id="btnDemoToggle" aria-pressed="false">全曲自动演奏</button>
+      </div>
+    </div>
+    <div class="mode-hint">演示自动打完全曲，不计入最高分与游玩次数</div>
     <div class="mode-row">
       <span class="mode-row-label">轨道 · 视角</span>
       <div class="mode-btns">
@@ -1163,16 +1429,20 @@
     </div>
     <div class="mode-hint" id="laneHint">4 键 · D F J K（或 1 2 3 4）</div>
     <div id="diffInfo" style="font-size:13px;color:var(--dim);margin-bottom:4px;"></div>
+    <div id="bestInfo" class="best-info"></div>
+    <label class="mode-row dev-only" id="lyricToggleRow" style="display:none;">
+      <span class="mode-row-label">显示歌词</span>
+      <span class="switch-row" style="flex:0 0 auto;">
+        <button class="switch on" id="lyricToggle" aria-label="显示歌词" aria-pressed="true"></button>
+      </span>
+    </label>
     <button class="insight-link" id="btnInsight"><span>📊 谱面解析</span><span class="insight-arrow">能量 · 结构 · 手感 →</span></button>
-    <div class="start-row" id="editorRow" style="margin-top:6px;">
-      <button class="ghost" id="btnEditor">✏️ 谱面编辑器</button>
-    </div>
     <div class="start-row" id="lrcRow" style="margin-top:6px;">
       <button class="ghost" id="btnLrc">🎤 上传 LRC 歌词（可选）</button>
       <span id="lrcStatus" style="align-self:center;font-size:12px;color:var(--dim);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">未上传歌词</span>
     </div>
     <div class="start-row">
-      <button class="ghost" id="btnBackImport">重新选歌</button>
+      <button class="ghost" id="btnBackImport">← 返回</button>
       <button class="primary" id="btnStart">▶ 开始游戏</button>
     </div>
   </div>
@@ -1255,7 +1525,7 @@
     <div class="result-btns">
       <button class="ghost" id="btnRetry">↻ 重新游玩</button>
       <button class="ghost" id="btnChangeDiff">切换难度</button>
-      <button class="primary" id="btnNewSong">导入新曲目</button>
+      <button class="primary" id="btnNewSong">← 返回</button>
       <button class="ghost" id="btnShare">📤 分享战绩</button>
     </div>
   </div>
@@ -1325,14 +1595,25 @@
 
     <div class="setting-block">
       <div class="setting-head"><span class="setting-name">视觉主题</span></div>
+      <div class="theme-cat"><span>经典</span><i>默认深色 / 浅色 / 霓虹 / 深海鲸歌</i></div>
       <div class="theme-row">
         <button class="theme-btn sel" data-theme-btn="abyss">🌊 深海鲸歌</button>
-        <button class="theme-btn" data-theme-btn="neon">🌃 霓虹</button>
-        <button class="theme-btn" data-theme-btn="starry">🌌 星空</button>
-        <button class="theme-btn" data-theme-btn="miuix-light">☀️ 浅色</button>
         <button class="theme-btn" data-theme-btn="miuix-dark">🌙 深色</button>
+        <button class="theme-btn" data-theme-btn="miuix-light">☀️ 浅色</button>
+        <button class="theme-btn" data-theme-btn="neon">🌃 霓虹</button>
+      </div>
+      <div class="theme-cat"><span>特色</span><i>高性能美化，<b>低性能设备请慎选</b></i></div>
+      <div class="theme-row">
+        <button class="theme-btn" data-theme-btn="starry">🌌 星空</button>
+        <button class="theme-btn" data-theme-btn="aurora">🌠 极光</button>
+        <button class="theme-btn" data-theme-btn="galaxy">🌀 银河</button>
+        <button class="theme-btn" data-theme-btn="custom" id="themeBtnCustom" style="display:none;">🎨 我的主题</button>
       </div>
       <p class="setting-hint" id="themeHint">星空主题参考梵高《星月夜》，画面更浓、粒子更多，<b>低性能设备请慎选</b>。</p>
+      <div class="start-row dev-only" id="themeEditorRow" style="margin-top:12px; display:none;">
+        <button class="ghost" id="btnThemeEditor">🎨 主题编辑器</button>
+        <button class="ghost" id="btnThemeReset">恢复默认</button>
+      </div>
     </div>
 
     <div class="setting-block">
@@ -1352,6 +1633,16 @@
           <p class="setting-hint" style="margin:4px 0 0;">游玩时在 SCORE 与难度下方显示实时准确率</p>
         </div>
         <button class="switch on" id="accToggle" aria-label="显示准确率" aria-pressed="true"></button>
+      </div>
+    </div>
+
+    <div class="setting-block">
+      <div class="switch-row">
+        <div>
+          <div class="setting-name">开发者模式</div>
+          <p class="setting-hint" style="margin:4px 0 0;">开启测试中的功能：主题编辑器、独立谱面编辑器、歌词开关、问题反馈等。功能可能不稳定。</p>
+        </div>
+        <button class="switch" id="devToggle" aria-label="开发者模式" aria-pressed="false"></button>
       </div>
     </div>
 
@@ -1383,19 +1674,19 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.12</span>
+        <span class="setting-val" id="aboutVersion">v0.4.13</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
-        构建于 <span id="aboutBuild">2026-12-06</span></p>
+        构建于 <span id="aboutBuild">2026-12-13</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.12</div>
+        <div class="au-head">本版本更新 · v0.4.13</div>
         <ul>
-          <li>新增 <b>MIUIX 浅色 / 深色</b>两套主题：设置页现在有五个主题，标题上方的小标签会随主题变化（星空下不再显示「深海鲸歌」）</li>
-          <li>新增「<b>安装到桌面</b>」：设置页可查看分平台图文步骤，iOS 用 Safari「分享 → 添加到主屏幕」，Android / Chrome 直接弹安装；iOS 首次打开还会出现一条可关闭的提示</li>
-          <li>超长歌词不再被截断：宽度放不下时自动来回滚动，短句照常居中</li>
-          <li>延迟校准改为 <b>16 拍</b>：前 8 拍先听节奏，第 9 拍起再跟着敲 8 下，取中位数应用</li>
-          <li>窄屏手机首页重新排布：标题在上、按钮压到底、版本号贴底，不再留下一截空白</li>
-          <li>Perfect+ 判定音效收敛：音量 0.56 → 0.44，音调 700Hz → 660Hz（滑动键 1180 → 1105Hz），连打不刺耳</li>
+          <li>新增 <b>开发者模式</b>：首页出现「谱面编辑器 / 向开发者反馈」，准备页多出「显示歌词」，主题区多出「主题编辑器」</li>
+          <li>主题分「经典 / 特色」两组，特色新增 <b>极光雪原</b> 与 <b>银河漩涡</b>（星空、极光、银河都标注低性能慎选）</li>
+          <li>新增 <b>主题编辑器</b>：12 个颜色 + 辉光/扫描线/星点 + 高级 CSS，实时预览并保存为「我的主题」</li>
+          <li><b>分享密钥</b>：我的库每首 `···` 可分享/删除/多选，流媒体曲目带音频直链，本地曲目只带谱面；顶部「🔑 密钥导入」粘贴即用</li>
+          <li>谱面编辑器独立成页（编辑器曲库 → 新建 → 选曲 → 编辑标题/作者/片段试玩），我的库新增<b>游玩次数</b>与按次数排序</li>
+          <li>演示模式从演奏方式中独立；准备页显示<b>最高分</b>（分数/等级/模式/难度/ACC，演示不计）；流媒体「仅入库」与结算返回路径已修正</li>
         </ul>
       </div>
     </div>
@@ -1432,6 +1723,15 @@
       <button class="seg-note" id="edExport">⬇ 导出谱面</button>
       <button class="seg-note" id="edQr">🔗 二维码</button>
     </div>
+    <div class="ed-head-fields">
+      <label>曲名<input id="edTitle" type="text" maxlength="40" placeholder="未命名曲目"></label>
+      <label>作者<input id="edArtist" type="text" maxlength="30" placeholder="自己"></label>
+      <div class="ed-seg-row">
+        <label>片段起(s)<input id="edSegA" type="number" min="0" step="0.5" value="0"></label>
+        <label>片段止(s)<input id="edSegB" type="number" min="0" step="0.5" value="10"></label>
+        <button class="ghost small" id="edSegPlay">▶ 试玩这段</button>
+      </div>
+    </div>
     <div class="ed-grid" id="edGrid"><canvas id="edCanvas"></canvas></div>
     <div class="ed-foot">
       <span class="ed-badge">吸附 <b id="edSnapLabel">1/4</b></span>
@@ -1447,7 +1747,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.12</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.13</b></span></div>
     </div>
   </div>
 </div>
@@ -1497,6 +1797,48 @@
   </div>
 </div>
 
+<div id="sheetMask" class="sheet-mask" role="dialog" aria-modal="true" aria-label="曲目操作">
+  <div class="sheet" id="sheetBody"></div>
+</div>
+
+<div id="teOverlay" class="te-overlay" role="dialog" aria-modal="true" aria-label="主题编辑器">
+  <div class="te-wrap" id="teWrap">
+    <button class="tut-x" id="teClose" aria-label="关闭">✕</button>
+    <div class="te-head">
+      <h2>🎨 主题编辑器</h2>
+      <p>所有颜色、面板与特效都由你决定，保存后会出现在「特色」里，随时可切回。</p>
+    </div>
+    <div class="te-preview" id="tePreview"></div>
+    <label class="te-row"><span>主题名</span><input id="teName" maxlength="18" placeholder="我的主题"></label>
+    <div class="te-grid">
+      <label class="te-row"><span>背景</span><input type="color" data-te-var="bg"></label>
+      <label class="te-row"><span>顶部</span><input type="color" data-te-var="panel2"></label>
+      <label class="te-row"><span>面板</span><input type="color" data-te-var="panel"></label>
+      <label class="te-row"><span>边框</span><input type="color" data-te-var="line"></label>
+      <label class="te-row"><span>主色</span><input type="color" data-te-var="accent"></label>
+      <label class="te-row"><span>次色</span><input type="color" data-te-var="accent2"></label>
+      <label class="te-row"><span>文字</span><input type="color" data-te-var="text"></label>
+      <label class="te-row"><span>弱化</span><input type="color" data-te-var="dim"></label>
+      <label class="te-row"><span>Tap</span><input type="color" data-te-var="tap"></label>
+      <label class="te-row"><span>Hold</span><input type="color" data-te-var="hold"></label>
+      <label class="te-row"><span>Flick</span><input type="color" data-te-var="flick"></label>
+      <label class="te-row"><span>Good</span><input type="color" data-te-var="good"></label>
+    </div>
+    <div class="te-fx">
+      <label><input type="checkbox" data-te-fx="glow"> 辉光</label>
+      <label><input type="checkbox" data-te-fx="scanlines"> 扫描线</label>
+      <label><input type="checkbox" data-te-fx="stars"> 星点</label>
+    </div>
+    <label class="te-row te-col"><span>高级 CSS（可选，直接追加到主题）</span>
+      <textarea id="teExtra" rows="4" placeholder="html[data-theme=&quot;custom&quot;] .home-btn{border-radius:22px}"></textarea>
+    </label>
+    <div class="te-foot">
+      <button class="ghost" id="teCancel">取消</button>
+      <button class="primary" id="teSave">保存并应用</button>
+    </div>
+  </div>
+</div>
+
 <div id="installOverlay" class="inst-overlay" role="dialog" aria-modal="true" aria-label="安装到桌面">
   <div class="inst-wrap">
     <button class="tut-x" id="instClose" aria-label="关闭">✕</button>
@@ -1537,10 +1879,10 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 'use strict';
 /* ============================== 版本 ============================== */
-/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 → v0.4.8 → v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 …）。
+/* 版本号规则：每次更新第三位 +1（v0.4.1 → v0.4.2 → v0.4.3 → v0.4.4 → v0.4.5 → v0.4.6 → v0.4.7 → v0.4.8 → v0.4.9 → v0.4.10 → v0.4.11 → v0.4.13 …）。
    改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.12';
-const RF_BUILD   = '2026-12-06';
+const RF_VERSION = 'v0.4.13';
+const RF_BUILD   = '2026-12-13';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
 const PERFECT_PLUS_WINDOW = 0.050; // 50ms，Perfect 中的精准层
@@ -1588,6 +1930,10 @@ const ACC_KEY = 'rhythmforge_show_acc';
 const LANES_KEY = 'rhythmforge_lanes';
 const VIEW_KEY = 'rhythmforge_view';
 const HSCORE_KEY = 'rhythmforge_hs_';   // 旧版每曲最高分（保留兼容）
+const DEV_KEY = 'rhythmforge_dev';      // 开发者模式
+const BEST_KEY = 'rhythmforge_best';    // 每曲最高分记录（不含演示）
+const CUSTOM_THEME_KEY = 'rhythmforge_custom_theme';   // 主题编辑器产物
+const ED_LIB_KEY = 'rhythmforge_editor_lib';           // 编辑器曲库（轻量索引）
 
 /* 两套视觉主题：深海鲸歌 / 霓虹。canvas 与 CSS 共用同一组语义色。 */
 const THEMES = {
@@ -1648,6 +1994,30 @@ const THEMES = {
     perfect:'#8ab8ff', perfectPlus:'#ffffff', good:'#ffc266', miss:'#ff6b8a',
     combo:'#8ab8ff', comboHot:'#ffc266',
     rays:'rgba(121,176,255,'
+  },
+  /* 特色主题：极光（青绿极光带 + 雪原剪影） */
+  aurora: {
+    bg:'#04101f', bgTop:'#0a2b3f', bgBottom:'#020a12',
+    laneA:'rgba(140,255,215,.035)', laneB:'rgba(140,255,215,.08)',
+    laneLine:'rgba(120,240,210,.22)',
+    judge:'#5cf0c0', judgeGlow:'rgba(92,240,192,',
+    tap:'#8dffe0', hold:'#7fd6ff', flick:'#c9a2ff',
+    particles:['#5cf0c0','#a8ffe8','#7fd6ff','#c9a2ff'],
+    perfect:'#7affd6', perfectPlus:'#f0fffb', good:'#ffe08a', miss:'#ff7d9c',
+    combo:'#5cf0c0', comboHot:'#c9a2ff',
+    rays:'rgba(92,240,192,'
+  },
+  /* 特色主题：银河（紫蓝星云 + 螺旋星系） */
+  galaxy: {
+    bg:'#070515', bgTop:'#1a1040', bgBottom:'#04030c',
+    laneA:'rgba(200,170,255,.03)', laneB:'rgba(200,170,255,.065)',
+    laneLine:'rgba(180,170,255,.18)',
+    judge:'#b79bff', judgeGlow:'rgba(183,155,255,',
+    tap:'#cdb6ff', hold:'#8fe6ff', flick:'#ffb2d9',
+    particles:['#b79bff','#ffe0b8','#8fe6ff','#ff9fd0'],
+    perfect:'#c9b0ff', perfectPlus:'#ffffff', good:'#ffd9a8', miss:'#ff7fa8',
+    combo:'#b79bff', comboHot:'#ffd9a8',
+    rays:'rgba(183,155,255,'
   }
 };
 let uiTheme = 'abyss', theme = THEMES.abyss;
@@ -1656,10 +2026,21 @@ const THEME_BADGE = {
   neon:'霓虹夜行 · Neon Night Drive',
   starry:'星月夜 · The Starry Night',
   'miuix-light':'晴日节拍 · Miuix Light',
-  'miuix-dark':'静夜蓝调 · Miuix Dark'
+  'miuix-dark':'静夜蓝调 · Miuix Dark',
+  aurora:'极光雪原 · Aurora Field',
+  galaxy:'银河漩涡 · Spiral Galaxy'
 };
 let musicVol = 0.9, sfxVol = 0.45, noteSpeedMul = 1, hapticOn = true, showAcc = true;
-let playMode = 'normal';            // 'normal' | 'demo' | 'mirror'（横屏对称）
+let devMode = false;                // 开发者模式（开启测试中的功能）
+let demoMode = false;               // 演示模式：与演奏方式分离的独立开关
+let readyOrigin = 'import';         // ready 页返回目标：'import' | 'library' | 'editor' | 'builtin'
+let afterSaveGo = '';               // 'library' = 只入库不进准备页
+let libFilterNum = 'all';           // 我的库：难度数字筛选
+let libSelectMode = false;          // 我的库：多选模式
+let libSelection = new Set();       // 我的库：已选曲目 id
+let gameHasLyrics = true;           // 开发者模式下的「显示歌词」开关（进游戏时用）
+let fbKind = 'bug';                 // 反馈类型
+let playMode = 'normal';            // 'normal' | 'mirror'（横屏对称）
 let laneCount = 4;                 // 4 | 6
 let viewMode = '2d';              // '2d' | '3d'
 
@@ -1692,7 +2073,7 @@ let source = null, startCtxTime = 0, songTime = 0;
 let started = false, ended = false, paused = false;
 let quitEarly = false;                   // 中途结束：不把未玩到的音符算 Miss
 let mode = 'song';                       // 'song' | 'tutorial'
-let playStyle = 'normal';                // 准备页选择：'normal' | 'demo'
+let playStyle = 'normal';                // 演奏方式：'normal' | 'mirror'
 let demoRun = false;                     // 本局是否为演示模式
 let currentBuiltinIndex = -1;            // 当前是否为内置曲（二维码分享用）
 let currentSeed = 0;                     // 当前谱面的随机种子
@@ -1708,7 +2089,7 @@ let streamRetry = null;                             // 失败重试回调
 let streamRetrySource = '';                          // 上次搜索用的站外源（失败时用来展示「在站点里搜索」）
 
 const $ = id => document.getElementById(id);
-const screens = ['import','analyze','ready','insight','game','result','settings','editor','library','stream','builtin'];
+const screens = ['import','analyze','ready','insight','game','result','settings','editor','editorlib','library','stream','builtin','feedback'];
 function show(id){
   screens.forEach(s => $('screen-'+s).classList.toggle('active', s===id));
   if(id !== 'ready'){ pendingMirrorStart = false; hideRotateHint(); }
@@ -1748,6 +2129,11 @@ function loadPrefs(){
     if(isFinite(sv)) sfxVol = Math.max(0, Math.min(1, sv));
     const sp = parseFloat(localStorage.getItem(SPEED_KEY));
     if(isFinite(sp)) noteSpeedMul = Math.max(0.7, Math.min(1.6, sp));
+    devMode = localStorage.getItem(DEV_KEY) === '1';
+    const ct = localStorage.getItem(CUSTOM_THEME_KEY);
+    if(ct){ try{ const obj = JSON.parse(ct); if(obj && obj.vars) registerCustomTheme(obj); }catch(e){} }
+    /* 自定义主题要在注册后再确认一次，否则首帧会回落到默认主题 */
+    if(localStorage.getItem(THEME_KEY) === 'custom' && THEMES.custom) uiTheme = 'custom';
     const h = localStorage.getItem(HAPTIC_KEY);
     if(h === '0' || h === '1') hapticOn = (h === '1');
     const sa = localStorage.getItem(ACC_KEY);
@@ -1769,6 +2155,7 @@ function savePrefs(){
     localStorage.setItem(ACC_KEY, showAcc ? '1' : '0');
     localStorage.setItem(LANES_KEY, String(laneCount));
     localStorage.setItem(VIEW_KEY, viewMode);
+    localStorage.setItem(DEV_KEY, devMode ? '1' : '0');
   }catch(e){}
 }
 function applyTheme(name){
@@ -1797,6 +2184,10 @@ function applyTheme(name){
       ? 'MIUIX 浅色：晴天纸感 + 蓝紫主色，白天户外、强光环境下最清楚。'
       : uiTheme === 'miuix-dark'
       ? 'MIUIX 深色：静夜蓝调，低亮度更护眼，夜里玩不刺眼。'
+      : uiTheme === 'aurora'
+      ? '极光雪原：青绿极光带在夜空流动，<b>低性能设备请慎选</b>。'
+      : uiTheme === 'galaxy'
+      ? '银河漩涡：紫蓝星云与螺旋星系，粒子与星点最浓，<b>低性能设备请慎选</b>。'
       : '深海鲸歌：默认主题，冷色海水与鲸歌光斑，性能最轻。';
   }
   starryDirty = true;
@@ -2573,6 +2964,25 @@ function startAnalysis(buf, name, key, saveInfo, seedOverride){
       if(chartSets) charts = chartSets[laneCount] || chartSets[4];
       chartOrigin = 'auto';
       chartStamp = '';
+      /* 「仅导入我的库」：分析完直接进库并回到列表，不打断成准备页 */
+      const saveOnly = afterSaveGo === 'library';
+      afterSaveGo = '';
+      if(saveOnly){
+        if(saveInfo){
+          persistImportedSong(saveInfo).then(()=>{
+            toast('已导入「我的库」，随时可以再玩');
+            goPage('library');
+          }).catch(e=>{
+            console.warn('加入曲库失败', e);
+            toast('保存到曲库失败：' + (e.message || '未知错误'), true);
+            goPage('library');
+          });
+        }else{
+          goPage('library');
+        }
+        return;
+      }
+      if(pendingSongKey){ applySongKey(pendingSongKey); pendingSongKey = null; }
       if(pendingSharedChart){
         applySharedChart(pendingSharedChart);
         pendingSharedChart = null;
@@ -2589,6 +2999,11 @@ function startAnalysis(buf, name, key, saveInfo, seedOverride){
         console.warn('加入曲库失败', e);
         toast('保存到曲库失败：' + (e.message || '未知错误'), true);
       });
+      if(pendingEditorOpen){
+        pendingEditorOpen = false;
+        editorPickFrom = '';
+        setTimeout(()=>{ try{ edOpenEditor(); }catch(e){ console.warn(e); } }, 60);
+      }
     } else if(m.type === 'error'){
       toast(m.message, true); show('import');
     }
@@ -2774,6 +3189,7 @@ function renderLibrarySongs(){
       if(!hay.includes(q)) return false;
     }
     if(band !== 'all' && libBandOf(libSongLevel(s).level) !== band) return false;
+    if(libFilterNum !== 'all' && Number(libSongLevel(s).level) !== Number(libFilterNum)) return false;
     return true;
   });
   /* 排序 */
@@ -2783,6 +3199,7 @@ function renderLibrarySongs(){
     if(sortBy === 'name') return String(a.title||'').localeCompare(String(b.title||''), 'zh-Hans-CN');
     if(sortBy === 'bpm') return (b.bpm||0) - (a.bpm||0);
     if(sortBy === 'level') return maxLv(b) - maxLv(a);
+    if(sortBy === 'plays') return (b.plays||0) - (a.plays||0);
     return (b.createdAt||0) - (a.createdAt||0);
   });
   const showEmpty = !rows.length;
@@ -2813,11 +3230,17 @@ function renderLibrarySongs(){
     const bits = [];
     if(s.bpm) bits.push('BPM ' + Math.round(s.bpm));
     if(s.duration) bits.push(fmtTime(s.duration));
+    bits.push('游玩 ' + (s.plays || 0) + ' 次');
     if(s.source === 'stream') bits.push('流媒体');
     else if(s.source === 'local') bits.push('本地');
     if(libSortMode === 'level' && s.levels) bits.push('E' + (s.levels.easy?.level||'–') + ' / N' + (s.levels.normal?.level||'–') + ' / D' + (s.levels.hard?.level||'–'));
     const metaLine = bits.length ? '<div class="card-meta">'+bits.join(' · ')+'</div>' : '';
+    const picked = libSelection.has(s.id);
+    const check = libSelectMode
+      ? '<span class="lib-check' + (picked ? ' on' : '') + '" data-check="'+escapeHtml(s.id)+'">✓</span>'
+      : '';
     card.innerHTML =
+      check +
       cover +
       '<div class="card-info">' +
         '<div class="card-title">'+escapeHtml(s.title || '未命名')+'</div>' +
@@ -2826,26 +3249,50 @@ function renderLibrarySongs(){
       '</div>' +
       '<div class="lib-side">' +
         '<span class="lv-pill" style="--lv:'+LEVEL_COLOR[li.band || 'normal']+'">'+li.tag+li.level+'<small>'+li.name+'</small></span>' +
-        '<button class="lib-del" data-del="'+escapeHtml(s.id)+'" title="从曲库移除">✕</button>' +
+        '<button class="lib-more" data-more="'+escapeHtml(s.id)+'" title="更多操作" aria-label="更多操作">···</button>' +
       '</div>';
-    card.addEventListener('click', ()=> loadLibrarySong(s.id));
+    if(libSelectMode) card.classList.add('pick');
+    if(picked) card.classList.add('sel');
+    card.addEventListener('click', (ev)=>{
+      if(ev.target.closest('.lib-more')) return;
+      if(libSelectMode){ toggleLibPick(s); return; }
+      loadLibrarySong(s.id);
+    });
     card.addEventListener('keydown', (ev)=>{
       if(ev.target !== card) return;
-      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); loadLibrarySong(s.id); }
+      if(ev.key === 'Enter' || ev.key === ' '){
+        ev.preventDefault();
+        if(libSelectMode) toggleLibPick(s); else loadLibrarySong(s.id);
+      }
     });
-    const del = card.querySelector('.lib-del');
-    del.addEventListener('click', async (ev)=>{
+    const more = card.querySelector('.lib-more');
+    if(more) more.addEventListener('click', (ev)=>{
       ev.stopPropagation();
-      if(!confirm('从曲库移除《' + (s.title || '未命名') + '》？')) return;
-      try{
-        await libraryRemove(s.id);
-        if(currentLibraryId === s.id) currentLibraryId = null;
-        await refreshLibrary();
-        toast('已从曲库移除');
-      }catch(e){ toast('移除失败：' + e.message, true); }
+      openLibSheet(s);
     });
     list.appendChild(card);
   });
+  syncLibBatch();
+}
+function toggleLibPick(s){
+  if(libSelection.has(s.id)) libSelection.delete(s.id);
+  else libSelection.add(s.id);
+  renderLibrarySongs();
+}
+function syncLibBatch(){
+  const bar = $('libBatch');
+  if(!bar) return;
+  bar.classList.toggle('on', libSelectMode);
+  if(!libSelectMode) return;
+  const n = libSelection.size;
+  const pickedLocal = librarySongs.some(s=>libSelection.has(s.id) && s.source !== 'stream');
+  if($('libBatchCount')) $('libBatchCount').textContent = '已选 ' + n + ' 首' + (pickedLocal ? ' · 含本地曲目' : '');
+  const shareBtn = $('libBatchShare');
+  if(shareBtn){
+    shareBtn.disabled = n === 0 || pickedLocal;
+    shareBtn.title = pickedLocal ? '本地曲目只能分享谱面，不能批量分享音频' : '生成分享密钥';
+  }
+  if($('libBatchDel')) $('libBatchDel').disabled = n === 0;
 }
 async function loadLibrarySong(id){
   const rec = librarySongs.find(s=>s.id === id);
@@ -2889,11 +3336,16 @@ async function loadLibrarySong(id){
     }
     currentLibraryId = id;
     currentBuiltinIndex = -1;
+    readyOrigin = 'library';
     pendingChallenge = null;
     selectedDiff = rec.selectedDiff || 'normal';
     mode = 'song';
     $('analyzeBar').style.width = '100%';
     showReady();
+    if(pendingEditorOpen || editorPickFrom === 'library'){
+      pendingEditorOpen = false; editorPickFrom = '';
+      setTimeout(()=>{ try{ edOpenEditor(); }catch(e){ console.warn(e); } }, 60);
+    }
   }catch(e){
     toast('曲库曲目加载失败：' + e.message, true);
     show('import');
@@ -2978,6 +3430,7 @@ function loadBuiltinSong(i, challenge){
   const s = BUILTIN_SONGS[i];
   if(!s) return;
   ensureAudioCtx();
+  readyOrigin = 'builtin';
   currentBuiltinIndex = i;
   pendingChallenge = challenge || null;
   if(challenge && challenge.d) selectedDiff = diffFromCode(challenge.d);
@@ -3021,22 +3474,25 @@ function syncPlayStyleUI(){
   document.querySelectorAll('[data-play-mode]').forEach(b=>{
     b.classList.toggle('sel', b.dataset.playMode === playStyle);
   });
+  const demoBtn = $('btnDemoToggle');
+  if(demoBtn){
+    demoBtn.classList.toggle('sel', demoMode);
+    demoBtn.setAttribute('aria-pressed', demoMode ? 'true' : 'false');
+  }
   const hint = $('modeHint');
   if(hint){
-    hint.textContent = playStyle === 'demo'
-      ? '全曲自动 AP+ · 不记录最高分'
-      : (playStyle === 'mirror'
-        ? '横屏 · 无判定线 · 两块光重合时按对应键，或直接点中间那圈（判定 0.28s）'
-        : '自己演奏 · 按判定计分');
+    hint.textContent = playStyle === 'mirror'
+      ? '横屏 · 无判定线 · 两块光重合时按对应键，或直接点中间那圈（判定 0.28s）'
+      : '自己演奏 · 按判定计分';
   }
-  const label = playStyle === 'demo' ? '▶ 开始演示'
-    : (playStyle === 'mirror' ? '▶ 横屏开始'
+  const label = playStyle === 'mirror' ? '▶ 横屏开始'
+    : (demoMode ? '▶ 开始演示'
       : ((pendingChallenge && currentBuiltinIndex >= 0) ? '▶ 开始挑战' : '▶ 开始游戏'));
   if($('btnStart')) $('btnStart').textContent = label;
   if($('btnInsightStart')) $('btnInsightStart').textContent = label;
 }
 function setPlayStyle(style){
-  playStyle = (style === 'demo' || style === 'mirror') ? style : 'normal';
+  playStyle = (style === 'mirror') ? 'mirror' : 'normal';
   playMode = playStyle;
   pendingMirrorStart = false;
   document.body.classList.toggle('mirror-mode', playStyle === 'mirror');
@@ -3044,6 +3500,12 @@ function setPlayStyle(style){
   /* 只有「选了横屏对称 + 还是竖屏」才提示转屏；离开对称模式立刻收起，避免提示常驻 */
   if(playStyle === 'mirror' && !isLandscape()){ showRotateHint(); pendingMirrorStart = true; }
   else hideRotateHint();
+}
+function setDemoMode(on){
+  demoMode = !!on;
+  if(demoMode && playStyle === 'mirror'){ setPlayStyle('normal'); }
+  syncPlayStyleUI();
+  toast(demoMode ? '演示模式已开启 · 自动演奏，不计入最高分' : '演示模式已关闭');
 }
 /* ---------- 轨道数 / 视角（4 键 ↔ 6 键，2D ↔ 3D） ---------- */
 function syncLaneUI(){
@@ -3110,8 +3572,11 @@ function showReady(){
   }
   syncPlayStyleUI();
   syncLaneUI();
+  syncDemoToggle();
   $('btnInsight').style.display = (meta && charts) ? 'flex' : 'none';
   updateDiffUI();
+  renderBestInfo();
+  if($('lyricToggleRow')) $('lyricToggleRow').style.display = (devMode && screenActive() === 'ready') ? 'flex' : 'none';
 }
 function updateDiffUI(){
   const DIFF_DESC = { easy:'每拍 · 仅 Tap', normal:'拍+反拍 · +Hold +Flick', hard:'16 分 · +Flick' };
@@ -3410,12 +3875,13 @@ function startGame(){
   score = 0; combo = 0; maxCombo = 0;
   counts = {perfectPlus:0, perfect:0, good:0, miss:0};
   mode = 'song';
-  demoRun = playStyle === 'demo';
+  demoRun = !!demoMode;
+  if(currentLibraryId && !demoRun) bumpPlayCount(currentLibraryId);
   $('tutorial-banner').textContent = '';
   $('tutorial-banner').style.display = 'none';
   ambient = [];
   lyricIndex = -1; lastCurText = '';
-  $('lyrics').style.display = (lyrics.length > 0) ? 'block' : 'none';
+  $('lyrics').style.display = (lyrics.length > 0 && gameHasLyrics) ? 'block' : 'none';
   $('lyric-prev').textContent = ''; $('lyric-cur').textContent = ''; $('lyric-next').textContent = '';
   activeHold = emptyLanes(); holdFill = zeroLanes();
   activeFlick = emptyLanes(); flickPressMs = zeroLanes(); flickSwipe = zeroLanes();
@@ -4070,6 +4536,8 @@ function draw(){
   ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
   if(uiTheme === 'abyss') drawCaustics(W,H);
   else if(uiTheme === 'starry') paintStarry(ctx, W, H, playT());
+  else if(uiTheme === 'aurora') paintAurora(ctx, W, H, playT());
+  else if(uiTheme === 'galaxy') paintGalaxy(ctx, W, H, playT());
   else if(uiTheme === 'neon') drawNeonStage(W,H);
   updateAndDrawAmbient(W, H);
   if(coverImage && mode !== 'tutorial' && playStyle !== 'mirror') drawCoverCard(W, H);
@@ -4397,6 +4865,150 @@ function paintStarry(g, W, H, t){
     const s = arr[i], a = 0.16 + 0.42*(0.5 + 0.5*Math.sin(t*1.7 + s.ph));
     g.globalAlpha = a; g.fillStyle = '#fff6cf';
     g.beginPath(); g.arc(s.x + Math.sin(t*0.5 + s.ph)*2.5, s.y, s.r, 0, 6.2832); g.fill();
+  }
+  g.restore(); g.globalAlpha = 1;
+}
+/* ===== 特色主题：极光（aurora）/ 银河（galaxy）—— 与星空同级的「高性能美化」 ===== */
+let auroraLayer = null, auroraDirty = true, auroraW = 0, auroraH = 0, auroraSpark = null;
+function buildAurora(W, H){
+  const cv = document.createElement('canvas');
+  const s = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W*s; cv.height = H*s;
+  const g = cv.getContext('2d'); g.scale(s, s);
+  const sky = g.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#04101f'); sky.addColorStop(.45, '#061a2c'); sky.addColorStop(1, '#020a12');
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  /* 极光带：3 层不同相位/配色的竖向渐变 */
+  const bands = [
+    { y: H*0.30, amp: H*0.10, c: 'rgba(72,255,196,', a: .20, ph: 0.0, w: H*0.46 },
+    { y: H*0.44, amp: H*0.14, c: 'rgba(96,168,255,', a: .16, ph: 1.7, w: H*0.60 },
+    { y: H*0.22, amp: H*0.08, c: 'rgba(186,120,255,', a: .13, ph: 3.1, w: H*0.38 }
+  ];
+  bands.forEach(b=>{
+    for(let i=0;i<26;i++){
+      const x = (i/25)*W;
+      const yy = b.y + Math.sin(x/W*Math.PI*2 + b.ph)*b.amp + Math.sin(x/W*Math.PI*5.1 + b.ph*2)*b.amp*0.28;
+      const grad = g.createLinearGradient(0, yy - b.w*0.55, 0, yy + b.w*0.25);
+      grad.addColorStop(0, b.c + '0)');
+      grad.addColorStop(.45, b.c + (b.a*(0.55+0.45*Math.sin(i*0.7+b.ph)).toFixed(3)) + ')');
+      grad.addColorStop(1, b.c + '0)');
+      g.fillStyle = grad;
+      g.fillRect(x - W/50, yy - b.w*0.55, W/25 + 1, b.w*0.8);
+    }
+  });
+  /* 星点 */
+  const r = seededRnd(2026);
+  for(let i=0;i<70;i++){
+    const x = r()*W, y = r()*H*0.86, rad = 0.5 + r()*1.4;
+    g.globalAlpha = 0.35 + r()*0.6; g.fillStyle = '#dff7ff';
+    g.beginPath(); g.arc(x, y, rad, 0, 6.2832); g.fill();
+  }
+  g.globalAlpha = 1;
+  /* 雪原剪影 */
+  const hz = g.createLinearGradient(0, H*0.82, 0, H);
+  hz.addColorStop(0, 'rgba(6,22,34,0)'); hz.addColorStop(1, 'rgba(2,8,14,.9)');
+  g.fillStyle = hz; g.fillRect(0, H*0.82, W, H*0.18);
+  auroraLayer = cv; auroraW = W; auroraH = H; auroraDirty = false;
+  auroraSpark = [];
+  for(let i=0;i<16;i++) auroraSpark.push({x:r()*W, y:r()*H*0.8, r:0.8+r()*1.6, ph:r()*6.28});
+}
+function paintAurora(g, W, H, t){
+  if(!auroraLayer || auroraDirty || Math.abs(auroraW-W)>1 || Math.abs(auroraH-H)>1) buildAurora(W, H);
+  if(!auroraLayer) return;
+  g.drawImage(auroraLayer, 0, 0, W, H);
+  /* 极光飘动：叠加两条随时间平移的柔光带 */
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for(let k=0;k<2;k++){
+    const ph = t*(k?0.13:0.19) + k*2.4;
+    const y = H*(0.26 + k*0.16) + Math.sin(ph)*H*0.05;
+    const grad = g.createLinearGradient(0, y - H*0.2, 0, y + H*0.2);
+    const col = k ? '96,168,255' : '72,255,196';
+    grad.addColorStop(0, 'rgba('+col+',0)');
+    grad.addColorStop(.5, 'rgba('+col+',' + (0.10 + 0.05*Math.sin(ph*1.7)).toFixed(3) + ')');
+    grad.addColorStop(1, 'rgba('+col+',0)');
+    g.fillStyle = grad; g.beginPath();
+    g.moveTo(0, y);
+    for(let i=0;i<=12;i++){
+      const x = W*i/12;
+      g.lineTo(x, y + Math.sin(x/W*6.28 + ph)*H*0.06);
+    }
+    g.lineTo(W, y + H*0.2); g.lineTo(0, y + H*0.2); g.closePath(); g.fill();
+  }
+  const arr = auroraSpark || [];
+  for(let i=0;i<arr.length;i++){
+    const sp = arr[i];
+    g.globalAlpha = 0.25 + 0.45*(0.5 + 0.5*Math.sin(t*2.1 + sp.ph));
+    g.fillStyle = i%3 ? '#d8fbff' : '#bfffe4';
+    g.beginPath(); g.arc(sp.x + Math.sin(t*0.6+sp.ph)*3, sp.y, sp.r, 0, 6.2832); g.fill();
+  }
+  g.restore(); g.globalAlpha = 1;
+}
+let galaxyLayer = null, galaxyDirty = true, galaxyW = 0, galaxyH = 0, galaxySpark = null;
+function buildGalaxy(W, H){
+  const cv = document.createElement('canvas');
+  const s = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = W*s; cv.height = H*s;
+  const g = cv.getContext('2d'); g.scale(s, s);
+  const sky = g.createLinearGradient(0, 0, W*0.4, H);
+  sky.addColorStop(0, '#0a0618'); sky.addColorStop(.5, '#120a2a'); sky.addColorStop(1, '#050310');
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  const cx = W*0.66, cy = H*0.34;
+  /* 螺旋星系：多条旋转椭圆臂 */
+  g.save(); g.translate(cx, cy); g.rotate(-0.5);
+  for(let arm=0;arm<3;arm++){
+    const base = arm * Math.PI*2/3;
+    for(let i=0;i<70;i++){
+      const t = i/70;
+      const rr = 12 + t*W*0.40;
+      const ang = base + t*2.6;
+      const x = Math.cos(ang)*rr, y = Math.sin(ang)*rr*0.42;
+      const rad = (1-t)*7 + 0.6;
+      const col = arm===0 ? '255,214,170' : arm===1 ? '186,150,255' : '130,196,255';
+      g.globalAlpha = (0.16 + 0.34*(1-t)) * (0.6 + 0.4*Math.sin(i*0.5));
+      g.fillStyle = 'rgb('+col+')';
+      g.beginPath(); g.arc(x, y, rad, 0, 6.2832); g.fill();
+    }
+  }
+  /* 核心光晕 */
+  const core = g.createRadialGradient(0, 0, 0, 0, 0, W*0.16);
+  core.addColorStop(0, 'rgba(255,244,214,.95)');
+  core.addColorStop(.35, 'rgba(255,196,150,.35)');
+  core.addColorStop(1, 'rgba(180,120,255,0)');
+  g.globalAlpha = 1; g.fillStyle = core; g.beginPath(); g.arc(0, 0, W*0.16, 0, 6.2832); g.fill();
+  g.restore();
+  /* 星云雾 */
+  const r = seededRnd(777);
+  for(let i=0;i<14;i++){
+    const x = r()*W, y = r()*H, rad = 60 + r()*220;
+    const neb = g.createRadialGradient(x, y, 0, x, y, rad);
+    const cols = ['120,80,255','60,140,255','255,90,180','80,255,220'];
+    const c = cols[i%4];
+    neb.addColorStop(0, 'rgba('+c+',.10)'); neb.addColorStop(1, 'rgba('+c+',0)');
+    g.fillStyle = neb; g.beginPath(); g.arc(x, y, rad, 0, 6.2832); g.fill();
+  }
+  /* 星点 */
+  for(let i=0;i<160;i++){
+    const x = r()*W, y = r()*H, rad = 0.4 + r()*1.3;
+    g.globalAlpha = 0.3 + r()*0.65;
+    g.fillStyle = i%7===0 ? '#ffd9b0' : (i%5===0 ? '#bcd4ff' : '#ffffff');
+    g.beginPath(); g.arc(x, y, rad, 0, 6.2832); g.fill();
+  }
+  g.globalAlpha = 1;
+  galaxyLayer = cv; galaxyW = W; galaxyH = H; galaxyDirty = false;
+  galaxySpark = [];
+  for(let i=0;i<22;i++) galaxySpark.push({x:r()*W, y:r()*H, r:0.7+r()*1.8, ph:r()*6.28});
+}
+function paintGalaxy(g, W, H, t){
+  if(!galaxyLayer || galaxyDirty || Math.abs(galaxyW-W)>1 || Math.abs(galaxyH-H)>1) buildGalaxy(W, H);
+  if(!galaxyLayer) return;
+  g.drawImage(galaxyLayer, 0, 0, W, H);
+  g.save(); g.globalCompositeOperation = 'lighter';
+  const arr = galaxySpark || [];
+  for(let i=0;i<arr.length;i++){
+    const sp = arr[i];
+    g.globalAlpha = 0.2 + 0.5*(0.5 + 0.5*Math.sin(t*1.4 + sp.ph));
+    g.fillStyle = i%2 ? '#e6f0ff' : '#ffe3c2';
+    g.beginPath(); g.arc(sp.x + Math.sin(t*0.4+sp.ph)*2, sp.y, sp.r, 0, 6.2832); g.fill();
   }
   g.restore(); g.globalAlpha = 1;
 }
@@ -4804,7 +5416,7 @@ function showResultCore(){
     $('btnChangeDiff').style.display = '';
     $('btnShare').style.display = 'none';
     $('btnRetry').textContent = '↻ 重新游玩';
-    $('btnNewSong').textContent = '导入新曲目';
+    $('btnNewSong').textContent = '← 返回';
   } else if(demoRun){
     $('resultTitle').textContent = '演示完成';
     $('resultRank').innerHTML = '评级 <b>'+rank+'</b> · '+selectedDiff.toUpperCase()+' · DEMO';
@@ -4812,7 +5424,7 @@ function showResultCore(){
     $('btnChangeDiff').style.display = '';
     $('btnShare').style.display = '';
     $('btnRetry').textContent = '↻ 再看一次演示';
-    $('btnNewSong').textContent = '导入新曲目';
+    $('btnNewSong').textContent = '← 返回';
   } else if(isTutorial){
     $('resultTitle').textContent = '教程完成';
     $('resultRank').innerHTML = '准确率 <b>'+acc.toFixed(1)+'%</b>';
@@ -4827,19 +5439,11 @@ function showResultCore(){
     $('btnChangeDiff').style.display = '';
     $('btnShare').style.display = '';
     $('btnRetry').textContent = '↻ 重新游玩';
-    $('btnNewSong').textContent = '导入新曲目';
-    // 最高分
-    let high = 0;
-    try{
-      const raw = localStorage.getItem('rhythmforge_hs_'+fileKey);
-      const prev = raw ? JSON.parse(raw) : null;
-      if(prev) high = prev.score||0;
-      if(score > high){
-        high = score;
-        localStorage.setItem('rhythmforge_hs_'+fileKey, JSON.stringify({score, acc, combo:maxCombo, date:Date.now()}));
-      }
-    }catch(e){ /* 隐私模式等场景忽略 */ }
-    $('resultHigh').textContent = '本曲最高分：' + (high>0? high : '—') + (score>=high && score>0 ? '（新纪录！）' : '');
+    $('btnNewSong').textContent = '← 返回';
+    recordBest(acc);
+    const rec = bestGet();
+    const high = rec ? rec.score : 0;
+    $('resultHigh').textContent = '本曲最高分：' + (high>0? Number(high).toLocaleString() : '—') + (score>=high && score>0 ? '（新纪录！）' : '');
   }
   show('result');
 }
@@ -5307,10 +5911,12 @@ function drawWhale(g, x, y, s, alpha){
 }
 function drawHero(dt){
   const W = window.innerWidth, H = window.innerHeight, g = hctx;
-  const starryHero = uiTheme === 'starry';
+  const starryHero = uiTheme === 'starry' || uiTheme === 'aurora' || uiTheme === 'galaxy';
   const lightHero = uiTheme === 'miuix-light';
   const darkHero = uiTheme === 'miuix-dark';
-  if(starryHero) paintStarry(g, W, H, heroT);
+  if(uiTheme === 'starry') paintStarry(g, W, H, heroT);
+  else if(uiTheme === 'aurora') paintAurora(g, W, H, heroT);
+  else if(uiTheme === 'galaxy') paintGalaxy(g, W, H, heroT);
   const bg = g.createLinearGradient(0, 0, 0, H);
   if(uiTheme === 'abyss'){
     bg.addColorStop(0, '#072a3a');
@@ -5777,7 +6383,8 @@ function edLoop(){
   if(!edOpen()){ return; }
   if(ED.playing){
     ED.playhead = ED.playFrom + (audioCtx.currentTime - ED.playCtxStart);
-    if(ED.playhead >= edDur() - 0.03){ ED.playhead = edDur(); edStop(); }
+    const stopAt = Math.min(edDur(), ED.segEnd || edDur());
+    if(ED.playhead >= stopAt - 0.03 || ED.playhead >= edDur() - 0.03){ ED.playhead = Math.min(ED.playhead, stopAt); ED.segEnd = 0; edStop(); }
     const vis = ED.cw / ED.pxPerSec;
     if(ED.playhead > ED.viewStart + vis * 0.8) ED.viewStart = Math.max(0, ED.playhead - vis * 0.3);
   }
@@ -5954,6 +6561,13 @@ function edOpenEditor(){
   ED.pxPerSec = Math.max(36, Math.min(160, (ED.cw || 800) / 16));
   edUpdateLabels();
   if(!edRaf) edRaf = requestAnimationFrame(edLoop);
+  /* 标题 / 作者 / 试玩片段默认值 */
+  const cur = librarySongs.find(s=>s.id === currentLibraryId);
+  if($('edTitle')) $('edTitle').value = (cur && cur.title) || fileName || '未命名曲目';
+  if($('edArtist')) $('edArtist').value = (cur && cur.artist) || '自己';
+  if($('edSegA')) $('edSegA').value = '0';
+  if($('edSegB')) $('edSegB').value = String(Math.min(edDur(), 10).toFixed(1));
+  ED.segEnd = 0;
 }
 function edBack(){
   edStop();
@@ -6112,6 +6726,23 @@ async function edApplyAndSave(alsoBack){
   chartOrigin = 'edited';
   chartStamp = notesSignature(chart.notes);
   await storeCustomChart(songStampBase() + '|' + selectedDiff + '|' + laneCount, chart);
+  /* 同步标题/作者到曲库条目，并登记到「编辑器曲库」 */
+  try{
+    if(currentLibraryId){
+      const rec = librarySongs.find(s=>s.id === currentLibraryId);
+      if(rec){
+        const nt = ($('edTitle') && $('edTitle').value.trim()) || rec.title;
+        const na = ($('edArtist') && $('edArtist').value.trim()) || rec.artist;
+        if(nt !== rec.title || na !== rec.artist){
+          rec.title = nt; rec.artist = na;
+          try{ await libraryMetaPut(rec); }catch(e){}
+        }
+      }
+    }
+    edLibRecordFromEditor();
+    const rec2 = edLib.find(x=>x.libId === currentLibraryId && x.diff === selectedDiff && x.lanes === laneCount);
+    if(rec2){ rec2.notePacks = chart.notes.map(n=>[Math.round(n.time*100), n.lane, n.type === 'hold' ? 1 : (n.type === 'flick' ? 2 : 0), Math.round((n.duration||0)*100)]); saveEdLib(); }
+  }catch(e){ console.warn('登记编辑器曲库失败', e); }
   edUpdateLabels();
   edUpdateStat();
   toast('谱面已保存（' + laneCount + ' 键 · ' + selectedDiff.toUpperCase() + '）');
@@ -7027,6 +7658,8 @@ async function loadAudioUrl(url, title, key, opts){
   audioUrl = /^https?:/i.test(url || '') ? url : '';
   curGdSource = (opts.gd && opts.gd.source) || '';
   curGdId = (opts.gd && opts.gd.id) || '';
+  readyOrigin = opts.origin || 'import';
+  afterSaveGo = opts.afterSave || '';
   show('analyze');
   $('analyzeText').textContent = '下载音频…';
   $('analyzeBar').style.width = '4%';
@@ -7130,12 +7763,15 @@ async function streamLoad(idx, act){
     }
     setBtns('下载中…', true);
     setStreamStatus('正在下载并分析《' + it.title + '》…', true);
+    const forEditor = editorPickFrom === 'stream';
+    if(forEditor) pendingEditorOpen = true;
     await loadAudioUrl(url, it.title + (it.artist ? ' - ' + it.artist : ''), key,
       { save: true, artist: it.artist, gd: it.gd || null, cover: cover,
-        lyricTitle: it.title, lyricTitle2: it.artist ? it.title + ' ' + it.artist : '' });
-    if(act === 'save'){
-      // 导入并留在我的库：返回时能看到新条目
-      navStack = ['import', 'library'];
+        lyricTitle: it.title, lyricTitle2: it.artist ? it.title + ' ' + it.artist : '',
+        origin: 'library',
+        afterSave: (act === 'save' && !forEditor) ? 'library' : '' });
+    if(act === 'save' && !afterSaveGo && !pendingEditorOpen){
+      /* 仅入库时 startAnalysis 会直接回「我的库」，这里不需要额外跳转 */
       toast('已导入「我的库」，随时可以再玩');
     }
     setStreamStatus('已载入《' + it.title + '》，正在准备页面…', false);
@@ -7380,8 +8016,8 @@ function installSteps(){
     return [
       { t:'用 <b>Safari</b> 打开这个页面', s:'iOS 只有 Safari 支持「添加到主屏幕」；微信/QQ 内置浏览器请点右上角「…」→ 在 Safari 中打开。' },
       { t:'点底部工具栏的 <b>分享</b> 按钮', s:'就是那个方框里向上箭头的图标，可能在「更多」里。' },
-      { t:'在菜单里选 <b>「添加到主屏幕」</b>', s:'往下滑一点就能看到；名字会自动填成 Rhythm Forge。' },
-      { t:'点右上角 <b>「添加」</b>', s:'主屏幕会出现鲸鱼图标，从图标打开就是全屏无地址栏。' }
+      { t:'在菜单里选 <b>「添加到主屏幕」</b>', s:'名字会自动填成 Rhythm Forge，想改可以在这里改。' },
+      { t:'点右上角 <b>「添加」</b>', s:'主屏幕会出现<b>四根音符柱 + 一条青色波形</b>的深蓝图标（不是鲸鱼）；从图标打开就是全屏无地址栏。' }
     ];
   }
   if(inApp){
@@ -7493,6 +8129,638 @@ function applyVersionBadges(){
   window.RF_VERSION = RF_VERSION;
 }
 
+/* ==================== v0.4.13：开发者模式 / 演示开关 / 最高分 / 返回 ==================== */
+/* ---------- 自定义主题（开发者模式） ---------- */
+let customTheme = null;
+function customThemeCss(t){
+  const v = t.vars || {};
+  const map = [['bg','--bg'],['panel','--panel'],['panel2','--panel2'],['line','--line'],['accent','--accent'],['accent2','--accent2'],['text','--text'],['dim','--dim'],['good','--good'],['miss','--miss']];
+  let css = ':root[data-theme="custom"]{';
+  map.forEach(([k, name])=>{ if(v[k]) css += name + ':' + v[k] + ';'; });
+  css += '--glow:' + (v.accent ? hexToRgba(v.accent, .5) : 'rgba(120,200,255,.5)') + ';}';
+  css += 'html[data-theme="custom"] body{background:' + (v.bg || '#07101c') + ';';
+  if(t.fx && t.fx.glow) css += 'box-shadow:none;';
+  css += '}';
+  css += 'html[data-theme="custom"] .song-card,html[data-theme="custom"] .settings-card,html[data-theme="custom"] .ready-card,html[data-theme="custom"] .result-card,html[data-theme="custom"] .editor-card{background:' + (v.panel || '#0d1a2a') + ';border-color:' + (v.line || '#1f3a52') + ';}';
+  css += 'html[data-theme="custom"] #screen-import h1{background:linear-gradient(96deg,' + (v.accent2||'#8fe6ff') + ',' + (v.accent||'#5cf0c0') + ');-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}';
+  if(t.fx && t.fx.glow) css += 'html[data-theme="custom"] button.primary,html[data-theme="custom"] .home-btn-main{box-shadow:0 0 24px ' + hexToRgba(v.accent||'#5cf0c0', .45) + ';}';
+  if(t.fx && t.fx.scanlines) css += 'html[data-theme="custom"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);opacity:.6;}';
+  if(t.extra) css += t.extra;
+  return css;
+}
+function hexToRgba(hex, a){
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec((hex||'').trim());
+  if(!m) return 'rgba(120,200,255,' + a + ')';
+  let h = m[1];
+  if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+}
+function registerCustomTheme(t){
+  if(!t || !t.vars) return;
+  customTheme = t;
+  let st = document.getElementById('customThemeCss');
+  if(!st){ st = document.createElement('style'); st.id = 'customThemeCss'; document.head.appendChild(st); }
+  st.textContent = customThemeCss(t);
+  const v = t.vars;
+  THEMES.custom = Object.assign({}, THEMES.abyss, {
+    bg: v.bg || '#07101c', bgTop: v.panel2 || '#12243a', bgBottom: v.bg || '#040a12',
+    judge: v.accent || '#5cf0c0', judgeGlow: hexToRgba(v.accent || '#5cf0c0', 1).replace(/,[^,]*\)$/, ','),
+    tap: v.tap || v.accent || '#7ff7ff', hold: v.hold || '#8dffcf', flick: v.flick || '#ffb07a',
+    perfect: v.accent || '#5ff2e4', perfectPlus: v.text || '#ffffff', good: v.good || '#ffd98a', miss: v.miss || '#ff6b81',
+    combo: v.accent || '#5ff2e4', comboHot: v.accent2 || '#ffd98a',
+    rays: hexToRgba(v.accent || '#5cf0c0', 1).replace(/,[^,]*\)$/, ',')
+  });
+  THEME_BADGE.custom = (t.name || '我的主题') + ' · Custom';
+  const btn = $('themeBtnCustom');
+  if(btn){ btn.style.display = ''; btn.textContent = '🎨 ' + (t.name || '我的主题'); }
+}
+function openThemeEditor(){
+  const ov = $('teOverlay');
+  if(!ov) return;
+  const t = customTheme || { name:'我的主题', vars:{ bg:'#07101c', panel:'#0d1a2a', panel2:'#12243a', line:'#1f3a52', accent:'#5cf0c0', accent2:'#8fe6ff', text:'#eafcff', dim:'#8fb6c8', good:'#a8ffe8', miss:'#ff7d9c', tap:'#7ff7ff', hold:'#8dffcf', flick:'#ffb07a' }, fx:{glow:true, scanlines:false}, extra:'' };
+  $('teName').value = t.name || '我的主题';
+  document.querySelectorAll('#teWrap [data-te-var]').forEach(inp=>{
+    inp.value = (t.vars && t.vars[inp.dataset.teVar]) || '#000000';
+  });
+  document.querySelectorAll('#teWrap [data-te-fx]').forEach(cb=>{
+    cb.checked = !!(t.fx && t.fx[cb.dataset.teFx]);
+  });
+  if($('teExtra')) $('teExtra').value = t.extra || '';
+  ov.classList.add('show');
+  tePreview();
+}
+function teRead(){
+  const vars = {};
+  document.querySelectorAll('#teWrap [data-te-var]').forEach(inp=>{ vars[inp.dataset.teVar] = inp.value; });
+  const fx = {};
+  document.querySelectorAll('#teWrap [data-te-fx]').forEach(cb=>{ fx[cb.dataset.teFx] = cb.checked; });
+  return { name: ($('teName').value || '我的主题').slice(0, 18), vars, fx, extra: ($('teExtra') ? $('teExtra').value : '') };
+}
+function tePreview(){
+  const t = teRead();
+  let st = document.getElementById('customThemeCss');
+  if(!st){ st = document.createElement('style'); st.id = 'customThemeCss'; document.head.appendChild(st); }
+  st.textContent = customThemeCss(t);
+  const pv = $('tePreview');
+  if(pv){
+    pv.style.background = 'linear-gradient(160deg,' + t.vars.panel2 + ',' + t.vars.bg + ')';
+    pv.style.borderColor = t.vars.line;
+    pv.innerHTML = '<span style="color:' + t.vars.dim + '">ACC 98.6%</span>' +
+      '<b style="color:' + t.vars.text + '">Rhythm Forge</b>' +
+      '<i style="color:' + t.vars.accent + '">■ Tap</i><i style="color:' + t.vars.hold + '">■ Hold</i><i style="color:' + t.vars.flick + '">■ Flick</i>';
+  }
+}
+function saveThemeEditor(){
+  const t = teRead();
+  customTheme = t;
+  try{ localStorage.setItem(CUSTOM_THEME_KEY, JSON.stringify(t)); }catch(e){}
+  registerCustomTheme(t);
+  applyTheme('custom');
+  closeThemeEditor();
+  toast('主题已保存并切换：「' + t.name + '」');
+}
+function closeThemeEditor(){
+  const ov = $('teOverlay');
+  if(ov) ov.classList.remove('show');
+}
+function resetCustomTheme(){
+  try{ localStorage.removeItem(CUSTOM_THEME_KEY); }catch(e){}
+  customTheme = null;
+  const btn = $('themeBtnCustom');
+  if(btn) btn.style.display = 'none';
+  const st = document.getElementById('customThemeCss');
+  if(st) st.textContent = '';
+  if(uiTheme === 'custom') applyTheme('abyss');
+  toast('已恢复默认主题');
+}
+
+/* ==================== 分享密钥 / 编辑器曲库 / 反馈 ==================== */
+let pendingSongKey = null, pendingEditorOpen = false, editorPickFrom = '';
+let edLib = [], edLibSelect = false, edLibSel = new Set();
+
+function openSheet(html){
+  const m = $('sheetMask'), b = $('sheetBody');
+  if(!m || !b) return;
+  b.innerHTML = html;
+  m.classList.add('show');
+}
+function closeSheet(){ const m = $('sheetMask'); if(m) m.classList.remove('show'); }
+
+/* ---- 密钥 ---- */
+function packSongKey(o){ return 'RF1.' + b64urlEncodeUtf8(JSON.stringify(o)); }
+function parseSongKey(str){
+  const s = String(str || '').trim().replace(/^RF1\./i, '');
+  if(!s) return null;
+  try{
+    const o = JSON.parse(b64urlDecodeUtf8(s));
+    return (o && o.v && Array.isArray(o.n)) ? o : null;
+  }catch(e){ return null; }
+}
+async function songKeyOf(rec){
+  const track = await libraryTrack(rec.id);
+  if(!track) throw new Error('曲库数据缺失');
+  const packs = track.chartSets || (track.charts ? {4:track.charts} : {});
+  const k = packs[laneCount] ? laneCount : (packs[4] ? 4 : 6);
+  const set = packs[k] || {};
+  const diff = set[selectedDiff] ? selectedDiff : (set.normal ? 'normal' : (Object.keys(set)[0] || 'normal'));
+  const chart = set[diff] || { notes: [] };
+  const notes = (chart.notes || []).map(n=>[
+    Math.round((n.time || 0) * 100), n.lane | 0,
+    n.type === 'hold' ? 1 : (n.type === 'flick' ? 2 : 0),
+    Math.round((n.duration || 0) * 100)
+  ]);
+  const streamable = rec.source === 'stream' && /^https?:/i.test(rec.audioUrl || '');
+  return packSongKey({
+    v:2, t:rec.title || '未命名', a:rec.artist || '', d:diff, k:k,
+    b:Math.round(rec.bpm || 0), dur:Math.round(rec.duration || 0),
+    src:streamable ? 'stream' : 'chart',
+    u:streamable ? rec.audioUrl : '', c:rec.coverUrl || '', n:notes
+  });
+}
+function showKeySheet(title, key, note){
+  openSheet(
+    '<h3>🔑 分享密钥</h3>' +
+    '<div class="sh-sub">' + escapeHtml(title) + '</div>' +
+    '<p class="sh-sub" style="word-break:break-all; color:var(--text); font-size:12px; line-height:1.6; max-height:160px; overflow:auto;">' +
+      escapeHtml(key) + '</p>' +
+    '<p class="sh-sub" style="font-size:11.5px;">' + escapeHtml(note || '对方在「我的库 → 🔑 密钥导入」里粘贴这段就能载入。') + '</p>' +
+    '<button class="ghost sh-act" data-sh="copy">📋 复制密钥</button>' +
+    '<button class="ghost sh-close" data-sh="close">关闭</button>'
+  );
+  $('sheetBody').dataset.key = key;
+}
+async function shareLibrarySong(rec){
+  try{
+    const key = await songKeyOf(rec);
+    showKeySheet(rec.title || '未命名', key,
+      rec.source === 'stream' ? '含音频直链：对方扫码/粘贴即可直接开玩。' : '本地曲目只分享谱面：对方需要自行导入同一首歌的音频，再粘贴这段密钥。');
+  }catch(e){ toast('生成密钥失败：' + e.message, true); }
+}
+async function importKeyFlow(){
+  const raw = prompt('粘贴分享密钥（RF1. 开头）：');
+  if(raw === null) return;
+  const obj = parseSongKey(raw);
+  if(!obj){ toast('密钥格式不对', true); return; }
+  pendingSongKey = obj;
+  const title = (obj.t || '分享曲目') + (obj.a ? ' - ' + obj.a : '');
+  if(/^https?:/i.test(obj.u || '')){
+    toast('正在下载分享的音频…');
+    try{
+      await loadAudioUrl(obj.u, title, 'key|' + Date.now(), { save:true, artist:obj.a || '', origin:'library' });
+    }catch(e){
+      pendingSongKey = null;
+      toast('音频下载失败：' + e.message, true);
+    }
+  }else{
+    toast('这是本地曲目的谱面密钥，请选择同一首歌的音频文件');
+    $('fileInput').click();
+  }
+}
+function applySongKey(obj){
+  if(!obj || !Array.isArray(obj.n)) return;
+  const k = obj.k === 6 ? 6 : 4;
+  const diff = ['easy','normal','hard'].includes(obj.d) ? obj.d : 'normal';
+  const notes = obj.n.map(a=>({
+    time:(a[0] || 0) / 100, lane:a[1] | 0,
+    type:a[2] === 1 ? 'hold' : (a[2] === 2 ? 'flick' : 'tap'),
+    duration:(a[3] || 0) / 100, end:((a[0] || 0) + (a[3] || 0)) / 100
+  }));
+  if(laneCount !== k){ laneCount = k; LANE_KEYS = KEYMAPS[k]; }
+  chartSets = chartSets || {};
+  chartSets[k] = chartSets[k] || {};
+  chartSets[k][diff] = { notes };
+  charts = chartSets[k];
+  selectedDiff = diff;
+  chartOrigin = 'shared';
+  chartStamp = notesSignature(notes);
+}
+
+/* ---- 我的库：更多菜单 / 多选 ---- */
+function openLibSheet(rec){
+  const isLocal = rec.source !== 'stream';
+  openSheet(
+    '<h3>' + escapeHtml(rec.title || '未命名') + '</h3>' +
+    '<div class="sh-sub">' + escapeHtml(rec.artist || '本地导入') + ' · ' + (isLocal ? '本地曲目' : '流媒体') + ' · 游玩 ' + (rec.plays || 0) + ' 次</div>' +
+    '<button class="ghost sh-act" data-sh="play">▶ 直接游玩</button>' +
+    '<button class="ghost sh-act" data-sh="share">🔑 分享' + (isLocal ? '谱面' : '这首') + '</button>' +
+    '<button class="ghost sh-act" data-sh="pick">☑ 多选</button>' +
+    '<button class="ghost sh-act danger" data-sh="del">🗑 从曲库删除</button>' +
+    '<button class="ghost sh-close" data-sh="close">取消</button>'
+  );
+  $('sheetBody').dataset.song = rec.id;
+}
+async function libDeleteOne(id){
+  const rec = librarySongs.find(s=>s.id === id);
+  if(!rec) return;
+  if(!confirm('确定要从「我的库」删除《' + (rec.title || '未命名') + '》吗？\n删除后谱面与音频都会移除，无法撤销。')) return;
+  try{
+    await libraryRemove(id);
+    if(currentLibraryId === id) currentLibraryId = null;
+    libSelection.delete(id);
+    await refreshLibrary();
+    toast('已删除《' + (rec.title || '未命名') + '》');
+  }catch(e){ toast('删除失败：' + e.message, true); }
+}
+async function libDeleteBatch(){
+  const ids = [...libSelection];
+  if(!ids.length) return;
+  if(!confirm('确定删除勾选的 ' + ids.length + ' 首曲目吗？\n删除后谱面与音频都会移除，无法撤销。')) return;
+  let ok = 0;
+  for(const id of ids){
+    try{ await libraryRemove(id); ok++; }catch(e){}
+  }
+  libSelection.clear();
+  libSelectMode = false;
+  await refreshLibrary();
+  toast('已删除 ' + ok + ' 首');
+}
+async function libShareBatch(){
+  const ids = [...libSelection].filter(id=>{
+    const rec = librarySongs.find(s=>s.id === id);
+    return rec && rec.source === 'stream';
+  });
+  if(!ids.length){ toast('本地曲目只能单首分享谱面', true); return; }
+  const lines = [];
+  for(const id of ids){
+    const rec = librarySongs.find(s=>s.id === id);
+    try{ lines.push(await songKeyOf(rec)); }catch(e){}
+  }
+  if(!lines.length){ toast('生成密钥失败', true); return; }
+  showKeySheet('批量分享 · ' + lines.length + ' 首', lines.join('\n'), '每行是一首的密钥，对方可逐条粘贴导入。');
+}
+function libSelectAll(){
+  libSelectMode = true;
+  librarySongs.forEach(s=>libSelection.add(s.id));
+  renderLibrarySongs();
+}
+function libDeselectLocal(){
+  librarySongs.forEach(s=>{ if(s.source !== 'stream') libSelection.delete(s.id); });
+  renderLibrarySongs();
+}
+async function libraryMetaPut(rec){
+  if(!libraryDB) return;
+  const tx = libraryDB.transaction('songs', 'readwrite');
+  tx.objectStore('songs').put(rec);
+  await txDone(tx);
+}
+async function bumpPlayCount(id){
+  if(!id) return;
+  const rec = librarySongs.find(s=>s.id === id);
+  if(!rec) return;
+  rec.plays = (rec.plays || 0) + 1;
+  try{ await libraryMetaPut(rec); }catch(e){}
+}
+
+/* ---- 编辑器曲库 ---- */
+function openEditorLib(){
+  renderEdLib();
+  goPage('editorlib', true);
+}
+function loadEdLib(){
+  try{ edLib = JSON.parse(localStorage.getItem(ED_LIB_KEY) || '[]') || []; }catch(e){ edLib = []; }
+  if(!Array.isArray(edLib)) edLib = [];
+}
+function saveEdLib(){
+  try{ localStorage.setItem(ED_LIB_KEY, JSON.stringify(edLib)); }catch(e){}
+}
+function renderEdLib(){
+  const list = $('edlibList');
+  if(!list) return;
+  list.innerHTML = '';
+  const empty = $('edlibEmpty');
+  if(empty) empty.style.display = edLib.length ? 'none' : 'flex';
+  edLib.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).forEach(it=>{
+    const card = document.createElement('div');
+    card.className = 'edlib-card';
+    const picked = edLibSel.has(it.id);
+    card.innerHTML =
+      (edLibSelect ? '<span class="lib-check' + (picked ? ' on' : '') + '" data-echeck="' + it.id + '">✓</span>' : '') +
+      '<div class="ec-main"><div class="ec-title">' + escapeHtml(it.title || '未命名曲目') + '</div>' +
+      '<div class="ec-meta">' + escapeHtml(it.artist || '自己') + ' · ' + String(it.diff || 'normal').toUpperCase() + ' · ' + (it.lanes || 4) + ' 键 · ' + (it.notes || 0) + ' 音符' + (it.libId ? '' : ' · 音频已失效') + '</div></div>' +
+      '<div class="ec-act">' +
+        '<button class="ghost small" data-eopen="' + it.id + '">编辑</button>' +
+        '<button class="ghost small" data-eedit="' + it.id + '" title="更多">···</button>' +
+      '</div>';
+    card.addEventListener('click', ev=>{
+      const b = ev.target.closest('[data-eopen]');
+      if(b){ openEdLibItem(it); return; }
+      const m = ev.target.closest('[data-eedit]');
+      if(m){ openEdLibSheet(it); return; }
+      if(edLibSelect) toggleEdLibPick(it);
+    });
+    list.appendChild(card);
+  });
+  const bar = $('edlibBatch');
+  if(bar){
+    bar.classList.toggle('on', edLibSelect);
+    if($('edlibBatchCount')) $('edlibBatchCount').textContent = '已选 ' + edLibSel.size + ' 首';
+  }
+}
+function toggleEdLibPick(it){
+  if(edLibSel.has(it.id)) edLibSel.delete(it.id); else edLibSel.add(it.id);
+  renderEdLib();
+}
+function openEdLibSheet(it){
+  openSheet(
+    '<h3>' + escapeHtml(it.title || '未命名曲目') + '</h3>' +
+    '<div class="sh-sub">' + String(it.diff || 'normal').toUpperCase() + ' · ' + (it.lanes || 4) + ' 键 · ' + (it.notes || 0) + ' 音符</div>' +
+    '<button class="ghost sh-act" data-sh="eopen">✏️ 打开编辑器</button>' +
+    '<button class="ghost sh-act" data-sh="eshare">🔑 分享谱面密钥</button>' +
+    '<button class="ghost sh-act" data-sh="epick">☑ 多选</button>' +
+    '<button class="ghost sh-act danger" data-sh="edel">🗑 删除这条谱面</button>' +
+    '<button class="ghost sh-close" data-sh="close">取消</button>'
+  );
+  $('sheetBody').dataset.elib = it.id;
+}
+async function openEdLibItem(it){
+  if(!it.libId){ toast('这条谱面的音频来源已不在库里，请重新新建', true); return; }
+  pendingEditorOpen = true;
+  await loadLibrarySong(it.libId);
+}
+function edLibRecordFromEditor(){
+  const id = 'ed:' + hash32((currentLibraryId || fileKey || 'x') + '|' + selectedDiff + '|' + laneCount).toString(36);
+  const rec = {
+    id:id, libId: currentLibraryId || '',
+    title: ($('edTitle') && $('edTitle').value.trim()) || fileName || '未命名曲目',
+    artist: ($('edArtist') && $('edArtist').value.trim()) || '自己',
+    diff: selectedDiff, lanes: laneCount, bpm: Math.round((meta && meta.bpm) || 0),
+    notes: ED.notes.length, updatedAt: Date.now()
+  };
+  const i = edLib.findIndex(x=>x.id === id);
+  if(i >= 0) edLib[i] = rec; else edLib.push(rec);
+  saveEdLib();
+}
+function edLibShareKey(it){
+  const key = packSongKey({ v:2, t:it.title, a:it.artist, d:it.diff, k:it.lanes, b:it.bpm, dur:0, src:'chart', u:'', c:'', n:it.notePacks || [] });
+  showKeySheet(it.title, key, '谱面密钥：对方需要自行导入这首歌的音频，再在编辑器曲库里粘贴这段密钥。');
+}
+
+/* ---- 开发者反馈 ---- */
+function openFeedback(){
+  goPage('feedback');
+  const note = $('fbNote');
+  if(note) note.textContent = '邮件会发到 siroukin@qq.com；如果你的设备没有邮箱 App，可以直接复制正文手动发送。';
+  syncFbKinds();
+}
+function syncFbKinds(){
+  document.querySelectorAll('[data-fb-kind]').forEach(b=>b.classList.toggle('on', b.dataset.fbKind === fbKind));
+}
+function sendFeedback(){
+  const kinds = { bug:'Bug 反馈', audio:'音频/谱面问题', ui:'界面/主题问题', idea:'功能建议', other:'其他' };
+  const body = [
+    '【Rhythm Forge 反馈】',
+    '类型：' + (kinds[fbKind] || fbKind),
+    '版本：' + RF_VERSION + '（' + RF_BUILD + '）',
+    '设备：' + navigator.userAgent,
+    '屏幕：' + innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1) + 'x',
+    '页面：' + location.href,
+    '',
+    '具体情况：',
+    ($('fbText') && $('fbText').value.trim()) || '（还没填）'
+  ].join('\n');
+  const url = 'mailto:siroukin@qq.com?subject=' + encodeURIComponent('Rhythm Forge 反馈 · ' + (kinds[fbKind] || fbKind)) + '&body=' + encodeURIComponent(body);
+  try{ window.location.href = url; toast('已打开邮箱 App，内容已填好'); }
+  catch(e){ toast('没有找到邮箱 App，请手动发送到 siroukin@qq.com', true); }
+}
+
+/* ---- v0.4.13 绑定 ---- */
+function bindV413(){
+  const on = (id, ev, fn)=>{ const el = $(id); if(el) el.addEventListener(ev, fn); };
+  on('devToggle', 'click', toggleDevMode);
+  on('btnDemoToggle', 'click', ()=>{ setDemoMode(!demoMode); syncDemoToggle(); });
+  on('lyricToggle', 'change', ()=>{
+    gameHasLyrics = $('lyricToggle').checked;
+    toast(gameHasLyrics ? '游戏内会显示歌词' : '游戏内已隐藏歌词');
+  });
+  on('btnBackImport', 'click', readyBack);
+  on('btnNewSong', 'click', ()=>{
+    if(mode === 'tutorial'){ goPage('import'); return; }
+    if(charts && meta) showReady(); else goPage('import');
+    $('btnNewSong').textContent = '← 返回';
+  });
+  /* 首页开发者入口 */
+  on('btnHomeEditor', 'click', openEditorLib);
+  on('btnHomeFeedback', 'click', openFeedback);
+  /* 我的库 */
+  on('btnLibImport', 'click', importKeyFlow);
+  on('btnLibImport2', 'click', importKeyFlow);
+  on('libBatchExit', 'click', ()=>{ libSelectMode = false; libSelection.clear(); renderLibrarySongs(); });
+  on('libBatchAll', 'click', libSelectAll);
+  on('libBatchNone', 'click', libDeselectLocal);
+  on('libBatchDel', 'click', libDeleteBatch);
+  on('libBatchShare', 'click', libShareBatch);
+  const fnSel = $('libFilterNum');
+  if(fnSel) fnSel.addEventListener('change', ()=>{ libFilterNum = fnSel.value; renderLibrarySongs(); });
+  /* 底部弹层 */
+  const mask = $('sheetMask');
+  if(mask) mask.addEventListener('click', ev=>{
+    if(ev.target === mask){ closeSheet(); return; }
+    const b = ev.target.closest('[data-sh]');
+    if(!b) return;
+    const act = b.dataset.sh, body = $('sheetBody');
+    const songId = body.dataset.song, elibId = body.dataset.elib, key = body.dataset.key;
+    if(act === 'close'){ closeSheet(); return; }
+    if(act === 'copy'){
+      const k = (key || '').trim();
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(k).then(()=>toast('已复制密钥'), ()=>toast('复制失败，请长按选中', true));
+      }else{ toast('请长按上面的密钥手动复制'); }
+      closeSheet(); return;
+    }
+    if(songId){
+      const rec = librarySongs.find(s=>s.id === songId);
+      closeSheet();
+      if(!rec) return;
+      if(act === 'play') loadLibrarySong(rec.id);
+      else if(act === 'share') shareLibrarySong(rec);
+      else if(act === 'pick'){ libSelectMode = true; libSelection.clear(); libSelection.add(rec.id); renderLibrarySongs(); }
+      else if(act === 'del') libDeleteOne(rec.id);
+      return;
+    }
+    if(elibId){
+      const it = edLib.find(x=>x.id === elibId);
+      closeSheet();
+      if(!it) return;
+      if(act === 'eopen') openEdLibItem(it);
+      else if(act === 'eshare') edLibShareKey(it);
+      else if(act === 'epick'){ edLibSelect = true; edLibSel.clear(); edLibSel.add(it.id); renderEdLib(); }
+      else if(act === 'edel'){
+        if(confirm('删除这条自建谱面？')){ edLib = edLib.filter(x=>x.id !== elibId); saveEdLib(); renderEdLib(); }
+      }
+      return;
+    }
+  });
+  /* 主题编辑器 */
+  on('btnThemeEditor', 'click', openThemeEditor);
+  on('btnThemeReset', 'click', resetCustomTheme);
+  on('teClose', 'click', closeThemeEditor);
+  on('teCancel', 'click', closeThemeEditor);
+  on('teSave', 'click', saveThemeEditor);
+  document.querySelectorAll('#teWrap [data-te-var],#teWrap [data-te-fx]').forEach(inp=>{
+    inp.addEventListener('input', tePreview);
+    inp.addEventListener('change', tePreview);
+  });
+  on('teName', 'input', tePreview);
+  on('teExtra', 'input', tePreview);
+  const customBtn = $('themeBtnCustom');
+  if(customBtn) customBtn.addEventListener('click', ()=>applyTheme('custom'));
+  /* 编辑器曲库 */
+  on('btnEdlibBack', 'click', ()=>goPage('import'));
+  on('btnEdlibKey', 'click', importKeyFlow);
+  on('btnEdlibToLib', 'click', ()=>{ editorPickFrom = 'library'; goPage('library'); });
+  on('btnEdlibNew', 'click', ()=>{
+    openSheet(
+      '<h3>新建曲谱</h3>' +
+      '<div class="sh-sub">先选一首歌，导入后直接进入编辑器。</div>' +
+      '<button class="ghost sh-act" data-sh="fromstream">🎧 从流媒体搜索下载</button>' +
+      '<button class="ghost sh-act" data-sh="fromlib">📚 从「我的库」选一首</button>' +
+      '<button class="ghost sh-close" data-sh="close">取消</button>'
+    );
+    $('sheetBody').dataset.newed = '1';
+  });
+  on('edlibBatchExit', 'click', ()=>{ edLibSelect = false; edLibSel.clear(); renderEdLib(); });
+  on('edlibBatchAll', 'click', ()=>{ edLibSelect = true; edLib.forEach(i=>edLibSel.add(i.id)); renderEdLib(); });
+  on('edlibBatchDel', 'click', async ()=>{
+    if(!edLibSel.size) return;
+    if(!confirm('删除勾选的 ' + edLibSel.size + ' 条谱面？')) return;
+    edLib = edLib.filter(x=>!edLibSel.has(x.id));
+    edLibSel.clear(); edLibSelect = false;
+    saveEdLib(); renderEdLib();
+    toast('已删除');
+  });
+  on('edlibBatchShare', 'click', ()=>{
+    const first = edLib.find(x=>edLibSel.has(x.id));
+    if(!first){ toast('先勾选一条谱面', true); return; }
+    edLibShareKey(first);
+  });
+  /* 反馈页 */
+  on('btnFbBack', 'click', ()=>goPage('import'));
+  on('btnFbBack2', 'click', ()=>goPage('import'));
+  on('btnFbSend', 'click', sendFeedback);
+  document.querySelectorAll('[data-fb-kind]').forEach(b=>{
+    b.addEventListener('click', ()=>{ fbKind = b.dataset.fbKind; syncFbKinds(); });
+  });
+  /* 编辑器：标题/作者/片段试玩 */
+  on('edSegPlay', 'click', ()=>{
+    if(!audioBuffer){ toast('没有音频', true); return; }
+    let a = Number($('edSegA').value) || 0;
+    let b = Number($('edSegB').value) || 0;
+    a = Math.max(0, Math.min(edDur() - 0.2, a));
+    if(b <= a + 0.3) b = Math.min(edDur(), a + 10);
+    $('edSegA').value = a.toFixed(1);
+    $('edSegB').value = b.toFixed(1);
+    edStop();
+    ED.segEnd = b;
+    ED.playhead = a;
+    ED.viewStart = Math.max(0, a - 1.5);
+    edPlay();
+    toast('试玩 ' + a.toFixed(1) + 's – ' + b.toFixed(1) + 's');
+  });
+  /* 新建曲谱弹层（复用 sheet 的 newed 分支） */
+  if(mask) mask.addEventListener('click', ev=>{
+    const b = ev.target.closest('[data-sh]');
+    if(!b) return;
+    const body = $('sheetBody');
+    if(!body || !body.dataset.newed) return;
+    const act = b.dataset.sh;
+    if(act === 'close'){ closeSheet(); return; }
+    closeSheet();
+    if(act === 'fromstream'){ editorPickFrom = 'stream'; goPage('stream'); }
+    else if(act === 'fromlib'){ editorPickFrom = 'library'; goPage('library'); }
+  });
+}
+
+function applyDevMode(){
+  document.querySelectorAll('.dev-only').forEach(el=>{
+    el.style.display = devMode ? '' : 'none';
+  });
+  if($('homeDevRow')) $('homeDevRow').style.display = devMode ? 'grid' : 'none';
+  if($('themeEditorRow')) $('themeEditorRow').style.display = devMode ? 'flex' : 'none';
+  if($('lyricToggleRow')) $('lyricToggleRow').style.display = (devMode && screenActive() === 'ready') ? 'flex' : 'none';
+  if($('devToggle')){
+    $('devToggle').classList.toggle('on', devMode);
+    $('devToggle').setAttribute('aria-pressed', devMode ? 'true' : 'false');
+  }
+  renderBestInfo();
+}
+function toggleDevMode(){
+  devMode = !devMode;
+  savePrefs();
+  applyDevMode();
+  toast(devMode ? '开发者模式已开启 · 首页会出现编辑器与反馈入口' : '开发者模式已关闭');
+}
+
+/* ---------- 演示模式（与演奏方式分离的独立开关） ---------- */
+function syncDemoToggle(){
+  const b = $('btnDemoToggle');
+  if(!b) return;
+  b.classList.toggle('sel', demoMode);
+  b.setAttribute('aria-pressed', demoMode ? 'true' : 'false');
+}
+
+/* ---------- 返回（按来源回到上一页） ---------- */
+function readyBack(){
+  demoRun = false;
+  if(readyOrigin === 'library'){ goPage('library'); return; }
+  if(readyOrigin === 'editor'){ goPage('editorlib'); return; }
+  if(readyOrigin === 'builtin'){ goPage('builtin'); return; }
+  goPage('import');
+}
+
+/* ---------- 每曲最高分（演示模式不计入） ---------- */
+function bestIsDemo(){ return !!demoRun; }
+function bestKeyFor(){
+  const who = currentLibraryId ? ('l:' + currentLibraryId)
+    : (currentBuiltinIndex >= 0 ? ('b:' + currentBuiltinIndex) : ('f:' + hash32(fileKey || fileName || 'x')));
+  return who + '|' + selectedDiff;
+}
+function bestMap(){ try{ return JSON.parse(localStorage.getItem(BEST_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function bestGet(key){
+  const m = bestMap();
+  return m[key || bestKeyFor()] || null;
+}
+function bestSet(rec){
+  if(demoRun) return false;
+  const m = bestMap(), k = bestKeyFor(), old = m[k];
+  if(old && old.score >= rec.score) return false;
+  m[k] = rec;
+  try{ localStorage.setItem(BEST_KEY, JSON.stringify(m)); }catch(e){}
+  return true;
+}
+function modeLabel(style){ return style === 'mirror' ? '横屏对称' : '普通模式'; }
+function renderBestInfo(){
+  const box = $('bestInfo');
+  if(!box) return;
+  if(demoMode){ box.classList.remove('on'); box.innerHTML = ''; return; }
+  const rec = (charts && meta) ? bestGet() : null;
+  if(!rec){ box.classList.remove('on'); box.innerHTML = ''; return; }
+  const lv = (rec.level && rec.level.level) ? rec.level : null;
+  const pills = lv ? levelPillHTML(Object.assign({band:(rec.level.band||'normal'), name:rec.level.name||LEVEL_NAME[rec.level.band||'normal'], level:lv.level, tag:rec.level.tag||LEVEL_TAG[rec.level.band||'normal'], color:LEVEL_COLOR[rec.level.band||'normal']}, lv)) : '';
+  box.innerHTML =
+    '<span>🏆 最高分</span><b>' + Number(rec.score || 0).toLocaleString() + '</b>' +
+    (pills ? '<span class="bi-lv">' + pills.replace('class="lv-pill"','class="lv-pill bi-lv"') + '</span>' : '') +
+    '<span class="bi-mode">' + modeLabel(rec.style) + ' · ' + String(rec.diff || selectedDiff).toUpperCase() + ' · ' + (rec.lanes || laneCount) + ' 键 · ' + String(rec.view || '2d').toUpperCase() + '</span>' +
+    '<span style="font-size:11px;">ACC ' + (rec.acc != null ? Number(rec.acc).toFixed(1) : '—') + '%</span>';
+  box.classList.add('on');
+}
+function recordBest(accPct){
+  if(demoRun) return;
+  const c = charts && charts[selectedDiff];
+  const lv = c ? chartLevelInfo(c, selectedDiff) : null;
+  bestSet({
+    score: score,
+    acc: accPct,
+    diff: selectedDiff,
+    lanes: laneCount,
+    view: viewMode,
+    style: playStyle,
+    level: lv ? {level:lv.level, band:lv.band, name:lv.name, tag:lv.tag, notes:lv.notes} : null,
+    date: Date.now()
+  });
+}
+
+
 loadOffset();
 syncOffsetUI();
 loadPrefs();
@@ -7506,6 +8774,9 @@ loadStreamHistory();
 initLibrary();
 startHero();
 bindNewUI();
+bindV413();
+loadEdLib();
+applyDevMode();
 initInstall();
 applyVersionBadges();
 maybeLoadSharedChallenge();
