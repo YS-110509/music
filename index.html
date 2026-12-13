@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
 ================================================================================
-  技术方案：单文件 HTML，零外部依赖、无 CDN、无需联网，双击即可运行。
+  技术方案：单个网页应用，零外部依赖、无 CDN、无需联网，双击即可运行。
   - 音频解码 / 播放：Web Audio API（decodeAudioData + AudioBufferSourceNode）
   - 音频分析：在 Web Worker 中完成（STFT + 自实现 FFT），避免 UI 冻结
   - 打击音：Web Audio 程序化合成（振荡器 + 增益包络），无外部音频文件
@@ -61,7 +61,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.16 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.17 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -1239,6 +1239,10 @@
   .ps-shell{max-height:94vh; padding:14px;}
   .ps-preview{min-height:0;}
 }
+
+/* ============================ v0.4.16 收尾 ============================ */
+.beta-tag{display:inline-block; font-size:9.5px; letter-spacing:1.4px; color:var(--accent);
+  border:1px solid var(--line); border-radius:999px; padding:2px 6px; margin-left:4px; vertical-align:2px;}
 </style>
 <script>
 /* 首帧前先把主题套上：启动加载页、页面底色都用当前主题，避免「深色闪一下变浅色」 */
@@ -1334,7 +1338,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.16</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.17</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -1766,7 +1770,7 @@
     <div class="setting-block">
       <div class="switch-row">
         <div>
-          <div class="setting-name">开发者模式</div>
+          <div class="setting-name">开发者模式 <span class="beta-tag">BETA</span></div>
           <p class="setting-hint" style="margin:4px 0 0;">开启测试中的功能：主题编辑器、独立谱面编辑器、歌词开关、宣传测试、问题反馈等。功能可能不稳定。</p>
         </div>
         <button class="switch" id="devToggle" aria-label="开发者模式" aria-pressed="false"></button>
@@ -1776,8 +1780,8 @@
     <div class="setting-block" id="promoTestRow" style="display:none;">
       <div class="switch-row">
         <div>
-          <div class="setting-name">宣传测试 <span style="font-size:9.5px; letter-spacing:1.4px; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:2px 6px; margin-left:4px;">BETA</span></div>
-          <p class="setting-hint" style="margin:4px 0 0;">开启后，「我的库」每首歌的更多菜单会出现「制作海报」。</p>
+          <div class="setting-name">宣传测试 <span class="beta-tag">BETA</span></div>
+          <p class="setting-hint" style="margin:4px 0 0;">开启后，可供编辑一些内容。</p>
         </div>
         <button class="switch" id="promoToggle" aria-label="宣传测试" aria-pressed="false"></button>
       </div>
@@ -1791,6 +1795,16 @@
           <p class="setting-hint" style="margin:4px 0 0;">游玩时在 SCORE 与难度下方显示实时准确率</p>
         </div>
         <button class="switch" id="accToggle" aria-label="显示准确率" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <div class="setting-block" id="coverSetting" style="display:none;">
+      <div class="switch-row">
+        <div>
+          <div class="setting-name">游玩时显示歌曲封面</div>
+          <p class="setting-hint" style="margin:4px 0 0;">关闭后游戏背景不再绘制曲目封面（2D / 3D 都生效）</p>
+        </div>
+        <button class="switch on" id="coverToggle" aria-label="显示歌曲封面" aria-pressed="true"></button>
       </div>
     </div>
 
@@ -1832,17 +1846,19 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.16</span>
+        <span class="setting-val" id="aboutVersion">v0.4.17</span>
       </div>
-      <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
+      <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-13</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.16</div>
+        <div class="au-head">本版本更新 · v0.4.17</div>
         <ul>
-          <li>开发者模式新增 <b>宣传测试</b>：开启后「我的库」每首歌的更多菜单出现「制作海报」</li>
-          <li>新增 <b>曲目海报工坊</b>：固定内容可选难度 / 键数 / 2D·3D / 玩法，分数与 ACC 可设范围，支持 7 套主题与自定义主题</li>
-          <li><b>战绩分享卡</b>新增主题选择，切换后立即重绘，并记住上次选择</li>
-          <li><b>显示 ACC 率默认关闭</b>，与<b>命中震动</b>一起移入开发者模式内</li>
+          <li><b>海报二维码可直接载入这首歌</b>：宣传测试（开发者模式内）给流媒体曲目做海报时，二维码会写入曲目、难度、键数、视角、玩法、谱面 seed 与音频直链，扫码即开同一首歌</li>
+          <li><b>扫码新用户只问昵称</b>：没有昵称时只弹「起个名字」，填完直接进这首歌的准备页，玩法 / 难度 / 键数 / 视角都已按海报填好</li>
+          <li><b>海报与战绩卡加入歌曲封面</b>（曲目有封面时，右上角 100×100 圆角裁剪）</li>
+          <li>海报排版整理：难度与等级改成独立文本框 <code>NORMAL · 普通 Lv.10</code>，评级放大后不再与二维码相压；右下角网址跟随二维码真实主机</li>
+          <li>开发者模式新增<b>「游玩时显示歌曲封面」</b>开关（关闭后游戏背景不再绘制封面）</li>
+          <li>文案与品牌：开发者模式标题加 <b>BETA</b> 标；宣传测试说明改为「开启后，可供编辑一些内容。」；全站删除「单文件 HTML 音游」表述</li>
         </ul>
       </div>
     </div>
@@ -1903,7 +1919,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.16</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.17</b></span></div>
     </div>
   </div>
 </div>
@@ -2068,7 +2084,7 @@
     <button class="tut-x" id="instClose" aria-label="关闭">✕</button>
     <div class="inst-head">
       <h2>📲 安装到桌面</h2>
-      <p>Rhythm Forge 是单文件 PWA，装到主屏幕后能全屏运行、离线也能开。</p>
+      <p>Rhythm Forge 是 PWA，装到主屏幕后能全屏运行、离线也能开。</p>
     </div>
     <div class="inst-steps" id="instSteps"></div>
     <p class="inst-note" id="instNote"></p>
@@ -2142,9 +2158,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 'use strict';
 /* ============================== 版本 ============================== */
-/* 版本号规则：每轮对话把最右一位 +1（v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 → v0.4.13 → v0.4.14 → v0.4.15 …），
+/* 版本号规则：每轮对话把最右一位 +1（v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 → v0.4.13 → v0.4.14 → v0.4.15 → v0.4.16 → v0.4.17 …），
    不要动中间位。改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.16';
+const RF_VERSION = 'v0.4.17';
 const RF_BUILD   = '2026-12-13';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -2194,6 +2210,7 @@ const LANES_KEY = 'rhythmforge_lanes';
 const VIEW_KEY = 'rhythmforge_view';
 const HSCORE_KEY = 'rhythmforge_hs_';   // 旧版每曲最高分（保留兼容）
 const DEV_KEY = 'rhythmforge_dev';      // 开发者模式
+const COVER_BG_KEY = 'rhythmforge_show_cover_bg'; // 游玩时是否绘制曲目封面
 const PROMO_KEY = 'rhythmforge_promo_test'; // 宣传测试（开发者模式内）
 const SHARE_THEME_KEY = 'rhythmforge_share_theme'; // 上次使用的海报主题
 const BEST_KEY = 'rhythmforge_best';    // 每曲最高分记录（不含演示）
@@ -2309,6 +2326,10 @@ let posterTheme = 'abyss';          // 海报工坊主题
 let posterData = null;              // 海报工坊当前随机结果
 let posterDataUrl = '';             // 海报工坊最新 PNG
 let posterLoading = false;
+let posterCover = null;          // 海报工坊载入的曲目封面（HTMLImageElement）
+let posterScanUrl = '';         // 海报二维码内容（扫码可直接载入这首歌）
+let pendingSongScan = null;     // 扫码带进来的曲目载荷（等昵称填完再应用）
+let welcomeMode = 'first';      // first = 常规新手引导；scan = 只问昵称后直接开歌
 let demoMode = false;               // 演示模式：与演奏方式分离的独立开关
 let readyOrigin = 'import';         // ready 页返回目标：'import' | 'library' | 'editor' | 'builtin'
 let afterSaveGo = '';               // 'library' = 只入库不进准备页
@@ -2316,6 +2337,7 @@ let libFilterNum = 'all';           // 我的库：难度数字筛选
 let libSelectMode = false;          // 我的库：多选模式
 let libSelection = new Set();       // 我的库：已选曲目 id
 let gameHasLyrics = true;           // 开发者模式下的「显示歌词」开关（进游戏时用）
+let showCoverInGame = true;         // 开发者模式下的「游玩时显示歌曲封面」开关
 let fbKind = 'bug';                 // 反馈类型
 let playMode = 'normal';            // 'normal' | 'mirror'（横屏对称）
 let laneCount = 4;                 // 4 | 6
@@ -2408,6 +2430,7 @@ function loadPrefs(){
     if(isFinite(sp)) noteSpeedMul = Math.max(0.7, Math.min(1.6, sp));
     devMode = localStorage.getItem(DEV_KEY) === '1';
     promoTest = localStorage.getItem(PROMO_KEY) === '1';
+    showCoverInGame = localStorage.getItem(COVER_BG_KEY) !== '0';
     const st = localStorage.getItem(SHARE_THEME_KEY);
     if(st) shareTheme = st;
     const ct = localStorage.getItem(CUSTOM_THEME_KEY);
@@ -2447,6 +2470,7 @@ function savePrefs(){
     localStorage.setItem(VIEW_KEY, viewMode);
     localStorage.setItem(DEV_KEY, devMode ? '1' : '0');
     localStorage.setItem(PROMO_KEY, promoTest ? '1' : '0');
+    localStorage.setItem(COVER_BG_KEY, showCoverInGame ? '1' : '0');
     localStorage.setItem(SHARE_THEME_KEY, shareTheme || 'abyss');
     localStorage.setItem(NAME_KEY, playerName);
     if(onboardDone) localStorage.setItem(ONBOARD_KEY, '1');
@@ -4910,7 +4934,7 @@ function draw(){
   else if(uiTheme === 'galaxy') paintGalaxy(ctx, W, H, playT());
   else if(uiTheme === 'neon') drawNeonStage(W,H);
   updateAndDrawAmbient(W, H);
-  if(coverImage && mode !== 'tutorial' && playStyle !== 'mirror') drawCoverCard(W, H);
+  if(showCoverInGame && coverImage && mode !== 'tutorial' && playStyle !== 'mirror') drawCoverCard(W, H);
   if(playStyle === 'mirror' && mirrorEnv){ drawMirror(W, H); return; }
   // 宽屏：两侧压暗，把视线收进舞台
   if(pf.w < W - 1){
@@ -5892,6 +5916,17 @@ function drawScoreCard(o){
   c.width = 1080; c.height = 620;
   const g = c.getContext('2d');
   g.textBaseline = 'top';
+  const cover = (o.cover && o.cover.width) ? o.cover : null;
+  const rrect = (x, y, w, h, r)=>{
+    g.beginPath();
+    if(typeof g.roundRect === 'function'){ g.roundRect(x, y, w, h, r); return; }
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  };
   // 背景
   const bg = g.createLinearGradient(0,0,0,620);
   bg.addColorStop(0, p.bgTop); bg.addColorStop(1, p.bg);
@@ -5920,6 +5955,19 @@ function drawScoreCard(o){
   g.fillStyle = p.text; g.font = 'bold 36px "Segoe UI", "PingFang SC", sans-serif';
   g.fillText(String(o.playerName || '鲸歌旅人').slice(0, 16), 1028, 58);
   g.textAlign = 'left';
+  /* 曲目封面（有就画在昵称下方；没有就保持原样） */
+  if(cover){
+    const cs = 100, cxo = 1028 - cs, cyo = 98;
+    g.save();
+    rrect(cxo, cyo, cs, cs, 14); g.clip();
+    const ir = cover.width / Math.max(1, cover.height);
+    let dw = cs, dh = cs;
+    if(ir > 1) dw = cs * ir; else dh = cs / ir;
+    g.drawImage(cover, cxo + (cs - dw) / 2, cyo + (cs - dh) / 2, dw, dh);
+    g.restore();
+    rrect(cxo, cyo, cs, cs, 14);
+    g.strokeStyle = hexToRgba(p.accent, 0.42); g.lineWidth = 1.4; g.stroke();
+  }
 
   // 歌曲信息
   g.fillStyle = p.text; g.font = '26px "Segoe UI", "PingFang SC", sans-serif';
@@ -5960,14 +6008,14 @@ function drawScoreCard(o){
   g.shadowColor = hexToRgba(p.accent, 0.45); g.shadowBlur = 26;
   g.fillStyle = p.accent; g.font = 'bold 190px "Segoe UI", sans-serif';
   g.textAlign = 'right';
-  g.fillText(o.rank || 'D', 1028, 208);
+  g.fillText(o.rank || 'D', 1028, 204);
   g.restore();
   g.textAlign = 'left';
   if(o.badge){
     g.textAlign = 'right';
     g.fillStyle = o.badge === 'AP+' ? p.text : o.badge === 'AP' ? p.good : p.hold;
     g.font = 'bold 26px "Segoe UI", "PingFang SC", sans-serif';
-    g.fillText(badgeShareLabel(o.badge), 1028, 358);
+    g.fillText(badgeShareLabel(o.badge), 1028, 350);
     g.textAlign = 'left';
   }
   // 数据行
@@ -5988,11 +6036,11 @@ function drawScoreCard(o){
     sx += 138;
   }
   // 右下角二维码
-  const qx = 888, qy = 380, qs = 140;
+  const qx = 874, qy = 392, qs = 136;
   if(o.qrUrl && drawQRCode(g, o.qrUrl, qx, qy, qs)){
     g.fillStyle = hexToRgba(p.text, 0.72); g.font = '13px "Segoe UI", "PingFang SC", sans-serif';
     g.textAlign = 'center';
-    g.fillText(o.qrLabel || '扫码打开 music.roka.ink', qx + qs/2, 530);
+    g.fillText(o.qrLabel || '扫码打开 music.roka.ink', qx + qs/2, 542);
     g.textAlign = 'left';
   } else {
     g.save();
@@ -6005,10 +6053,12 @@ function drawScoreCard(o){
   // 左下角版权
   g.fillStyle = hexToRgba(p.text, 0.35); g.font = '14px "Segoe UI", "PingFang SC", sans-serif';
   g.fillText('Rhythm Forge ' + RF_VERSION + ' · 萌ICP备20265009号 · © 2026 樱岛芦花. All Rights Reserved.', 52, 586);
-  // 右下角网址
+  // 右下角网址（跟随二维码指向的主机，避免和实际扫码地址不一致）
+  let qrHost = 'music.roka.ink';
+  try { qrHost = new URL(o.qrUrl || 'https://music.roka.ink/').host || qrHost; } catch(e){}
   g.fillStyle = hexToRgba(p.text, 0.52); g.font = '19px "Segoe UI", sans-serif';
   g.textAlign = 'right';
-  g.fillText('https://music.roka.ink/', 1028, 578);
+  g.fillText(qrHost, 1028, 578);
   g.textAlign = 'left';
   return c;
 }
@@ -6036,7 +6086,8 @@ function generateShareCard(themeName){
     chartOrigin,
     demo: demoRun,
     qrUrl: buildShareUrl(),
-    qrLabel: currentBuiltinIndex >= 0 ? '扫码挑战这首歌' : '扫码打开 music.roka.ink'
+    qrLabel: currentBuiltinIndex >= 0 ? '扫码挑战这首歌' : '扫码打开 music.roka.ink',
+    cover: (typeof coverImage !== 'undefined' && coverImage && coverImage.width) ? coverImage : null
   });
 }
 let shareDataUrl = '';
@@ -6124,6 +6175,37 @@ function posterReadRange(minId, maxId, lo, hi, fallbackMin, fallbackMax, decimal
   $(maxId).value = String(b);
   return [a, b];
 }
+function cardPageBase(){ return (location.protocol === 'file:') ? MUSIC_BASE : location.href.split('#')[0]; }
+/* 海报二维码：把「这首歌 + 这套玩法」压成短载荷，扫码后能重新取到同一首音频 */
+function buildSongScanUrl(rec, track){
+  const payload = {
+    v: 2, sg: 1,
+    t: (rec.title || '').slice(0, 60),
+    a: (rec.artist || '').slice(0, 40),
+    d: rec.selectedDiff || 'normal',
+    l: laneCount, w: viewMode, m: playStyle
+  };
+  const key = (track && track.key) || rec.key || '';
+  payload.z = key ? hash32(key) : 0;
+  if(/^https?:\/\//i.test(rec.audioUrl || '')) payload.u = rec.audioUrl;
+  else if(rec.gdSource && rec.gdId){ payload.gs = rec.gdSource; payload.gid = String(rec.gdId); }
+  else return '';
+  try{ return cardPageBase() + '#rfs=' + b64urlEncodeUtf8(JSON.stringify(payload)); }
+  catch(e){ return ''; }
+}
+function loadCardImage(src, cors){
+  return new Promise(resolve=>{
+    if(!src) return resolve(null);
+    const img = new Image();
+    if(cors) img.crossOrigin = 'anonymous';
+    let done = false;
+    const fin = v=>{ if(!done){ done = true; resolve(v); } };
+    img.onload = ()=> fin(img);
+    img.onerror = ()=> fin(null);
+    setTimeout(()=> fin(null), 6000);
+    try{ img.src = src; }catch(e){ fin(null); }
+  });
+}
 function posterSlug(text){
   return String(text || 'rhythm-forge').replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'rhythm-forge';
 }
@@ -6202,6 +6284,8 @@ function rollPoster(){
   const finalAcc = pack.acc;
   const rank = computeRank(finalAcc, miss);
   const badge = miss === 0 && finalAcc >= 99 ? 'AP+' : (miss === 0 && finalAcc >= 97 ? 'AP' : '');
+  const psStatus = $('psStatus');
+  if(psStatus) psStatus.textContent = '已生成 · 可切换主题或「保存海报」';
   posterData = {
     theme: posterTheme,
     songTitle: posterSong.title || '未命名曲目',
@@ -6220,8 +6304,9 @@ function rollPoster(){
     playMode: $('psMode').value === 'mirror' ? 'mirror' : 'normal',
     chartOrigin: 'auto',
     demo: false,
-    qrUrl: 'https://music.roka.ink/',
-    qrLabel: '扫码打开 music.roka.ink'
+    qrUrl: posterScanUrl || 'https://music.roka.ink/',
+    qrLabel: posterScanUrl ? '扫码打歌 · 直接载入这首歌' : '扫码打开 music.roka.ink',
+    cover: posterCover || null
   };
   drawPosterPreview();
 }
@@ -6251,6 +6336,18 @@ async function openSongPoster(songId){
     laneSel.innerHTML = (lanes.length ? lanes : [4]).sort().map(n=>'<option value="'+n+'">'+n+' 键</option>').join('');
     laneSel.value = String(lanes.includes(laneCount) ? laneCount : (lanes[0] || 4));
     syncPosterDiffOptions();
+    /* 封面与扫码链接：封面只影响观感，扫码链接要有可复现的音频地址 */
+    posterCover = null;
+    posterScanUrl = buildSongScanUrl(rec, track);
+    if(rec.coverData || rec.coverUrl){
+      posterCover = await loadCardImage(rec.coverData || rec.coverUrl, !rec.coverData);
+    }
+    const noteEl = $('psNote');
+    if(noteEl){
+      noteEl.textContent = posterScanUrl
+        ? '曲目、难度、键数、视角与玩法来自曲库固定内容；分数、ACC 与连击在范围内随机。右侧二维码扫码后可直接载入这首歌。'
+        : '曲目、难度、键数、视角与玩法来自曲库固定内容；分数、ACC 与连击在范围内随机。本地曲目没有可复现的音频地址，二维码只能打开站点。';
+    }
     rollPoster();
   }catch(e){
     $('psPreviewBox').classList.remove('loading');
@@ -7494,6 +7591,42 @@ function applySharedChart(obj){
   chartStamp = notesSignature(c.notes);
   toast('已载入分享谱面：' + c.notes.length + ' 音符 · ' + lanes + ' 键');
 }
+function parseSongScan(){
+  const m = location.hash.match(/rfs=([A-Za-z0-9\-_]+)/);
+  if(!m) return null;
+  try{
+    const o = JSON.parse(b64urlDecodeUtf8(m[1]));
+    return (o && o.v === 2 && o.sg) ? o : null;
+  }catch(e){ return null; }
+}
+async function applySongScan(obj){
+  if(!obj) return;
+  const diff = ['easy','normal','hard'].indexOf(obj.d) >= 0 ? obj.d : 'normal';
+  selectedDiff = diff;
+  laneCount = (obj.l === 6) ? 6 : 4;
+  LANE_KEYS = KEYMAPS[laneCount];
+  viewMode = (obj.w === '3d') ? '3d' : '2d';
+  playStyle = (obj.m === 'mirror') ? 'mirror' : 'normal';
+  demoMode = false;
+  let url = '';
+  if(/^https?:\/\//i.test(obj.u || '')) url = obj.u;
+  else if(obj.gs && obj.gid){
+    try{ url = await gdAudio({gd:{source: obj.gs, id: String(obj.gid)}}); }catch(e){ url = ''; }
+  }
+  if(!url){ toast('分享链接里没有可用的音频地址，试试用「密钥导入」', true); return; }
+  toast('正在载入分享曲目《' + (obj.t || '未知曲目') + '》…');
+  try{
+    await loadAudioUrl(url, obj.t || '分享曲目', 'scan|' + url, {
+      origin: 'import',
+      seed: (isFinite(obj.z) && obj.z > 0) ? obj.z : null,
+      lyricTitle: obj.t
+    });
+    syncPlayStyleUI(); syncLaneUI(); updateDiffUI(); renderBestInfo();
+    toast('已载入分享曲目 · ' + diff.toUpperCase() + ' · ' + laneCount + ' 键');
+  }catch(e){
+    toast('载入分享曲目失败：' + (e.message || '未知错误'), true);
+  }
+}
 async function maybeLoadSharedChart(){
   const m = location.hash.match(/rfc=([A-Za-z0-9\-_]+)/);
   if(!m) return;
@@ -8391,7 +8524,7 @@ async function loadAudioUrl(url, title, key, opts){
       source: 'stream', audioUrl: url, lrc: lrcRaw, coverUrl: opts.cover || '',
       gdSource: curGdSource, gdId: curGdId };
   }
-  startAnalysis(buf, title || '流媒体音频', key || url, saveInfo);
+  startAnalysis(buf, title || '流媒体音频', key || url, saveInfo, opts.seed);
   return true;
 }
 async function streamLoad(idx, act){
@@ -9222,6 +9355,15 @@ function bindV413(){
   const on = (id, ev, fn)=>{ const el = $(id); if(el) el.addEventListener(ev, fn); };
   on('devToggle', 'click', toggleDevMode);
   on('promoToggle', 'click', togglePromoTest);
+  on('coverToggle', 'click', ()=>{
+    showCoverInGame = !showCoverInGame;
+    savePrefs();
+    if($('coverToggle')){
+      $('coverToggle').classList.toggle('on', showCoverInGame);
+      $('coverToggle').setAttribute('aria-pressed', showCoverInGame ? 'true' : 'false');
+    }
+    toast(showCoverInGame ? '游玩时会显示歌曲封面' : '游玩时不再显示歌曲封面');
+  });
   on('promoPwOk', 'click', submitPromoPassword);
   on('promoPwCancel', 'click', closePromoPassword);
   on('promoPwInput', 'keydown', ev=>{
@@ -9400,6 +9542,11 @@ function applyDevMode(){
   if($('themeEditorRow')) $('themeEditorRow').style.display = devMode ? 'flex' : 'none';
   if($('hapticSetting')) $('hapticSetting').style.display = devMode ? '' : 'none';
   if($('accSetting')) $('accSetting').style.display = devMode ? '' : 'none';
+  if($('coverSetting')) $('coverSetting').style.display = devMode ? '' : 'none';
+  if($('coverToggle')){
+    $('coverToggle').classList.toggle('on', !!showCoverInGame);
+    $('coverToggle').setAttribute('aria-pressed', showCoverInGame ? 'true' : 'false');
+  }
   if($('lyricToggleRow')) $('lyricToggleRow').style.display = (devMode && screenActive() === 'ready') ? 'flex' : 'none';
   if($('devToggle')){
     $('devToggle').classList.toggle('on', devMode);
@@ -9567,7 +9714,11 @@ function openWelcome(){
   if(!ov) return;
   wcStep(1);
   const tip = $('wcNameTip');
-  if(tip) tip.textContent = '';
+  if(tip){
+    tip.textContent = (welcomeMode === 'scan' && pendingSongScan)
+      ? '这是朋友分享的《' + (pendingSongScan.t || '曲目') + '》，起个名字就直接带你进游戏。'
+      : '';
+  }
   const inp = $('wcName');
   if(inp){
     inp.value = (playerName && playerName !== '鲸歌旅人') ? playerName : '';
@@ -9582,6 +9733,7 @@ function finishWelcome(kind){
   const ov = $('welcomeOverlay');
   if(ov) ov.classList.remove('show');
   if(kind === 'pro') toast('欢迎回来，' + playerName);
+  if(kind === 'scan') toast('昵称已保存 · 正在打开分享曲目');
 }
 function welcomeNameNext(){
   const inp = $('wcName');
@@ -9593,6 +9745,14 @@ function welcomeNameNext(){
     setPlayerName('鲸歌旅人', true);
   } else {
     setPlayerName(v, true);
+  }
+  /* 扫码进来的用户：只问昵称，填完直接进这首歌的玩法页 */
+  if(welcomeMode === 'scan' && pendingSongScan){
+    const obj = pendingSongScan;
+    pendingSongScan = null;
+    finishWelcome('scan');
+    applySongScan(obj);
+    return;
   }
   wcStep(2);
 }
@@ -9625,8 +9785,22 @@ function bindV415(){
 }
 bindV415();
 syncNameUI();
-/* 第一次打开（且不是从分享链接进来）才拉欢迎引导 */
-if(!onboardDone && !/^#rf[c]?=/.test(location.hash)) setTimeout(openWelcome, 700);
+/* 扫码链接：有昵称直接进歌，没昵称先只问昵称 */
+const bootScan = parseSongScan();
+if(bootScan){
+  pendingSongScan = bootScan;
+  if(!onboardDone){
+    welcomeMode = 'scan';
+    setTimeout(openWelcome, 700);
+  }else{
+    setTimeout(()=>{
+      const obj = pendingSongScan; pendingSongScan = null;
+      if(obj) applySongScan(obj);
+    }, 900);
+  }
+}else if(!onboardDone && !/^#rf[c]?=/.test(location.hash)){
+  setTimeout(openWelcome, 700);
+}
 
 /* 启动加载页：等曲库/首页就绪后淡出（不阻塞新手引导） */
 (function bootReady(){
