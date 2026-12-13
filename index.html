@@ -61,7 +61,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.17 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.18 · 自动谱面音游</title>
+<!-- 访问统计：umami（匿名、无 Cookie，仅统计页面访问与来源；离线 / 被拦截时静默失败） -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="59063c67-3ec1-4a15-bcf5-17e48a4e3dcb"></script>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -1338,7 +1340,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.17</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.18</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -1846,19 +1848,15 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.17</span>
+        <span class="setting-val" id="aboutVersion">v0.4.18</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-13</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.17</div>
+        <div class="au-head">本版本更新 · v0.4.18</div>
         <ul>
-          <li><b>海报二维码可直接载入这首歌</b>：宣传测试（开发者模式内）给流媒体曲目做海报时，二维码会写入曲目、难度、键数、视角、玩法、谱面 seed 与音频直链，扫码即开同一首歌</li>
-          <li><b>扫码新用户只问昵称</b>：没有昵称时只弹「起个名字」，填完直接进这首歌的准备页，玩法 / 难度 / 键数 / 视角都已按海报填好</li>
-          <li><b>海报与战绩卡加入歌曲封面</b>（曲目有封面时，右上角 100×100 圆角裁剪）</li>
-          <li>海报排版整理：难度与等级改成独立文本框 <code>NORMAL · 普通 Lv.10</code>，评级放大后不再与二维码相压；右下角网址跟随二维码真实主机</li>
-          <li>开发者模式新增<b>「游玩时显示歌曲封面」</b>开关（关闭后游戏背景不再绘制封面）</li>
-          <li>文案与品牌：开发者模式标题加 <b>BETA</b> 标；宣传测试说明改为「开启后，可供编辑一些内容。」；全站删除「单文件 HTML 音游」表述</li>
+          <li>接入 <b>umami</b> 访问统计（匿名、无 Cookie）：只记录页面访问次数、来源与地区，不收集昵称、曲库或成绩，也不影响离线游玩</li>
+          <li>脚本以 <code>defer</code> 方式加载，统计服务被拦截或断网时<b>静默失败</b>，不会阻塞游戏</li>
         </ul>
       </div>
     </div>
@@ -1919,7 +1917,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.17</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.18</b></span></div>
     </div>
   </div>
 </div>
@@ -2158,9 +2156,9 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 <script>
 'use strict';
 /* ============================== 版本 ============================== */
-/* 版本号规则：每轮对话把最右一位 +1（v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 → v0.4.13 → v0.4.14 → v0.4.15 → v0.4.16 → v0.4.17 …），
+/* 版本号规则：每轮对话把最右一位 +1（v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 → v0.4.13 → v0.4.14 → v0.4.15 → v0.4.16 → v0.4.17 → v0.4.18 …），
    不要动中间位。改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.17';
+const RF_VERSION = 'v0.4.18';
 const RF_BUILD   = '2026-12-13';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
