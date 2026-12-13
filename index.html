@@ -61,7 +61,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rhythm Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Rhythm Forge v0.4.15 · 自动谱面音游</title>
+<title>Rhythm Forge v0.4.16 · 自动谱面音游</title>
 <style>
   :root{
     --bg:#0b0d17; --panel:#151a2c; --panel2:#1d2440; --line:#2b3355;
@@ -1169,6 +1169,76 @@
 .wc-foot{display:flex; gap:10px; margin-top:6px;}
 .wc-foot button{flex:1;}
 @media (max-width:420px){ .welcome-card{padding:18px;} .wc-step h2{font-size:16.5px;} }
+
+/* ============================ v0.4.16 宣传测试：密码 / 海报工坊 ============================ */
+.share-theme-wrap{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:12px; width:min(88vw,620px);}
+.share-theme-title{font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:var(--dim);}
+.share-theme-bar{display:flex; flex-wrap:wrap; justify-content:center; gap:6px;}
+.share-theme-chip{display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border-radius:999px;
+  border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--dim); font-size:11.5px;
+  cursor:pointer; transition:border-color .15s, color .15s, background .15s;}
+.share-theme-chip i{width:8px; height:8px; border-radius:50%; background:var(--chip,var(--accent)); box-shadow:0 0 8px var(--chip,var(--accent));}
+.share-theme-chip.sel{border-color:var(--chip,var(--accent)); color:var(--text); background:rgba(255,255,255,.09);}
+
+.promo-pw{position:fixed; inset:0; z-index:75; display:none; align-items:center; justify-content:center; padding:18px;
+  background:rgba(4,8,14,.74); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);}
+.promo-pw.show{display:flex;}
+.pw-card{width:min(390px,94vw); background:var(--panel); border:1px solid var(--line); border-radius:20px;
+  padding:20px; box-shadow:0 24px 70px rgba(0,0,0,.6);}
+.pw-card h3{margin:0 0 8px; font-size:17px;}
+.pw-card p{margin:0 0 12px; font-size:12px; line-height:1.65; color:var(--dim);}
+.pw-card input{width:100%; height:46px; border-radius:11px; border:1px solid var(--line); background:var(--panel2);
+  color:var(--text); padding:0 13px; font-size:19px; letter-spacing:4px; font-weight:700; outline:none;}
+.pw-card input:focus{border-color:var(--accent);}
+.pw-err{min-height:18px; margin-top:6px; font-size:11.5px; color:var(--miss);}
+.pw-actions{display:flex; gap:10px; margin-top:6px;}
+.pw-actions button{flex:1; height:44px;}
+
+.ps-overlay{position:fixed; inset:0; z-index:66; display:none; align-items:center; justify-content:center; padding:18px;
+  background:rgba(3,7,14,.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);}
+.ps-overlay.show{display:flex;}
+.ps-shell{width:min(1180px,97vw); max-height:94vh; overflow:auto; background:var(--panel); border:1px solid var(--line);
+  border-radius:22px; padding:18px; box-shadow:0 30px 90px rgba(0,0,0,.7);}
+.ps-head{display:flex; align-items:flex-start; gap:12px; margin-bottom:14px;}
+.ps-head h2{margin:0; font-size:18px;}
+.ps-head p{margin:4px 0 0; font-size:11.5px; color:var(--dim); line-height:1.5;}
+.ps-x{margin-left:auto; flex:0 0 auto; width:36px; height:36px; border-radius:50%; border:1px solid var(--line);
+  background:var(--panel2); color:var(--text); cursor:pointer; font-size:15px;}
+.ps-body{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(330px,.9fr); gap:18px; align-items:start;}
+.ps-preview{position:relative; min-height:220px; border-radius:16px; border:1px solid var(--line);
+  background:rgba(0,0,0,.25); display:flex; align-items:center; justify-content:center; padding:10px;}
+.ps-preview img{width:100%; display:block; border-radius:11px; box-shadow:0 14px 40px rgba(0,0,0,.45);}
+.ps-status{position:absolute; inset:0; display:none; align-items:center; justify-content:center; font-size:12px; color:var(--dim);}
+.ps-preview.loading .ps-status{display:flex;}
+.ps-preview.loading img{opacity:.25;}
+.ps-form{display:flex; flex-direction:column; gap:12px; min-width:0;}
+.ps-field{display:flex; flex-direction:column; gap:6px;}
+.ps-field > label,.ps-range-head span{font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--dim);}
+.ps-themes{display:flex; flex-wrap:wrap; gap:6px;}
+.ps-chip{display:inline-flex; align-items:center; gap:5px; padding:6px 9px; border-radius:999px; border:1px solid var(--line);
+  background:rgba(255,255,255,.04); color:var(--dim); font-size:11.5px; cursor:pointer;}
+.ps-chip i{width:8px; height:8px; border-radius:50%; background:var(--chip,var(--accent));}
+.ps-chip.sel{border-color:var(--chip,var(--accent)); color:var(--text); background:rgba(255,255,255,.09);}
+.ps-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.ps-grid label{display:flex; flex-direction:column; gap:4px; font-size:10.5px; color:var(--dim); min-width:0;}
+.ps-grid select,.ps-range-row input{height:38px; border-radius:10px; border:1px solid var(--line);
+  background:var(--panel2); color:var(--text); padding:0 9px; font-size:12.5px; outline:none; min-width:0;}
+.ps-grid select:focus,.ps-range-row input:focus{border-color:var(--accent);}
+.ps-range{display:flex; flex-direction:column; gap:5px; padding:9px 10px; border-radius:12px;
+  border:1px solid var(--line); background:rgba(0,0,0,.14);}
+.ps-range-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.ps-range-head b{font-size:12px; color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums;}
+.ps-range-row{display:flex; align-items:center; gap:7px;}
+.ps-range-row input{flex:1 1 0; width:0; font-variant-numeric:tabular-nums;}
+.ps-range-row span{color:var(--dim); font-size:12px;}
+.ps-actions{display:flex; gap:9px;}
+.ps-actions button{flex:1; height:42px;}
+.ps-note{margin:0; font-size:10.5px; line-height:1.6; color:var(--dim);}
+@media (max-width:860px){
+  .ps-body{grid-template-columns:1fr;}
+  .ps-shell{max-height:94vh; padding:14px;}
+  .ps-preview{min-height:0;}
+}
 </style>
 <script>
 /* 首帧前先把主题套上：启动加载页、页面底色都用当前主题，避免「深色闪一下变浅色」 */
@@ -1264,7 +1334,7 @@
       <button class="ghost" id="btnSettings">⚙️ 设置</button>
     </div>
 
-    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.15</b> <span class="team">· Develop by Siroukin Team</span></p>
+    <p class="app-version">Rhythm Forge <b id="appVersion">v0.4.16</b> <span class="team">· Develop by Siroukin Team</span></p>
   </div>
   <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
   <input type="file" id="lrcInput" accept=".lrc,.txt,text/plain" hidden>
@@ -1696,30 +1766,41 @@
     <div class="setting-block">
       <div class="switch-row">
         <div>
-          <div class="setting-name">命中震动</div>
-          <p class="setting-hint" style="margin:4px 0 0;">手机触感反馈，仅移动端生效 · 开启时会震一下确认</p>
+          <div class="setting-name">开发者模式</div>
+          <p class="setting-hint" style="margin:4px 0 0;">开启测试中的功能：主题编辑器、独立谱面编辑器、歌词开关、宣传测试、问题反馈等。功能可能不稳定。</p>
         </div>
-        <button class="switch on" id="hapticToggle" aria-label="命中震动" aria-pressed="true"></button>
+        <button class="switch" id="devToggle" aria-label="开发者模式" aria-pressed="false"></button>
       </div>
     </div>
 
-    <div class="setting-block">
+    <div class="setting-block" id="promoTestRow" style="display:none;">
+      <div class="switch-row">
+        <div>
+          <div class="setting-name">宣传测试 <span style="font-size:9.5px; letter-spacing:1.4px; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:2px 6px; margin-left:4px;">BETA</span></div>
+          <p class="setting-hint" style="margin:4px 0 0;">开启后，「我的库」每首歌的更多菜单会出现「制作海报」。</p>
+        </div>
+        <button class="switch" id="promoToggle" aria-label="宣传测试" aria-pressed="false"></button>
+      </div>
+      <p class="setting-hint" id="promoState" style="margin:8px 0 0; color:var(--dim);">未开启 · 仅开发者模式可见</p>
+    </div>
+
+    <div class="setting-block" id="accSetting" style="display:none;">
       <div class="switch-row">
         <div>
           <div class="setting-name">显示 ACC 率</div>
           <p class="setting-hint" style="margin:4px 0 0;">游玩时在 SCORE 与难度下方显示实时准确率</p>
         </div>
-        <button class="switch on" id="accToggle" aria-label="显示准确率" aria-pressed="true"></button>
+        <button class="switch" id="accToggle" aria-label="显示准确率" aria-pressed="false"></button>
       </div>
     </div>
 
-    <div class="setting-block">
+    <div class="setting-block" id="hapticSetting" style="display:none;">
       <div class="switch-row">
         <div>
-          <div class="setting-name">开发者模式</div>
-          <p class="setting-hint" style="margin:4px 0 0;">开启测试中的功能：主题编辑器、独立谱面编辑器、歌词开关、问题反馈等。功能可能不稳定。</p>
+          <div class="setting-name">命中震动</div>
+          <p class="setting-hint" style="margin:4px 0 0;">手机触感反馈，仅移动端生效 · 开启时会震一下确认</p>
         </div>
-        <button class="switch" id="devToggle" aria-label="开发者模式" aria-pressed="false"></button>
+        <button class="switch on" id="hapticToggle" aria-label="命中震动" aria-pressed="true"></button>
       </div>
     </div>
 
@@ -1751,17 +1832,17 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.15</span>
+        <span class="setting-val" id="aboutVersion">v0.4.16</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · 单文件 HTML 音游 · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-13</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.15</div>
+        <div class="au-head">本版本更新 · v0.4.16</div>
         <ul>
-          <li>新增<b>首次引导</b>：第一次打开会先问昵称，再问「新手 / 玩过」——新手会看一遍功能总览并直接进新手教程第一章</li>
-          <li>设置页新增<b>玩家昵称</b>，随时可改（最多 16 字），会显示在战绩分享卡上</li>
-          <li>战绩分享卡改版：右上角显示昵称，<b>评级放大</b>、分数相对缩小，难度与等级改成独立的文本框（如 <code>NORMAL · 普通 Lv.10</code>）</li>
-          <li>启动加载页的背景、光晕、进度条与标题渐变现在<b>跟随当前主题</b>，并在首帧前就套好主题，不再闪一下深色</li>
+          <li>开发者模式新增 <b>宣传测试</b>：开启后「我的库」每首歌的更多菜单出现「制作海报」</li>
+          <li>新增 <b>曲目海报工坊</b>：固定内容可选难度 / 键数 / 2D·3D / 玩法，分数与 ACC 可设范围，支持 7 套主题与自定义主题</li>
+          <li><b>战绩分享卡</b>新增主题选择，切换后立即重绘，并记住上次选择</li>
+          <li><b>显示 ACC 率默认关闭</b>，与<b>命中震动</b>一起移入开发者模式内</li>
         </ul>
       </div>
     </div>
@@ -1822,7 +1903,7 @@
       <button class="seg-note" id="edFit">全览</button>
       <button class="seg-note" id="edImport">📂 导入谱面</button>
       <input type="file" id="edImportInput" accept=".json,application/json" hidden>
-      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.15</b></span></div>
+      <div class="ed-tip" id="edTip">在网格上点击放置音符 · 拖动音符移动 · 按住 Hold 尾端拖动可改长度 · 右键或「擦除」删除 · 滚轮滚动时间轴，Shift+滚轮缩放 · 空格试听<span class="ed-ver">Rhythm Forge <b id="editorVersion">v0.4.16</b></span></div>
     </div>
   </div>
 </div>
@@ -1835,7 +1916,75 @@
     <button id="shareClose" style="position:absolute; top:-16px; right:-16px; width:36px; height:36px; border-radius:50%; background:#1d2440; border:1px solid var(--line); color:var(--text); font-size:16px; cursor:pointer; line-height:1;">✕</button>
   </div>
   <div id="shareNote" style="margin-top:10px; max-width:min(88vw,620px); text-align:center; font-size:12px; line-height:1.6; color:var(--dim);"></div>
+  <div class="share-theme-wrap">
+    <div class="share-theme-title">海报主题</div>
+    <div class="share-theme-bar" id="shareThemes"></div>
+  </div>
   <button class="primary" id="shareSave" style="margin-top:14px; padding:14px 34px; font-size:16px;">💾 保存至相册</button>
+</div>
+
+<div id="promoPwOverlay" class="promo-pw" role="dialog" aria-modal="true" aria-labelledby="promoPwTitle">
+  <div class="pw-card">
+    <h3 id="promoPwTitle">🔐 开启宣传测试</h3>
+    <p>输入宣传测试口令后开启。</p>
+    <input id="promoPwInput" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="请输入口令" aria-label="宣传测试口令">
+    <div class="pw-err" id="promoPwErr"></div>
+    <div class="pw-actions">
+      <button class="ghost" id="promoPwCancel">取消</button>
+      <button class="primary" id="promoPwOk">开启</button>
+    </div>
+  </div>
+</div>
+
+<div id="posterOverlay" class="ps-overlay" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+  <div class="ps-shell">
+    <div class="ps-head">
+      <div>
+        <h2 id="psTitle">🎨 制作曲目海报</h2>
+        <p id="psSub">从曲库选择固定内容，分数与 ACC 在范围内随机生成。</p>
+      </div>
+      <button class="ps-x" id="psClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="ps-body">
+      <div class="ps-preview" id="psPreviewBox">
+        <img id="psImg" alt="曲目海报预览">
+        <div class="ps-status" id="psStatus">正在载入曲目…</div>
+      </div>
+      <div class="ps-form">
+        <div class="ps-field">
+          <label>海报主题</label>
+          <div class="ps-themes" id="psThemes"></div>
+        </div>
+        <div class="ps-grid">
+          <label>难度<select id="psDiff"></select></label>
+          <label>键数<select id="psLanes"><option value="4">4 键</option><option value="6">6 键</option></select></label>
+          <label>视角<select id="psView"><option value="2d">2D 平面</option><option value="3d">3D 透视</option></select></label>
+          <label>玩法<select id="psMode"><option value="normal">普通模式</option><option value="mirror">横屏对称</option></select></label>
+        </div>
+        <div class="ps-range">
+          <div class="ps-range-head"><span>分数范围</span><b id="psScoreRead">—</b></div>
+          <div class="ps-range-row">
+            <input id="psScoreMin" type="number" min="0" max="9999999" step="1000" aria-label="分数下限">
+            <span>–</span>
+            <input id="psScoreMax" type="number" min="0" max="9999999" step="1000" aria-label="分数上限">
+          </div>
+        </div>
+        <div class="ps-range">
+          <div class="ps-range-head"><span>ACC 范围</span><b id="psAccRead">—</b></div>
+          <div class="ps-range-row">
+            <input id="psAccMin" type="number" min="0" max="100" step="0.1" aria-label="ACC 下限">
+            <span>–</span>
+            <input id="psAccMax" type="number" min="0" max="100" step="0.1" aria-label="ACC 上限">
+          </div>
+        </div>
+        <div class="ps-actions">
+          <button class="ghost" id="psRoll">🎲 换一组</button>
+          <button class="primary" id="psSave">💾 保存海报</button>
+        </div>
+        <p class="ps-note">曲目、难度、键数、视角与玩法来自曲库固定内容；分数、ACC 与连击在范围内随机。海报主题独立于当前界面主题。</p>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- 新手教程：先选玩法，再进教程 -->
@@ -1995,7 +2144,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 /* ============================== 版本 ============================== */
 /* 版本号规则：每轮对话把最右一位 +1（v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 → v0.4.13 → v0.4.14 → v0.4.15 …），
    不要动中间位。改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.15';
+const RF_VERSION = 'v0.4.16';
 const RF_BUILD   = '2026-12-13';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -2045,6 +2194,8 @@ const LANES_KEY = 'rhythmforge_lanes';
 const VIEW_KEY = 'rhythmforge_view';
 const HSCORE_KEY = 'rhythmforge_hs_';   // 旧版每曲最高分（保留兼容）
 const DEV_KEY = 'rhythmforge_dev';      // 开发者模式
+const PROMO_KEY = 'rhythmforge_promo_test'; // 宣传测试（开发者模式内）
+const SHARE_THEME_KEY = 'rhythmforge_share_theme'; // 上次使用的海报主题
 const BEST_KEY = 'rhythmforge_best';    // 每曲最高分记录（不含演示）
 const CUSTOM_THEME_KEY = 'rhythmforge_custom_theme';   // 主题编辑器产物
 const ED_LIB_KEY = 'rhythmforge_editor_lib';           // 编辑器曲库（轻量索引）
@@ -2146,10 +2297,18 @@ const THEME_BADGE = {
   aurora:'极光雪原 · Aurora Field',
   galaxy:'银河漩涡 · Spiral Galaxy'
 };
-let musicVol = 0.9, sfxVol = 0.45, noteSpeedMul = 1, hapticOn = true, showAcc = true;
+let musicVol = 0.9, sfxVol = 0.45, noteSpeedMul = 1, hapticOn = true, showAcc = false;
 let playerName = '鲸歌旅人';        // 玩家昵称（首次引导设置，可在设置里改）
 let onboardDone = true;             // 首次引导是否已完成（false 时启动欢迎流程）
 let devMode = false;                // 开发者模式（开启测试中的功能）
+let promoTest = false;              // 宣传测试（开发者模式内的二级开关）
+let shareTheme = 'abyss';           // 战绩海报主题
+let posterSong = null;              // 海报工坊当前曲目
+let posterTrack = null;             // 海报工坊当前曲目完整数据
+let posterTheme = 'abyss';          // 海报工坊主题
+let posterData = null;              // 海报工坊当前随机结果
+let posterDataUrl = '';             // 海报工坊最新 PNG
+let posterLoading = false;
 let demoMode = false;               // 演示模式：与演奏方式分离的独立开关
 let readyOrigin = 'import';         // ready 页返回目标：'import' | 'library' | 'editor' | 'builtin'
 let afterSaveGo = '';               // 'library' = 只入库不进准备页
@@ -2248,6 +2407,9 @@ function loadPrefs(){
     const sp = parseFloat(localStorage.getItem(SPEED_KEY));
     if(isFinite(sp)) noteSpeedMul = Math.max(0.7, Math.min(1.6, sp));
     devMode = localStorage.getItem(DEV_KEY) === '1';
+    promoTest = localStorage.getItem(PROMO_KEY) === '1';
+    const st = localStorage.getItem(SHARE_THEME_KEY);
+    if(st) shareTheme = st;
     const ct = localStorage.getItem(CUSTOM_THEME_KEY);
     if(ct){ try{ const obj = JSON.parse(ct); if(obj && obj.vars) registerCustomTheme(obj); }catch(e){} }
     /* 自定义主题要在注册后再确认一次，否则首帧会回落到默认主题 */
@@ -2255,7 +2417,14 @@ function loadPrefs(){
     const h = localStorage.getItem(HAPTIC_KEY);
     if(h === '0' || h === '1') hapticOn = (h === '1');
     const sa = localStorage.getItem(ACC_KEY);
-    if(sa === '0' || sa === '1') showAcc = (sa === '1');
+    /* ACC 是开发者模式内的选项，且默认关闭；首次升级时强制归零一次 */
+    const accResetKey = 'rhythmforge_acc_default_off_v416';
+    if(localStorage.getItem(accResetKey) !== '1'){
+      showAcc = false;
+      try{ localStorage.setItem(accResetKey, '1'); }catch(e){}
+    } else if(devMode && sa === '1'){
+      showAcc = true;
+    }
     const ln = parseInt(localStorage.getItem(LANES_KEY), 10);
     if(ln === 4 || ln === 6) laneCount = ln;
     const vw = localStorage.getItem(VIEW_KEY);
@@ -2277,6 +2446,8 @@ function savePrefs(){
     localStorage.setItem(LANES_KEY, String(laneCount));
     localStorage.setItem(VIEW_KEY, viewMode);
     localStorage.setItem(DEV_KEY, devMode ? '1' : '0');
+    localStorage.setItem(PROMO_KEY, promoTest ? '1' : '0');
+    localStorage.setItem(SHARE_THEME_KEY, shareTheme || 'abyss');
     localStorage.setItem(NAME_KEY, playerName);
     if(onboardDone) localStorage.setItem(ONBOARD_KEY, '1');
   }catch(e){}
@@ -2345,7 +2516,64 @@ function syncHaptic(){
 function syncShowAcc(){
   const b = $('accToggle');
   if(b){ b.classList.toggle('on', showAcc); b.setAttribute('aria-pressed', showAcc ? 'true' : 'false'); }
-  document.body.classList.toggle('hide-acc', !showAcc);
+  /* ACC 是开发者模式里的选项：关闭开发者模式后，即使曾经开过也不显示 */
+  document.body.classList.toggle('hide-acc', !(devMode && showAcc));
+}
+function promoTodayCode(){
+  /* 当天 UTC+8 的 YYYYMMDD；不受设备本地时区影响 */
+  const d = new Date(Date.now() + 8 * 3600 * 1000);
+  return d.toISOString().slice(0, 10).replace(/-/g, '');
+}
+function syncPromoUI(){
+  const row = $('promoTestRow');
+  if(row) row.style.display = devMode ? '' : 'none';
+  const b = $('promoToggle');
+  if(b){
+    b.classList.toggle('on', promoTest);
+    b.setAttribute('aria-pressed', promoTest ? 'true' : 'false');
+  }
+  const s = $('promoState');
+  if(s){
+    s.textContent = promoTest
+      ? '已开启 · 曲目「更多」里可用海报工坊；关闭开发者模式后入口隐藏'
+      : '未开启 · 开启后可制作曲目海报';
+    s.style.color = promoTest ? 'var(--accent)' : 'var(--dim)';
+  }
+}
+function openPromoPassword(){
+  const ov = $('promoPwOverlay');
+  if(!ov) return;
+  $('promoPwInput').value = '';
+  $('promoPwErr').textContent = '';
+  ov.classList.add('show');
+  setTimeout(()=>{ try{ $('promoPwInput').focus(); }catch(e){} }, 30);
+}
+function closePromoPassword(){
+  const ov = $('promoPwOverlay');
+  if(ov) ov.classList.remove('show');
+}
+function submitPromoPassword(){
+  const val = String($('promoPwInput').value || '').trim();
+  if(val !== promoTodayCode()){
+    $('promoPwErr').textContent = '口令不正确。';
+    $('promoPwInput').select();
+    return;
+  }
+  promoTest = true;
+  savePrefs();
+  syncPromoUI();
+  closePromoPassword();
+  toast('宣传测试已开启 · 曲目更多菜单里会出现「制作海报」');
+}
+function togglePromoTest(){
+  if(promoTest){
+    promoTest = false;
+    savePrefs();
+    syncPromoUI();
+    toast('宣传测试已关闭');
+    return;
+  }
+  openPromoPassword();
 }
 function vibrate(ms){
   if(!hapticOn) return false;
@@ -5591,47 +5819,115 @@ function showResultCore(){
 }
 
 /* ---------- 分享战绩卡片 ---------- */
-function computeRank(acc){
-  if(acc >= 97 && counts.miss===0) return 'SS';
+function computeRank(acc, miss){
+  if(acc >= 97 && miss === 0) return 'SS';
   if(acc >= 95) return 'S';
   if(acc >= 90) return 'A';
   if(acc >= 80) return 'B';
   if(acc >= 65) return 'C';
   return 'D';
 }
-function generateShareCard(){
-  const total = counts.perfect + counts.good + counts.miss;
-  const acc = total ? (counts.perfect + counts.good*0.6) / total * 100 : 100;
-  const rank = computeRank(acc);
-  const badge = computeRunBadge(false, quitEarly);
+/* 战绩海报主题：与现有 7 套主题 + 自定义主题一一对应 */
+const SHARE_THEME_ORDER = ['abyss','miuix-dark','miuix-light','neon','starry','aurora','galaxy','custom'];
+const SHARE_THEME_SHORT = {
+  abyss:'深海', 'miuix-dark':'深色', 'miuix-light':'浅色', neon:'霓虹',
+  starry:'星空', aurora:'极光', galaxy:'银河', custom:'我的'
+};
+const SHARE_PALETTES = {
+  abyss: { bgTop:'#0a3040', bg:'#041018', accent:'#5ff2e4', accent2:'#ff9ec4', text:'#e7fbff', dim:'#7fa9b9', good:'#ffd98a', bad:'#ff6b81', hold:'#8dffcf', light:false },
+  'miuix-dark': { bgTop:'#1c2230', bg:'#0f1115', accent:'#79b0ff', accent2:'#ff7aa8', text:'#eef3ff', dim:'#8b96ad', good:'#ffc266', bad:'#ff6b8a', hold:'#4ad991', light:false },
+  'miuix-light': { bgTop:'#ffffff', bg:'#eaf1ff', accent:'#2f6bff', accent2:'#e0479b', text:'#17203a', dim:'#5b6685', good:'#d98300', bad:'#e23b4e', hold:'#0fb56a', light:true },
+  neon: { bgTop:'#141b36', bg:'#0b0d17', accent:'#5de0ff', accent2:'#ff5da2', text:'#e8ecff', dim:'#8f97b8', good:'#ffd166', bad:'#ff4d5e', hold:'#5dff9b', light:false },
+  starry: { bgTop:'#16295c', bg:'#0a1430', accent:'#ffd76e', accent2:'#9fe3ff', text:'#f2f6ff', dim:'#9db0d8', good:'#ffe08a', bad:'#ff8fa8', hold:'#9fe3ff', light:false },
+  aurora: { bgTop:'#0a2b3f', bg:'#04101f', accent:'#5cf0c0', accent2:'#c9a2ff', text:'#eafffb', dim:'#85b8b3', good:'#ffe08a', bad:'#ff7d9c', hold:'#7fd6ff', light:false },
+  galaxy: { bgTop:'#1a1040', bg:'#070515', accent:'#b79bff', accent2:'#ffb2d9', text:'#f1ebff', dim:'#9b8fc0', good:'#ffd9a8', bad:'#ff7fa8', hold:'#8fe6ff', light:false }
+};
+function isLightHex(hex){
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || '').trim());
+  if(!m) return false;
+  let h = m[1];
+  if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  const r = parseInt(h.slice(0,2),16), g = parseInt(h.slice(2,4),16), b = parseInt(h.slice(4,6),16);
+  return (0.299*r + 0.587*g + 0.114*b) > 158;
+}
+function shareThemePalette(name){
+  if(name === 'custom' && customTheme){
+    const v = customTheme.vars || {};
+    return {
+      bgTop: v.panel2 || '#12243a', bg: v.bg || '#07101c', accent: v.accent || '#5cf0c0',
+      accent2: v.accent2 || '#8fe6ff', text: v.text || '#eafcff', dim: v.dim || '#8fb6c8',
+      good: v.good || '#a8ffe8', bad: v.miss || '#ff7d9c', hold: v.hold || '#8dffcf',
+      light: isLightHex(v.bg || '#07101c')
+    };
+  }
+  return SHARE_PALETTES[name] || SHARE_PALETTES.abyss;
+}
+function shareThemeOptions(){
+  return SHARE_THEME_ORDER.filter(n=>n !== 'custom' || THEMES.custom);
+}
+function shareThemeName(name){
+  if(name === 'custom') return (customTheme && customTheme.name) ? customTheme.name.slice(0, 6) : '我的';
+  return SHARE_THEME_SHORT[name] || name;
+}
+function fillThemeBar(box, selected, onPick, chipClass){
+  if(!box) return;
+  const cls = chipClass || 'share-theme-chip';
+  box.innerHTML = '';
+  shareThemeOptions().forEach(name=>{
+    const p = shareThemePalette(name);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls + (name === selected ? ' sel' : '');
+    b.style.setProperty('--chip', p.accent);
+    b.dataset.shareTheme = name;
+    b.innerHTML = '<i></i>' + escapeHtml(shareThemeName(name));
+    b.addEventListener('click', ()=> onPick(name));
+    box.appendChild(b);
+  });
+}
+function drawScoreCard(o){
+  const p = shareThemePalette(o.theme);
+  const countsLocal = o.counts || { perfectPlus:0, perfect:0, good:0, miss:0 };
   const c = document.createElement('canvas');
   c.width = 1080; c.height = 620;
   const g = c.getContext('2d');
   g.textBaseline = 'top';
   // 背景
   const bg = g.createLinearGradient(0,0,0,620);
-  bg.addColorStop(0,'#1a2140'); bg.addColorStop(1,'#0b0d17');
+  bg.addColorStop(0, p.bgTop); bg.addColorStop(1, p.bg);
   g.fillStyle = bg; g.fillRect(0,0,1080,620);
-  g.fillStyle = 'rgba(93,224,255,.10)'; g.fillRect(0,0,1080,6);
+  // 深色主题的细星点，让不同主题在卡片上能被看见
+  if(!p.light){
+    for(let i=0;i<46;i++){
+      const x = (i * 197 + 73) % 1080;
+      const y = (i * 89 + 31) % 330;
+      const r = (i % 3) * 0.55 + 0.55;
+      g.globalAlpha = 0.07 + (i % 5) * 0.025;
+      g.fillStyle = i % 3 === 0 ? p.accent : '#ffffff';
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+  g.fillStyle = hexToRgba(p.accent, 0.22); g.fillRect(0,0,1080,6);
   // 顶部标题
   g.textAlign = 'left';
-  g.fillStyle = '#5de0ff'; g.font = 'bold 54px "Segoe UI", "PingFang SC", sans-serif';
+  g.fillStyle = p.accent; g.font = 'bold 54px "Segoe UI", "PingFang SC", sans-serif';
   g.fillText('Rhythm Forge', 52, 40);
   // 玩家昵称（右上角）
   g.textAlign = 'right';
-  g.fillStyle = 'rgba(232,236,255,.5)'; g.font = '18px "Segoe UI", "PingFang SC", sans-serif';
+  g.fillStyle = hexToRgba(p.text, 0.5); g.font = '18px "Segoe UI", "PingFang SC", sans-serif';
   g.fillText('玩家', 1028, 34);
-  g.fillStyle = '#ffffff'; g.font = 'bold 36px "Segoe UI", "PingFang SC", sans-serif';
-  g.fillText(String(playerName || '鲸歌旅人').slice(0, 16), 1028, 58);
+  g.fillStyle = p.text; g.font = 'bold 36px "Segoe UI", "PingFang SC", sans-serif';
+  g.fillText(String(o.playerName || '鲸歌旅人').slice(0, 16), 1028, 58);
   g.textAlign = 'left';
 
   // 歌曲信息
-  g.fillStyle = '#e8ecff'; g.font = '26px "Segoe UI", "PingFang SC", sans-serif';
-  g.fillText(String(fileName || '未命名曲目').slice(0, 42), 52, 122);
+  g.fillStyle = p.text; g.font = '26px "Segoe UI", "PingFang SC", sans-serif';
+  g.fillText(String(o.songTitle || '未命名曲目').slice(0, 42), 52, 122);
 
   // 难度 + 等级：用独立文本框标出
-  const shareLv = chartLevelInfo(chart || (charts && charts[selectedDiff]), selectedDiff);
-  const lvLabel = selectedDiff.toUpperCase() + ' · ' + shareLv.name + ' Lv.' + shareLv.level;
+  const lv = o.level || { name:'普通', level:1, tag:'N' };
+  const lvLabel = String(o.diff || 'normal').toUpperCase() + ' · ' + lv.name + ' Lv.' + lv.level;
   g.font = 'bold 20px "Segoe UI", "PingFang SC", sans-serif';
   const lvW = Math.max(150, g.measureText(lvLabel).width + 32);
   const lvX = 52, lvY = 166, lvH = 38, lvR = 11;
@@ -5642,78 +5938,106 @@ function generateShareCard(){
   g.lineTo(lvX + lvR, lvY + lvH); g.quadraticCurveTo(lvX, lvY + lvH, lvX, lvY + lvH - lvR);
   g.lineTo(lvX, lvY + lvR); g.quadraticCurveTo(lvX, lvY, lvX + lvR, lvY);
   g.closePath();
-  g.fillStyle = 'rgba(93,224,255,.13)'; g.fill();
-  g.strokeStyle = 'rgba(93,224,255,.45)'; g.lineWidth = 1.4; g.stroke();
-  g.fillStyle = '#dff6ff';
+  g.fillStyle = hexToRgba(p.accent, 0.13); g.fill();
+  g.strokeStyle = hexToRgba(p.accent, 0.45); g.lineWidth = 1.4; g.stroke();
+  g.fillStyle = p.text;
   g.fillText(lvLabel, lvX + 16, lvY + 9);
 
   // 其余参数跟在难度框右侧
-  g.fillStyle = 'rgba(143,151,184,.95)'; g.font = '19px "Segoe UI", "PingFang SC", sans-serif';
-  g.fillText('BPM ' + Math.round((meta&&meta.bpm)||120) + '  ·  ' + laneCount + ' 键  ·  ' + String(viewMode).toUpperCase() + (chartOrigin !== 'auto' ? '  ·  自定义谱面' : '') + (demoRun ? '  ·  DEMO' : ''), lvX + lvW + 16, lvY + 9);
+  g.fillStyle = hexToRgba(p.dim, 0.95); g.font = '19px "Segoe UI", "PingFang SC", sans-serif';
+  const mode = modeLabel(o.playMode || 'normal');
+  const extra = (o.chartOrigin && o.chartOrigin !== 'auto' ? '  ·  自定义谱面' : '') + (o.demo ? '  ·  DEMO' : '');
+  g.fillText('BPM ' + Math.round(o.bpm || 120) + '  ·  ' + (o.laneCount || 4) + ' 键  ·  ' + String(o.viewMode || '2d').toUpperCase() + '  ·  ' + mode + extra, lvX + lvW + 16, lvY + 9);
 
   // 分隔线
-  g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1;
+  g.strokeStyle = hexToRgba(p.text, 0.13); g.lineWidth = 1;
   g.beginPath(); g.moveTo(52, 226); g.lineTo(1028, 226); g.stroke();
 
   // 分数（相对缩小）与评级（放大）
-  g.fillStyle = '#e8ecff'; g.font = 'bold 80px "Segoe UI", sans-serif';
-  g.fillText(String(score), 52, 258);
+  g.fillStyle = p.text; g.font = 'bold 80px "Segoe UI", sans-serif';
+  g.fillText(String(o.score), 52, 258);
   g.save();
-  g.shadowColor = 'rgba(93,224,255,.45)'; g.shadowBlur = 26;
-  g.fillStyle = '#5de0ff'; g.font = 'bold 190px "Segoe UI", sans-serif';
+  g.shadowColor = hexToRgba(p.accent, 0.45); g.shadowBlur = 26;
+  g.fillStyle = p.accent; g.font = 'bold 190px "Segoe UI", sans-serif';
   g.textAlign = 'right';
-  g.fillText(rank, 1028, 208);
+  g.fillText(o.rank || 'D', 1028, 208);
   g.restore();
   g.textAlign = 'left';
-  if(badge){
+  if(o.badge){
     g.textAlign = 'right';
-    g.fillStyle = badge === 'AP+' ? '#f2ffff' : badge === 'AP' ? '#ffd166' : '#5dff9b';
+    g.fillStyle = o.badge === 'AP+' ? p.text : o.badge === 'AP' ? p.good : p.hold;
     g.font = 'bold 26px "Segoe UI", "PingFang SC", sans-serif';
-    g.fillText(badgeShareLabel(badge), 1028, 358);
+    g.fillText(badgeShareLabel(o.badge), 1028, 358);
     g.textAlign = 'left';
   }
   // 数据行
   const stats = [
-    ['Perfect+', counts.perfectPlus, '#ffd166'],
-    ['Perfect', counts.perfect, '#5de0ff'],
-    ['Good', counts.good, '#ffd166'],
-    ['Miss', counts.miss, '#ff4d5e'],
-    ['最大连击', maxCombo, '#e8ecff'],
-    ['准确率', acc.toFixed(1)+'%', '#5dff9b'],
+    ['Perfect+', countsLocal.perfectPlus, p.good],
+    ['Perfect', countsLocal.perfect, p.accent],
+    ['Good', countsLocal.good, p.good],
+    ['Miss', countsLocal.miss, p.bad],
+    ['最大连击', o.maxCombo || 0, p.text],
+    ['准确率', (o.acc || 0).toFixed(1)+'%', p.hold],
   ];
   let sx = 52;
   for(const [label, val, col] of stats){
     g.fillStyle = col; g.font = 'bold 38px "Segoe UI", sans-serif';
     g.fillText(String(val), sx, 398);
-    g.fillStyle = 'rgba(143,151,184,.9)'; g.font = '18px "Segoe UI", "PingFang SC", sans-serif';
+    g.fillStyle = hexToRgba(p.dim, 0.9); g.font = '18px "Segoe UI", "PingFang SC", sans-serif';
     g.fillText(label, sx, 454);
     sx += 138;
   }
-  // 右下角二维码：内置曲写入「歌曲 index + seed + 战绩」；本地曲直接打开站点首页
-  const shareUrl = buildShareUrl();
+  // 右下角二维码
   const qx = 888, qy = 380, qs = 140;
-  if(shareUrl && drawQRCode(g, shareUrl, qx, qy, qs)){
-    g.fillStyle = 'rgba(232,236,255,.72)'; g.font = currentBuiltinIndex >= 0 ? '14px "Segoe UI", "PingFang SC", sans-serif' : '12px "Segoe UI", "PingFang SC", sans-serif';
+  if(o.qrUrl && drawQRCode(g, o.qrUrl, qx, qy, qs)){
+    g.fillStyle = hexToRgba(p.text, 0.72); g.font = '13px "Segoe UI", "PingFang SC", sans-serif';
     g.textAlign = 'center';
-    g.fillText(currentBuiltinIndex >= 0 ? '扫码挑战这首歌' : '扫码打开 music.roka.ink', qx + qs/2, 530);
+    g.fillText(o.qrLabel || '扫码打开 music.roka.ink', qx + qs/2, 530);
     g.textAlign = 'left';
   } else {
     g.save();
     g.textAlign = 'center';
-    g.fillStyle = 'rgba(232,236,255,.65)'; g.font = '14px "Segoe UI", "PingFang SC", sans-serif';
+    g.fillStyle = hexToRgba(p.text, 0.65); g.font = '14px "Segoe UI", "PingFang SC", sans-serif';
     g.fillText('二维码生成失败', qx + qs/2, qy + qs/2);
     g.textAlign = 'left';
     g.restore();
   }
   // 左下角版权
-  g.fillStyle = 'rgba(255,255,255,.32)'; g.font = '14px "Segoe UI", "PingFang SC", sans-serif';
+  g.fillStyle = hexToRgba(p.text, 0.35); g.font = '14px "Segoe UI", "PingFang SC", sans-serif';
   g.fillText('Rhythm Forge ' + RF_VERSION + ' · 萌ICP备20265009号 · © 2026 樱岛芦花. All Rights Reserved.', 52, 586);
   // 右下角网址
-  g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '19px "Segoe UI", sans-serif';
+  g.fillStyle = hexToRgba(p.text, 0.52); g.font = '19px "Segoe UI", sans-serif';
   g.textAlign = 'right';
   g.fillText('https://music.roka.ink/', 1028, 578);
   g.textAlign = 'left';
   return c;
+}
+function generateShareCard(themeName){
+  const total = counts.perfect + counts.good + counts.miss;
+  const acc = total ? (counts.perfect + counts.good*0.6) / total * 100 : 100;
+  const rank = computeRank(acc, counts.miss);
+  const badge = computeRunBadge(false, quitEarly);
+  return drawScoreCard({
+    theme: themeName || shareTheme,
+    songTitle: fileName || '未命名曲目',
+    playerName,
+    diff: selectedDiff,
+    level: chartLevelInfo(chart || (charts && charts[selectedDiff]), selectedDiff),
+    score,
+    acc,
+    rank,
+    badge,
+    counts,
+    maxCombo,
+    bpm: (meta && meta.bpm) || 120,
+    laneCount,
+    viewMode,
+    playMode: playStyle,
+    chartOrigin,
+    demo: demoRun,
+    qrUrl: buildShareUrl(),
+    qrLabel: currentBuiltinIndex >= 0 ? '扫码挑战这首歌' : '扫码打开 music.roka.ink'
+  });
 }
 let shareDataUrl = '';
 function dataUrlToFile(dataUrl, name){
@@ -5726,18 +6050,34 @@ function dataUrlToFile(dataUrl, name){
   for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
   return new File([bytes], name, {type:mime});
 }
-function showShareOverlay(){
+function renderShareThemes(){
+  fillThemeBar($('shareThemes'), shareTheme, name=>{
+    shareTheme = name;
+    savePrefs();
+    renderShareThemes();
+    refreshShareCard();
+  });
+}
+function refreshShareCard(){
   try{
-    const c = generateShareCard();
+    const c = generateShareCard(shareTheme);
     shareDataUrl = c.toDataURL('image/png');
     $('shareImg').src = shareDataUrl;
-    $('shareNote').textContent = (demoRun ? '演示模式成绩，仅供演示参考。' : '') + (currentBuiltinIndex >= 0
-      ? '扫码打开 music.roka.ink，自动载入同款曲目与谱面 seed，挑战这张卡片的成绩。'
-      : '扫码直接打开 music.roka.ink；本地曲目不写入音频与挑战 token，跨设备请重新导入同一首音频。');
-    $('shareOverlay').style.display = 'flex';
+    return true;
   }catch(e){
     toast('生成分享卡片失败：'+e.message, true);
+    return false;
   }
+}
+function showShareOverlay(){
+  if(!shareThemeOptions().includes(shareTheme)) shareTheme = 'abyss';
+  renderShareThemes();
+  if(!refreshShareCard()) return;
+  $('shareNote').textContent = (demoRun ? '演示模式成绩，仅供演示参考。' : '') + (currentBuiltinIndex >= 0
+    ? '扫码打开 music.roka.ink，自动载入同款曲目与谱面 seed，挑战这张卡片的成绩。'
+    : '扫码直接打开 music.roka.ink；本地曲目不写入音频与挑战 token，跨设备请重新导入同一首音频。')
+    + ' 点击下方主题切换海报配色，不影响游戏界面主题。';
+  $('shareOverlay').style.display = 'flex';
 }
 function downloadShareDataUrl(){
   const a = document.createElement('a');
@@ -5761,6 +6101,184 @@ async function saveShareCard(){
   }catch(e){
     if(e && e.name === 'AbortError') return;
     downloadShareDataUrl();
+  }
+}
+
+/* ============================== 宣传测试 · 曲目海报工坊 ==============================
+   入口只在「开发者模式 + 宣传测试」同时开启时出现。
+   歌曲、难度、键数、视角、玩法是固定内容；分数 / ACC 用范围随机。 */
+function posterClamp(v, lo, hi, fallback){
+  const raw = String(v == null ? '' : v).trim();
+  if(!raw) return fallback;
+  const n = Number(raw);
+  if(!isFinite(n)) return fallback;
+  return Math.max(lo, Math.min(hi, n));
+}
+function posterReadRange(minId, maxId, lo, hi, fallbackMin, fallbackMax, decimals){
+  let a = posterClamp($(minId).value, lo, hi, fallbackMin);
+  let b = posterClamp($(maxId).value, lo, hi, fallbackMax);
+  if(a > b){ const t = a; a = b; b = t; }
+  const round = decimals ? (v=>Math.round(v * 10) / 10) : (v=>Math.round(v));
+  a = round(a); b = round(b);
+  $(minId).value = String(a);
+  $(maxId).value = String(b);
+  return [a, b];
+}
+function posterSlug(text){
+  return String(text || 'rhythm-forge').replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'rhythm-forge';
+}
+function renderPosterThemes(){
+  fillThemeBar($('psThemes'), posterTheme, name=>{
+    posterTheme = name;
+    renderPosterThemes();
+    if(posterData){ posterData.theme = name; drawPosterPreview(); }
+  }, 'ps-chip');
+}
+function syncPosterDiffOptions(){
+  if(!posterTrack) return;
+  const lane = parseInt($('psLanes').value, 10) === 6 ? 6 : 4;
+  const sets = posterTrack.chartSets || (posterTrack.charts ? {4:posterTrack.charts} : {});
+  const set = sets[lane] || sets[4] || {};
+  const diffs = ['easy','normal','hard'].filter(d=>set[d]);
+  if(!diffs.length) diffs.push('normal');
+  const sel = $('psDiff');
+  const prev = sel.value;
+  sel.innerHTML = diffs.map(d=>'<option value="'+d+'">'+({easy:'简单',normal:'普通',hard:'困难'}[d]||d)+'</option>').join('');
+  sel.value = diffs.includes(prev) ? prev : (diffs.includes(posterSong && posterSong.selectedDiff) ? posterSong.selectedDiff : diffs[0]);
+}
+function drawPosterPreview(){
+  if(!posterData) return;
+  try{
+    const c = drawScoreCard(posterData);
+    posterDataUrl = c.toDataURL('image/png');
+    $('psImg').src = posterDataUrl;
+    $('psPreviewBox').classList.remove('loading');
+  }catch(e){
+    $('psPreviewBox').classList.remove('loading');
+    $('psStatus').textContent = '海报生成失败：' + e.message;
+    toast('海报生成失败：' + e.message, true);
+  }
+}
+function rollPoster(){
+  if(!posterSong || !posterTrack) return;
+  const lane = parseInt($('psLanes').value, 10) === 6 ? 6 : 4;
+  const diff = $('psDiff').value || 'normal';
+  const sets = posterTrack.chartSets || (posterTrack.charts ? {4:posterTrack.charts} : {});
+  const chart = (sets[lane] && sets[lane][diff]) || (sets[4] && sets[4][diff]) || (sets[4] && sets[4].normal) || {notes:[]};
+  const level = chartLevelInfo(chart, diff);
+  const [scoreMin, scoreMax] = posterReadRange('psScoreMin','psScoreMax', 0, 9999999, 500000, 1200000);
+  const [accMin, accMax] = posterReadRange('psAccMin','psAccMax', 0, 100, 88, 99.5, 1);
+  $('psScoreRead').textContent = Math.round(scoreMin).toLocaleString('en-US') + ' – ' + Math.round(scoreMax).toLocaleString('en-US');
+  $('psAccRead').textContent = accMin.toFixed(1) + '% – ' + accMax.toFixed(1) + '%';
+  const score = Math.round((scoreMin + Math.random() * (scoreMax - scoreMin)) / 10) * 10;
+  const targetAcc = accMin + Math.random() * (accMax - accMin);
+  const total = Math.max(160, Math.min(1600, (chart.notes && chart.notes.length) || 600));
+  /* 先按目标 ACC 反推 miss/good，再微调，保证最终展示的 ACC 落在用户范围内 */
+  const deficit = total * (1 - targetAcc / 100);
+  let miss = Math.max(0, Math.round(deficit * 0.5));
+  let good = Math.max(0, Math.round((deficit - miss) / 0.4));
+  const packCounts = ()=>{
+    if(miss + good > total) good = Math.max(0, total - miss);
+    const rest = Math.max(0, total - miss - good);
+    const pp = Math.round(rest * (0.55 + Math.random() * 0.32));
+    const p = rest - pp;
+    return { perfectPlus:pp, perfect:p, good, miss, acc: total ? (pp + p + good*0.6) / total * 100 : 100 };
+  };
+  let pack = packCounts();
+  let guard = 0;
+  while(pack.acc > accMax && guard++ < 80){
+    if(miss + good < total) miss++;
+    else if(good > 0) good++;
+    else break;
+    pack = packCounts();
+  }
+  while(pack.acc < accMin && guard++ < 80){
+    if(miss > 0) miss--;
+    else if(good > 0) good--;
+    else break;
+    pack = packCounts();
+  }
+  const { perfectPlus, perfect } = pack;
+  const finalAcc = pack.acc;
+  const rank = computeRank(finalAcc, miss);
+  const badge = miss === 0 && finalAcc >= 99 ? 'AP+' : (miss === 0 && finalAcc >= 97 ? 'AP' : '');
+  posterData = {
+    theme: posterTheme,
+    songTitle: posterSong.title || '未命名曲目',
+    playerName,
+    diff,
+    level,
+    score: Math.max(0, score),
+    acc: finalAcc,
+    rank,
+    badge,
+    counts: { perfectPlus, perfect, good, miss },
+    maxCombo: Math.max(1, Math.min(total, Math.round(total * (0.58 + Math.random() * 0.4)))),
+    bpm: (posterTrack.meta && posterTrack.meta.bpm) || posterSong.bpm || 120,
+    laneCount: lane,
+    viewMode: $('psView').value === '3d' ? '3d' : '2d',
+    playMode: $('psMode').value === 'mirror' ? 'mirror' : 'normal',
+    chartOrigin: 'auto',
+    demo: false,
+    qrUrl: 'https://music.roka.ink/',
+    qrLabel: '扫码打开 music.roka.ink'
+  };
+  drawPosterPreview();
+}
+function renderPosterThemeAndRoll(){
+  if(posterData) posterData.theme = posterTheme;
+  rollPoster();
+}
+async function openSongPoster(songId){
+  if(!promoTest || !devMode){ toast('请先在开发者模式中开启宣传测试', true); return; }
+  const rec = librarySongs.find(s=>s.id === songId);
+  if(!rec){ toast('曲库中找不到这首歌', true); return; }
+  posterSong = rec; posterTrack = null; posterData = null; posterDataUrl = '';
+  posterTheme = shareThemeOptions().includes(shareTheme) ? shareTheme : 'abyss';
+  $('psSub').textContent = (rec.artist ? rec.artist + ' · ' : '') + (rec.title || '未命名') + ' / 固定内容来自曲库';
+  $('psStatus').textContent = '正在载入曲目…';
+  $('psImg').removeAttribute('src');
+  $('psPreviewBox').classList.add('loading');
+  $('posterOverlay').classList.add('show');
+  renderPosterThemes();
+  try{
+    const track = await libraryTrack(rec.id);
+    if(!track || (!track.chartSets && !track.charts)) throw new Error('谱面数据缺失');
+    posterTrack = track;
+    const sets = track.chartSets || {4:track.charts};
+    const lanes = Object.keys(sets).map(Number).filter(n=>n===4||n===6);
+    const laneSel = $('psLanes');
+    laneSel.innerHTML = (lanes.length ? lanes : [4]).sort().map(n=>'<option value="'+n+'">'+n+' 键</option>').join('');
+    laneSel.value = String(lanes.includes(laneCount) ? laneCount : (lanes[0] || 4));
+    syncPosterDiffOptions();
+    rollPoster();
+  }catch(e){
+    $('psPreviewBox').classList.remove('loading');
+    $('psStatus').textContent = '载入失败：' + e.message;
+    toast('载入曲目失败：' + e.message, true);
+  }
+}
+function closeSongPoster(){
+  $('posterOverlay').classList.remove('show');
+  posterDataUrl = '';
+}
+async function savePosterCard(){
+  if(!posterDataUrl){ toast('海报还没生成好', true); return; }
+  const name = 'rhythm-forge-' + posterSlug(posterSong && posterSong.title) + '-poster.png';
+  try{
+    const file = dataUrlToFile(posterDataUrl, name);
+    if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:'Rhythm Forge 曲目海报'});
+      toast('已保存');
+    } else {
+      const a = document.createElement('a');
+      a.href = posterDataUrl; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('已保存');
+    }
+  }catch(e){
+    if(e && e.name === 'AbortError') return;
+    toast('保存失败：' + e.message, true);
   }
 }
 
@@ -8516,6 +9034,7 @@ function openLibSheet(rec){
     '<h3>' + escapeHtml(rec.title || '未命名') + '</h3>' +
     '<div class="sh-sub">' + escapeHtml(rec.artist || '本地导入') + ' · ' + (isLocal ? '本地曲目' : '流媒体') + ' · 游玩 ' + (rec.plays || 0) + ' 次</div>' +
     '<button class="ghost sh-act" data-sh="play">▶ 直接游玩</button>' +
+    (promoTest && devMode ? '<button class="ghost sh-act" data-sh="poster">🎨 制作海报</button>' : '') +
     (devMode ? '<button class="ghost sh-act" data-sh="share">🔑 分享' + (isLocal ? '谱面' : '这首') + '</button>' : '') +
     '<button class="ghost sh-act" data-sh="pick">☑ 多选</button>' +
     '<button class="ghost sh-act danger" data-sh="del">🗑 从曲库删除</button>' +
@@ -8702,6 +9221,23 @@ function sendFeedback(){
 function bindV413(){
   const on = (id, ev, fn)=>{ const el = $(id); if(el) el.addEventListener(ev, fn); };
   on('devToggle', 'click', toggleDevMode);
+  on('promoToggle', 'click', togglePromoTest);
+  on('promoPwOk', 'click', submitPromoPassword);
+  on('promoPwCancel', 'click', closePromoPassword);
+  on('promoPwInput', 'keydown', ev=>{
+    if(ev.key === 'Enter'){ ev.preventDefault(); submitPromoPassword(); }
+    else if(ev.key === 'Escape'){ ev.preventDefault(); closePromoPassword(); }
+  });
+  on('promoPwOverlay', 'click', ev=>{ if(ev.target === $('promoPwOverlay')) closePromoPassword(); });
+  on('psClose', 'click', closeSongPoster);
+  on('psRoll', 'click', rollPoster);
+  on('psSave', 'click', savePosterCard);
+  on('psDiff', 'change', rollPoster);
+  on('psLanes', 'change', ()=>{ syncPosterDiffOptions(); rollPoster(); });
+  on('psView', 'change', ()=>{ if(posterData){ posterData.viewMode = $('psView').value === '3d' ? '3d' : '2d'; drawPosterPreview(); } });
+  on('psMode', 'change', ()=>{ if(posterData){ posterData.playMode = $('psMode').value === 'mirror' ? 'mirror' : 'normal'; drawPosterPreview(); } });
+  ['psScoreMin','psScoreMax','psAccMin','psAccMax'].forEach(id=> on(id, 'change', rollPoster));
+  on('posterOverlay', 'click', ev=>{ if(ev.target === $('posterOverlay')) closeSongPoster(); });
   on('btnDemoToggle', 'click', ()=>{ setDemoMode(!demoMode); syncDemoToggle(); });
   on('lyricToggle', 'change', ()=>{
     gameHasLyrics = $('lyricToggle').checked;
@@ -8747,6 +9283,7 @@ function bindV413(){
       closeSheet();
       if(!rec) return;
       if(act === 'play') loadLibrarySong(rec.id);
+      else if(act === 'poster') openSongPoster(rec.id);
       else if(act === 'share') shareLibrarySong(rec);
       else if(act === 'pick'){ libSelectMode = true; libSelection.clear(); libSelection.add(rec.id); renderLibrarySongs(); }
       else if(act === 'del') libDeleteOne(rec.id);
@@ -8861,11 +9398,16 @@ function applyDevMode(){
   });
   if($('homeDevRow')) $('homeDevRow').style.display = devMode ? 'grid' : 'none';
   if($('themeEditorRow')) $('themeEditorRow').style.display = devMode ? 'flex' : 'none';
+  if($('hapticSetting')) $('hapticSetting').style.display = devMode ? '' : 'none';
+  if($('accSetting')) $('accSetting').style.display = devMode ? '' : 'none';
   if($('lyricToggleRow')) $('lyricToggleRow').style.display = (devMode && screenActive() === 'ready') ? 'flex' : 'none';
   if($('devToggle')){
     $('devToggle').classList.toggle('on', devMode);
     $('devToggle').setAttribute('aria-pressed', devMode ? 'true' : 'false');
   }
+  if(!devMode && $('posterOverlay') && $('posterOverlay').classList.contains('show')) closeSongPoster();
+  syncShowAcc();
+  syncPromoUI();
   renderBestInfo();
   syncKeyUI();
 }
