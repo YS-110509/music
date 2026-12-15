@@ -503,6 +503,14 @@
   html:is([data-theme="aurora"],[data-theme="galaxy"]) #hud-combo .num{text-shadow:0 0 18px var(--glow);}
   #themeHint b{color:var(--accent);}
 
+  /* 首页：标题钉在天空区、按钮沉到底部，中间整段留给 3D 车站全景 */
+  html[data-theme="sakura"] #screen-import{justify-content:flex-start;}
+  html[data-theme="sakura"] .home-inner{min-height:100%; margin:0; justify-content:flex-start;}
+  html[data-theme="sakura"] .home-inner .hero-badge{margin-top:clamp(4px,1.6vh,18px); margin-bottom:6px;}
+  html[data-theme="sakura"] .home-actions{margin-top:auto; margin-bottom:10px;}
+  html[data-theme="sakura"] .home-inner .app-version{margin-top:10px;}
+  html[data-theme="sakura"] #screen-import h1{filter:drop-shadow(0 2px 0 rgba(255,255,255,.9)) drop-shadow(0 8px 18px rgba(120,80,60,.28));}
+
   /* ============================== 桜ノ原駅（白天樱花车站 · 高耗能高精度） ============================== */
   :root[data-theme="sakura"]{
     --bg:#f4e9d8; --panel:#fffaf0; --panel2:#fbf1e0; --line:rgba(190,120,90,.24);
@@ -532,11 +540,11 @@
   html[data-theme="sakura"] button:hover{background:#fffdf8; border-color:var(--accent);}
   html[data-theme="sakura"] button.primary{background:linear-gradient(135deg,#e0527c,#ef9a4a); color:#fff; border:none;
     box-shadow:0 10px 24px rgba(224,82,124,.30);}
-  html[data-theme="sakura"] button.ghost{background:rgba(255,252,246,.78);}
-  html[data-theme="sakura"] .home-btn{border-color:rgba(190,120,90,.34); background:linear-gradient(160deg,rgba(255,252,246,.80),rgba(253,238,226,.74));
-    box-shadow:0 6px 18px rgba(120,80,50,.14); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);}
-  html[data-theme="sakura"] .home-btn-main{border-color:rgba(217,69,111,.48); background:linear-gradient(150deg,rgba(255,253,248,.84),rgba(255,236,240,.76));
-    box-shadow:0 12px 30px rgba(217,69,111,.20); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);}
+  html[data-theme="sakura"] button.ghost{background:rgba(255,252,246,.66); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);}
+  html[data-theme="sakura"] .home-btn{border-color:rgba(190,120,90,.34); background:linear-gradient(160deg,rgba(255,252,246,.64),rgba(253,238,226,.56));
+    box-shadow:0 6px 18px rgba(120,80,50,.14); backdrop-filter:blur(9px) saturate(1.05); -webkit-backdrop-filter:blur(9px) saturate(1.05);}
+  html[data-theme="sakura"] .home-btn-main{border-color:rgba(217,69,111,.48); background:linear-gradient(150deg,rgba(255,253,248,.70),rgba(255,236,240,.60));
+    box-shadow:0 12px 30px rgba(217,69,111,.20); backdrop-filter:blur(9px) saturate(1.05); -webkit-backdrop-filter:blur(9px) saturate(1.05);}
   html[data-theme="sakura"] .home-btn:hover{border-color:var(--accent); box-shadow:0 10px 26px rgba(217,69,111,.2);}
   html[data-theme="sakura"] .home-btn small{color:var(--dim);}
   html[data-theme="sakura"] .song-card,html[data-theme="sakura"] .settings-card,html[data-theme="sakura"] .ready-card,
@@ -1928,17 +1936,17 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.19</span>
+        <span class="setting-val" id="aboutVersion">v0.4.20</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-15</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.19</div>
+        <div class="au-head">本版本更新 · v0.4.20</div>
         <ul>
-          <li>新增高耗能高精度主题 <b>「桜ノ原駅」</b>：白昼樱花车站全景——青绿瓦站房、暖木廊柱、红白遮阳篷、贩卖机、道砟铁轨、樱花树与电线杆，清晰轮廓线 + 赛璐璐阴影 + 落樱粒子</li>
-          <li>首页限定：两节奶油青绿电车 44 秒一班缓缓进站，云朵漂移、飞鸟与前景樱枝摇曳</li>
-          <li>游戏内：站房与铁轨铺底、樱花色音符（描边更清晰）、玫瑰/琥珀色判定与连击配色、浅色 HUD 描边、暖色阳光柔光</li>
-          <li>设置页视觉主题新增 <b>🌸 桜ノ原駅</b>（特色组，高耗能高精度，低性能设备请慎选），战绩分享卡新增「樱站」配色</li>
+          <li>「桜ノ原駅」主题重制为 <b>等距 3D 微缩模型</b>：真正的 isometric 立体投影——青瓦站房（人字屋顶 + 天窗 + 入口门廊 / 时钟 /「★ 桜ノ原駅」站名牌）、暖木咖啡小店与红白遮阳篷、贩卖机、圆形樱花树冠、道砟枕木钢轨、架空电线与电线杆、街道车流与白色栅栏全部带立体面与顶光/侧面灰阶</li>
+          <li>柔和投影阴影落在站台、广场与轨道上；整体像一座漂浮在浅蓝天空里的车站模型（带底板与浮空投影）</li>
+          <li>首页：双节奶油青绿电车 44 秒一班从左驶过铁轨，云朵、飞鸟、落樱同步飘动；游戏内：电车停靠在右侧，车站全景铺底</li>
+          <li>高耗能高精度：静态部分双子层离屏缓存（前/后层以电车间隔），逐帧只重绘云、电车、花瓣、飞鸟与阳光柔光</li>
         </ul>
       </div>
     </div>
@@ -2240,7 +2248,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 /* ============================== 版本 ============================== */
 /* 版本号规则：每轮对话把最右一位 +1（v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 → v0.4.13 → v0.4.14 → v0.4.15 → v0.4.16 → v0.4.17 → v0.4.18 …），
    不要动中间位。改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.19';
+const RF_VERSION = 'v0.4.20';
 const RF_BUILD   = '2026-12-15';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -2612,7 +2620,7 @@ function applyTheme(name){
       : uiTheme === 'galaxy'
       ? '银河漩涡：紫蓝星云与螺旋星系，粒子与星点最浓，<b>低性能设备请慎选</b>。'
       : uiTheme === 'sakura'
-      ? '桜ノ原駅：白天樱花车站，暖木站房与冷色铁轨，轮廓线 + 赛璐璐阴影，<b>高耗能高精度主题</b>，低性能设备请慎选。'
+      ? '桜ノ原駅：等距 3D 樱花车站微缩模型（立体站房/樱花树/电车/铁轨，顶光 + 投影阴影），<b>高耗能高精度主题</b>，低性能设备请慎选。'
       : '深海鲸歌：默认主题，冷色海水与鲸歌光斑，性能最轻。';
   }
   starryDirty = true;
@@ -5520,1085 +5528,945 @@ function paintGalaxy(g, W, H, t){
   g.restore(); g.globalAlpha = 1;
 }
 /* =====================================================================
-   桜ノ原駅 —— 高耗能高精度主题（白天樱花车站，二次元日常场景）
-   轮廓线 + 赛璐璐双色阴影；暖色木质站房 vs 冷色铁轨；静态层缓存 + 少量动态
+   桜ノ原駅 —— 等距 3D 立体樱花车站（高耗能高精度主题）
+   真正的 isometric 投影：建筑 / 樱花树 / 电车 / 铁轨 / 电线杆全部是三维坐标
+   投影绘制，顶光面亮、侧面分层灰阶 + 地面投影阴影，像一座漂浮在浅蓝天空里的
+   微缩模型。静态部分两张离屏缓存（后层 / 前层），逐帧只画云、电车、花瓣、飞鸟。
    ===================================================================== */
-var sakuraLayer = null, sakuraFront = null, sakuraDirty = true, sakuraW = 0, sakuraH = 0;
-var sakuraK = 1, sakuraOX = 0, sakuraOY = 0;
-var sakuraPetals = [], sakuraBirds = [], sakuraBranches = [], sakuraLastT = 0, sakuraPetalW = 0, sakuraPetalH = 0;
+var sakuraLayer = null, sakuraBack = null, sakuraFront = null, sakuraDirty = true;
+var sakuraW = 0, sakuraH = 0, sakuraK = 1, sakuraOX = 0, sakuraOY = 0;
+var sakuraPetals = [], sakuraBirds = [], sakuraLastT = 0, sakuraPetalW = 0, sakuraPetalH = 0;
 
-var SK = {
-  ink:'#2c3d43', inkSoft:'rgba(44,61,67,.5)',
-  roof:'#3d6d74', roofHi:'#5b9194', roofLo:'#2f565d', roofInk:'#22404a',
-  wall:'#f7efdc', wallSh:'#e6d6b6',
-  wood:'#c07a44', woodHi:'#dd9757', woodLo:'#8d5630', woodInk:'#5f3a25',
-  cream:'#fff7e2', concrete:'#efe6d0', concreteSh:'#d7cbb2',
-  railHi:'#f2f7f9', rail:'#c9d3d9', railLo:'#3c4852',
-  ballast:'#b9b3a7', sleeper:'#8d6043',
-  grass:'#c6d49b', grassLo:'#aebd84',
-  sakuraInk:'#d47b93',
-  red:'#d8453c', redHi:'#ee6a5f', teal:'#2f8f92', tealLo:'#226e72',
-  warm:'#ffe9c4', lamp:'#fff7dc'
+var SKI = { uw: 25, uh: 12.6, uy: 22, ox: 640, oy: 402 };
+var SKC = {
+  ink: 'rgba(40,58,66,.62)', inkSoft: 'rgba(40,58,66,.34)',
+  grass: '#cfe1ad', grassLo: '#b9cf95',
+  road: '#8d959d', roadLo: '#7d858d',
+  pave: '#f0e7d3', paveLo: '#e0d4bc',
+  baseA: '#f5ecd8', baseB: '#e3d6ba', baseTrim: '#bd8d5c', baseTrimB: '#a87a4c',
+  roof: '#3d6e75', roofHi: '#54898c', roofLo: '#2d575e',
+  wall: '#f7f0de', wallLo: '#e6dcc4',
+  wood: '#c4854c', woodHi: '#dda061', woodLo: '#9a6135', woodInk: '#6a4024',
+  glass: '#2f5b66', glassHi: 'rgba(190,226,236,.62)',
+  sakDk: '#d7809a', sakMd: '#f2a8be', sakHi: '#ffd3de', sakWt: '#fff1f5',
+  rail: '#9ba4ac', railHi: '#e6ecef', sleeper: '#8b5d40', ballast: '#b9b2a5',
+  red: '#d84a45', redHi: '#ef6b61', teal: '#2f8f92', tealLo: '#216c70', tealHi: '#5cb5b5',
+  cream: '#f7f1e2', creamLo: '#e8dfc8', shade: 'rgba(38,66,80,'
 };
 
-function skRound(g, x, y, w, h, r){
-  r = Math.min(r, w/2, h/2);
+/* ---------- 投影 & 基础绘制 ---------- */
+function skP(x, y, z){
+  return [ SKI.ox + (x - z)*SKI.uw, SKI.oy + (x + z)*SKI.uh - y*SKI.uy ];
+}
+function skPoly(g, pts, fill, stroke, lw){
   g.beginPath();
-  g.moveTo(x+r, y);
-  g.arcTo(x+w, y, x+w, y+h, r);
-  g.arcTo(x+w, y+h, x, y+h, r);
-  g.arcTo(x, y+h, x, y, r);
-  g.arcTo(x, y, x+w, y, r);
+  for(let i=0;i<pts.length;i++){
+    const p = skP(pts[i][0], pts[i][1], pts[i][2]);
+    if(i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
+  }
   g.closePath();
+  if(fill){ g.fillStyle = fill; g.fill(); }
+  if(stroke){ g.strokeStyle = stroke; g.lineWidth = lw || 1.1; g.lineJoin = 'round'; g.stroke(); }
 }
-
-/* 樱花团：外轮廓剪影 + 中团 + 亮团 + 暗团 + 细小花点 */
-function skBlossom(g, cx, cy, R, rnd){
-  if(typeof rnd !== 'function') rnd = Math.random;
-  g.fillStyle = '#d47b93';
-  g.beginPath(); g.arc(cx, cy, R*1.05, 0, 6.2832); g.fill();
-  for(let i=0;i<7;i++){
-    const a = i/7*6.2832 + rnd()*0.5;
-    const rr = R*(0.34 + rnd()*0.16);
-    g.fillStyle = ['#f6a4bb','#fbb3c6','#f195ae'][i%3];
-    g.beginPath(); g.arc(cx + Math.cos(a)*R*0.56, cy + Math.sin(a)*R*0.52, rr, 0, 6.2832); g.fill();
-  }
-  g.fillStyle = '#fcc4d3';
-  g.beginPath(); g.arc(cx, cy, R*0.74, 0, 6.2832); g.fill();
-  for(let i=0;i<6;i++){
-    const a = -2.7 + rnd()*2.1, rr = R*(0.15 + rnd()*0.16);
-    g.fillStyle = i%2 ? '#fff3f7' : '#ffe1ea';
-    g.beginPath(); g.arc(cx + Math.cos(a)*R*0.38, cy + Math.sin(a)*R*0.38, rr, 0, 6.2832); g.fill();
-  }
-  for(let i=0;i<4;i++){
-    const a = 0.4 + rnd()*1.8, rr = R*(0.13 + rnd()*0.1);
-    g.fillStyle = 'rgba(219,113,141,.62)';
-    g.beginPath(); g.arc(cx + Math.cos(a)*R*0.5, cy + Math.sin(a)*R*0.46, rr, 0, 6.2832); g.fill();
-  }
-  for(let i=0;i<6;i++){
-    const a = rnd()*6.2832, rr = R*(0.08 + rnd()*0.12);
-    g.fillStyle = 'rgba(255,255,255,.85)';
-    g.beginPath(); g.arc(cx + Math.cos(a)*R*0.66, cy + Math.sin(a)*R*0.52, Math.max(1, rr*0.42), 0, 6.2832); g.fill();
-  }
+var _skShadeMemo = {};
+function skShade(hex, f){
+  const key = hex + '|' + f.toFixed(2);
+  if(_skShadeMemo[key]) return _skShadeMemo[key];
+  let h = hex.replace('#','');
+  if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  const r = Math.max(0, Math.min(255, Math.round(parseInt(h.slice(0,2),16)*f)));
+  const g2 = Math.max(0, Math.min(255, Math.round(parseInt(h.slice(2,4),16)*f)));
+  const b2 = Math.max(0, Math.min(255, Math.round(parseInt(h.slice(4,6),16)*f)));
+  const out = 'rgb(' + r + ',' + g2 + ',' + b2 + ')';
+  _skShadeMemo[key] = out;
+  return out;
 }
-
-/* 樱花树：树干 + 主枝 + 团状树冠 */
-function skTree(g, x, baseY, topY, R, rnd, bare){
-  const cy = topY + R*0.5;
-  if(!bare){
-    const tw = Math.max(7, R*0.12);
-    g.strokeStyle = '#6b4a38'; g.lineCap = 'round'; g.lineWidth = tw;
-    g.beginPath(); g.moveTo(x, baseY); g.quadraticCurveTo(x + R*0.06, (baseY+cy)/2, x - R*0.04, cy - R*0.1); g.stroke();
-    g.strokeStyle = 'rgba(255,235,210,.22)'; g.lineWidth = tw*0.32;
-    g.beginPath(); g.moveTo(x - tw*0.24, baseY); g.quadraticCurveTo(x - tw*0.2 + R*0.06, (baseY+cy)/2, x - R*0.07, cy - R*0.1); g.stroke();
-    g.strokeStyle = '#6b4a38'; g.lineWidth = tw*0.55;
-    g.beginPath(); g.moveTo(x, cy + R*0.35); g.quadraticCurveTo(x + R*0.45, cy + R*0.1, x + R*0.62, cy - R*0.32); g.stroke();
-    g.beginPath(); g.moveTo(x, cy + R*0.4); g.quadraticCurveTo(x - R*0.42, cy + R*0.12, x - R*0.58, cy - R*0.28); g.stroke();
-  }
-  const blobs = [[x, cy, R]];
-  for(let i=0;i<6;i++){
-    const a = i/6*6.2832;
-    blobs.push([x + Math.cos(a)*R*0.58, cy + Math.sin(a)*R*0.46, R*0.56]);
-  }
-  for(const b of blobs){ g.fillStyle = '#d47b93'; g.beginPath(); g.arc(b[0], b[1]+b[2]*0.06, b[2]*1.06, 0, 6.2832); g.fill(); }
-  for(const b of blobs){ skBlossom(g, b[0], b[1], b[2]*0.94, rnd); }
+/* 长方体：x0..x1 × z0..z1 × y0..y1；可见面 = 正面(+z) / 右侧(+x) / 顶面 */
+function skBox(g, x0, x1, z0, z1, y0, y1, col, opt){
+  opt = opt || {};
+  const st = opt.noStroke ? null : (opt.stroke || SKC.ink);
+  const lw = opt.lw || 1.05;
+  skPoly(g, [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], opt.front || skShade(col, 0.97), st, lw);
+  skPoly(g, [[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]], opt.right || skShade(col, 0.80), st, lw);
+  skPoly(g, [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], opt.top || skShade(col, 1.16), st, lw);
 }
-
-/* 远处山丘与小镇剪影 */
-function skHills(g, rnd){
-  g.fillStyle = '#c2ded6';
-  g.beginPath(); g.moveTo(0, 478);
-  g.bezierCurveTo(200, 432, 360, 458, 540, 440);
-  g.bezierCurveTo(760, 420, 980, 458, 1280, 428);
-  g.lineTo(1280, 640); g.lineTo(0, 640); g.closePath(); g.fill();
-  const far = g.createLinearGradient(0, 430, 0, 560);
-  far.addColorStop(0, 'rgba(214,235,228,.9)'); far.addColorStop(1, 'rgba(214,235,228,0)');
-  g.fillStyle = far;
-  g.beginPath(); g.moveTo(0, 500);
-  g.bezierCurveTo(260, 462, 520, 486, 760, 468);
-  g.bezierCurveTo(980, 452, 1120, 478, 1280, 462);
-  g.lineTo(1280, 640); g.lineTo(0, 640); g.closePath(); g.fill();
-  /* 小镇屋顶剪影 */
-  g.fillStyle = 'rgba(150,178,186,.7)';
-  for(let i=0;i<26;i++){
-    const x = 30 + i*48 + (rnd()-0.5)*16, y = 498 - rnd()*16;
-    const w = 14 + rnd()*16, h = 6 + rnd()*8;
-    g.fillRect(x, y, w, h);
-    g.beginPath(); g.moveTo(x-2, y); g.lineTo(x+w/2, y-5-rnd()*4); g.lineTo(x+w+2, y); g.closePath(); g.fill();
-  }
-}
-
-/* 电线杆 + 横担 + 绝缘子 */
-function skPole(g, x, baseY, topY, w, rnd){
-  const grd = g.createLinearGradient(x-w/2, 0, x+w/2, 0);
-  grd.addColorStop(0, '#566470'); grd.addColorStop(.5, '#6c7a86'); grd.addColorStop(1, '#46525c');
-  g.strokeStyle = grd; g.lineWidth = w; g.lineCap = 'butt';
-  g.beginPath(); g.moveTo(x, baseY); g.lineTo(x, topY); g.stroke();
-  g.strokeStyle = 'rgba(20,30,36,.7)'; g.lineWidth = 1.4;
-  g.beginPath(); g.moveTo(x - w/2, baseY); g.lineTo(x - w/2, topY); g.moveTo(x + w/2, baseY); g.lineTo(x + w/2, topY); g.stroke();
-  const arms = [[topY + 22, 116],[topY + 52, 92],[topY + 82, 70]];
-  for(const [ay, aw] of arms){
-    g.strokeStyle = '#4e5c67'; g.lineWidth = 6;
-    g.beginPath(); g.moveTo(x - aw/2, ay); g.lineTo(x + aw/2, ay); g.stroke();
-    g.strokeStyle = 'rgba(20,30,36,.6)'; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(x - aw/2, ay-3); g.lineTo(x + aw/2, ay-3); g.stroke();
-    for(const s of [-1, -0.34, 0.34, 1]){
-      const ix = x + s*aw*0.5;
-      g.fillStyle = '#eef2f3';
-      skRound(g, ix-2.6, ay-11, 5.2, 9, 2); g.fill();
-      g.strokeStyle = 'rgba(60,80,90,.55)'; g.lineWidth = 1; g.stroke();
+/* 沿 x 方向屋脊的人字屋顶（正面 +z 坡可见 + 右侧山墙） */
+function skGableX(g, x0, x1, z0, z1, yE, yR, col, opt){
+  opt = opt || {};
+  const zm = (z0 + z1)/2;
+  const st = opt.stroke || SKC.ink;
+  // 右端山墙（x = x1）
+  skPoly(g, [[x1,yE,z1],[x1,yE,z0],[x1,yR,zm]], opt.gable || skShade(col, 0.72), st, 1.1);
+  // 正面斜坡（+z）
+  const slope = opt.slope || skShade(col, 1.02);
+  skPoly(g, [[x0,yE,z1],[x1,yE,z1],[x1,yR,zm],[x0,yR,zm]], slope, st, 1.2);
+  // 瓦线
+  if(opt.seams){
+    g.strokeStyle = opt.seamCol || 'rgba(20,44,50,.28)';
+    g.lineWidth = 1;
+    for(let x = x0 + 0.42; x < x1 - 0.1; x += 0.5){
+      const a = skP(x, yE, z1), b = skP(x, yR, zm);
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
     }
   }
-  /* 小变压器 */
-  g.fillStyle = '#7b8891'; skRound(g, x + w*0.5 + 2, topY + 100, 20, 30, 5); g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.4; g.stroke();
-  g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x + w*0.5 + 6, topY + 104, 4, 20);
+  // 檐口封板
+  skPoly(g, [[x0,yE,z1],[x1,yE,z1],[x1,yE-0.16,z1],[x0,yE-0.16,z1]], opt.eave || skShade(col, 0.68), st, 1.0);
+  // 屋脊压顶
+  skPoly(g, [[x0,yR,zm-0.16],[x1,yR,zm-0.16],[x1,yR-0.10,zm+0.16],[x0,yR-0.10,zm+0.16]], opt.ridge || skShade(col, 0.86), st, 1.0);
+}
+/* 沿 z 方向屋脊的人字屋顶（正面山墙朝向镜头，如站房入口） */
+function skGableZ(g, xc, halfW, z0, z1, yE, yR, col, opt){
+  opt = opt || {};
+  const st = opt.stroke || SKC.ink;
+  const x0 = xc - halfW, x1 = xc + halfW;
+  // +x 方向斜坡
+  skPoly(g, [[x1,yE,z0],[x1,yE,z1],[xc,yR,z1],[xc,yR,z0]], opt.slope || skShade(col, 0.84), st, 1.2);
+  // 正面山墙三角（z = z1）
+  skPoly(g, [[x0,yE,z1],[x1,yE,z1],[xc,yR,z1]], opt.gable || skShade(col, 1.02), st, 1.2);
+  // 檐口封板
+  skPoly(g, [[x0,yE,z1],[x1,yE,z1],[x1,yE-0.14,z1],[x0,yE-0.14,z1]], opt.eave || skShade(col, 0.68), st, 1.0);
+  // 斜脊压顶
+  skPoly(g, [[xc-0.12,yR,z1],[xc+0.12,yR,z1],[xc+0.12,yR+0.06,z0],[xc-0.12,yR+0.06,z0]], opt.ridge || skShade(col, 0.86), st, 1.0);
+}
+/* 地面投影：椭圆 */
+function skShadow(g, cx, cz, rx, rz, alpha){
+  g.beginPath();
+  const N = 16;
+  for(let i=0;i<N;i++){
+    const a = i/N*6.2832;
+    const p = skP(cx + Math.cos(a)*rx, 0.012, cz + Math.sin(a)*rz);
+    if(i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
+  }
+  g.closePath();
+  g.fillStyle = SKC.shade + alpha + ')';
+  g.fill();
+}
+/* 平铺四边面（地面材质） */
+function skFlat(g, x0, x1, z0, z1, y, col, stroke, lw){
+  skPoly(g, [[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]], col, stroke, lw);
 }
 
-/* 电线：二次贝塞尔下垂 */
-function skWire(g, x1, y1, x2, y2, sag, col, w){
-  g.strokeStyle = col; g.lineWidth = w || 1.3; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(x1, y1);
-  g.quadraticCurveTo((x1+x2)/2, (y1+y2)/2 + sag, x2, y2);
+/* ---------- 天空 & 基底 ---------- */
+function skSky(g, W, H){
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0, '#a6d9f2');
+  gr.addColorStop(0.40, '#cde9f8');
+  gr.addColorStop(0.76, '#edf7fb');
+  gr.addColorStop(1, '#fbf6ea');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  /* 太阳柔光 */
+  const sx = W*0.16, sy = H*0.16;
+  const sg = g.createRadialGradient(sx, sy, 4, sx, sy, Math.max(W, H)*0.44);
+  sg.addColorStop(0, 'rgba(255,251,224,.96)');
+  sg.addColorStop(0.10, 'rgba(255,246,206,.55)');
+  sg.addColorStop(0.38, 'rgba(255,246,214,.16)');
+  sg.addColorStop(1, 'rgba(255,246,214,0)');
+  g.fillStyle = sg; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(255,255,255,.92)';
+  g.beginPath(); g.arc(sx, sy, Math.max(20, W*0.032), 0, 6.2832); g.fill();
+  /* 淡淡的空气颗粒 */
+  const rnd = skSeeded(7331);
+  g.fillStyle = 'rgba(255,255,255,.28)';
+  for(let i=0;i<46;i++){
+    const x = rnd()*W, y = rnd()*H*0.7, r = 1 + rnd()*2.4;
+    g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+  }
+}
+function skShadowUnderPlinth(g){
+  const p = skP(0, -1.5, 0);
+  g.save();
+  g.translate(p[0], p[1]); g.scale(1, 0.34);
+  const gr = g.createRadialGradient(0, 0, 10, 0, 0, 520);
+  gr.addColorStop(0, 'rgba(48,90,120,.30)');
+  gr.addColorStop(0.5, 'rgba(48,90,120,.13)');
+  gr.addColorStop(1, 'rgba(48,90,120,0)');
+  g.fillStyle = gr;
+  g.beginPath(); g.arc(0, 0, 520, 0, 6.2832); g.fill();
+  g.restore();
+}
+/* 底座（漂浮的等距模型底板） */
+function skPlinth(g){
+  const X0 = -15, X1 = 15, Z0 = -8.5, Z1 = 8.5, YB = -0.85;
+  skPoly(g, [[X0,0,Z1],[X1,0,Z1],[X1,YB,Z1],[X0,YB,Z1]], SKC.baseA, SKC.ink, 1.3);
+  skPoly(g, [[X1,0,Z0],[X1,0,Z1],[X1,YB,Z1],[X1,YB,Z0]], SKC.baseB, SKC.ink, 1.3);
+  skPoly(g, [[X0,YB,Z1],[X1,YB,Z1],[X1,YB-0.18,Z1],[X0,YB-0.18,Z1]], SKC.baseTrim, SKC.ink, 1.0);
+  skPoly(g, [[X1,YB,Z0],[X1,YB,Z1],[X1,YB-0.18,Z1],[X1,YB-0.18,Z0]], SKC.baseTrimB, SKC.ink, 1.0);
+  /* 顶面草地 + 细边 */
+  skPoly(g, [[X0,0,Z0],[X1,0,Z0],[X1,0,Z1],[X0,0,Z1]], SKC.grass, SKC.ink, 1.2);
+  /* 顶面高光边 */
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.6;
+  const a = skP(X0, 0, Z0), b = skP(X1, 0, Z0);
+  g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+}
+
+/* ---------- 樱花球 & 树 ---------- */
+function skBlossomBall(g, cx, cy, cz, r, rnd){
+  const p = skP(cx, cy, cz);
+  const rad = Math.max(4, r * SKI.uy * 1.02);
+  /* 暗底 */
+  g.fillStyle = SKC.sakDk;
+  g.beginPath(); g.arc(p[0] + rad*0.10, p[1] + rad*0.12, rad*1.03, 0, 6.2832); g.fill();
+  /* 主团 */
+  const gr = g.createRadialGradient(p[0] - rad*0.35, p[1] - rad*0.4, rad*0.1, p[0], p[1], rad*1.05);
+  gr.addColorStop(0, SKC.sakHi);
+  gr.addColorStop(0.55, SKC.sakMd);
+  gr.addColorStop(1, SKC.sakDk);
+  g.fillStyle = gr;
+  g.beginPath(); g.arc(p[0], p[1], rad, 0, 6.2832); g.fill();
+  /* 小团块 */
+  for(let i=0;i<5;i++){
+    const a = rnd()*6.2832, rr = rad*(0.22 + rnd()*0.2);
+    g.fillStyle = i % 2 ? 'rgba(255,240,245,.9)' : 'rgba(247,178,198,.85)';
+    g.beginPath(); g.arc(p[0] + Math.cos(a)*rad*0.52, p[1] + Math.sin(a)*rad*0.44, rr, 0, 6.2832); g.fill();
+  }
+  /* 暗点 */
+  for(let i=0;i<3;i++){
+    const a = 0.5 + rnd()*2.2, rr = rad*(0.10 + rnd()*0.1);
+    g.fillStyle = 'rgba(214,118,146,.6)';
+    g.beginPath(); g.arc(p[0] + Math.cos(a)*rad*0.56, p[1] + Math.sin(a)*rad*0.5, rr, 0, 6.2832); g.fill();
+  }
+  /* 高光点 */
+  for(let i=0;i<4;i++){
+    const a = -2.6 + rnd()*2.0, rr = rad*(0.07 + rnd()*0.07);
+    g.fillStyle = 'rgba(255,255,255,.9)';
+    g.beginPath(); g.arc(p[0] + Math.cos(a)*rad*0.42, p[1] + Math.sin(a)*rad*0.36, Math.max(0.8, rr), 0, 6.2832); g.fill();
+  }
+  g.strokeStyle = 'rgba(176,96,120,.30)'; g.lineWidth = 1;
+  g.beginPath(); g.arc(p[0], p[1], rad, 0.2, 2.2); g.stroke();
+}
+function skGreenBall(g, cx, cy, cz, r, rnd){
+  const p = skP(cx, cy, cz);
+  const rad = Math.max(3.5, r * SKI.uy);
+  g.fillStyle = 'rgba(52,84,52,.24)';
+  g.beginPath(); g.arc(p[0] + rad*0.12, p[1] + rad*0.14, rad, 0, 6.2832); g.fill();
+  const gr = g.createRadialGradient(p[0] - rad*0.3, p[1] - rad*0.35, rad*0.1, p[0], p[1], rad*1.05);
+  gr.addColorStop(0, '#9cc47a');
+  gr.addColorStop(0.6, '#6e9b58');
+  gr.addColorStop(1, '#4d7746');
+  g.fillStyle = gr;
+  g.beginPath(); g.arc(p[0], p[1], rad, 0, 6.2832); g.fill();
+  for(let i=0;i<4;i++){
+    const a = rnd()*6.2832;
+    g.fillStyle = 'rgba(190,222,140,.55)';
+    g.beginPath(); g.arc(p[0] + Math.cos(a)*rad*0.45, p[1] + Math.sin(a)*rad*0.4, rad*0.16, 0, 6.2832); g.fill();
+  }
+}
+function skTree3D(g, x, z, s, seed){
+  const rnd = skSeeded(seed || 97);
+  /* 投影 */
+  skShadow(g, x + 0.95*s, z + 0.5*s, 1.5*s, 0.95*s, 0.17);
+  /* 树干（两段渐细） */
+  skBox(g, x - 0.26*s, x + 0.26*s, z - 0.24*s, z + 0.24*s, 0, 1.25*s, '#7d5642', {stroke: 'rgba(40,58,66,.45)', lw: 0.9});
+  skBox(g, x - 0.17*s, x + 0.17*s, z - 0.16*s, z + 0.16*s, 1.25*s, 2.15*s, '#87604a', {stroke: 'rgba(40,58,66,.4)', lw: 0.8});
+  /* 主枝 */
+  g.strokeStyle = '#7d5642'; g.lineCap = 'round'; g.lineWidth = Math.max(2, 3.2*s);
+  const p0 = skP(x, 1.7*s, z);
+  for(const [dx, dy, dz] of [[-0.9, 0.6, 0.2], [0.95, 0.5, -0.15], [0.15, 0.7, 0.75]]){
+    const p1 = skP(x + dx*s, 1.7*s + dy*s, z + dz*s);
+    g.beginPath(); g.moveTo(p0[0], p0[1]);
+    g.quadraticCurveTo((p0[0]+p1[0])/2 + 5*s, (p0[1]+p1[1])/2 - 6*s, p1[0], p1[1]);
+    g.stroke();
+  }
+  /* 花团（按深度排序） */
+  const blobs = [
+    [x, 3.05*s, z, 0.95],
+    [x - 0.88*s, 2.42*s, z + 0.1, 0.70],
+    [x + 0.92*s, 2.45*s, z - 0.12, 0.72],
+    [x - 0.18*s, 2.36*s, z + 0.86, 0.72],
+    [x + 0.14*s, 2.52*s, z - 0.82, 0.62],
+    [x + 0.50*s, 3.56*s, z + 0.18, 0.62],
+    [x - 0.48*s, 3.50*s, z - 0.18, 0.58],
+    [x + 0.05*s, 3.25*s, z + 0.7*s, 0.5]
+  ];
+  blobs.sort((a, b) => (a[0]+a[2]) - (b[0]+b[2]));
+  for(const b of blobs) skBlossomBall(g, b[0], b[1], b[2], b[3]*s, rnd);
+}
+
+/* ---------- 地面材质（远 -> 近） ---------- */
+function skBackGround(g){
+  const rnd = skSeeded(4242);
+  /* 球道碎石 */
+  skFlat(g, -14.6, 14.6, -8.05, -5.35, 0.004, SKC.ballast);
+  g.fillStyle = 'rgba(120,112,98,.35)';
+  for(let i=0;i<160;i++){
+    const x = -14.4 + rnd()*28.8, z = -8.0 + rnd()*2.58;
+    const p = skP(x, 0.006, z);
+    g.beginPath(); g.ellipse(p[0], p[1], 2.2 + rnd()*2.6, 0.9 + rnd()*1.0, 0, 0, 6.2832); g.fill();
+  }
+  g.fillStyle = 'rgba(255,250,238,.30)';
+  for(let i=0;i<70;i++){
+    const x = -14.4 + rnd()*28.8, z = -8.0 + rnd()*2.5;
+    const p = skP(x, 0.008, z);
+    g.beginPath(); g.ellipse(p[0], p[1], 1.8 + rnd()*2.0, 0.8, 0, 0, 6.2832); g.fill();
+  }
+  /* 枕木 */
+  for(let x = -14.4; x <= 14.4; x += 0.62){
+    skBox(g, x - 0.14, x + 0.14, -7.86, -5.62, 0.0, 0.07, SKC.sleeper, {stroke: 'rgba(40,58,66,.35)', lw: 0.7, top: '#9c6d4c', right: '#6c4a33', front: '#86593d'});
+  }
+  /* 两根钢轨 */
+  for(const zr of [-7.35, -6.05]){
+    skBox(g, -14.9, 14.9, zr - 0.07, zr + 0.07, 0.07, 0.20, SKC.rail, {stroke: 'rgba(40,58,66,.5)', lw: 0.8, top: SKC.railHi, right: '#6e787f', front: '#8b959d'});
+    skPoly(g, [[-14.9, 0.205, zr + 0.02], [14.9, 0.205, zr + 0.02], [14.9, 0.205, zr + 0.07], [-14.9, 0.205, zr + 0.07]], 'rgba(255,255,255,.75)', null);
+  }
+}
+
+/* ---------- 电车 ---------- */
+function skTrain3D(g, xc, zc){
+  /* 整体按底盘中心放大一点，让电车在画面里更有存在感 */
+  const _c = skP(xc, 0, zc);
+  g.save(); g.translate(_c[0], _c[1]); g.scale(1.10, 1.10); g.translate(-_c[0], -_c[1]);
+  const carLen = 5.0, gap = 0.24, carW = 1.30;
+  const xA = xc - carLen - gap/2, xB = xc + gap/2;
+  for(let c = 0; c < 2; c++){
+    const x0 = c ? xB : xA, xL = x0 + carLen;
+    const z0 = zc - carW/2, z1 = zc + carW/2;
+    const zw = z1 + 0.012;
+    /* 投影 */
+    skShadow(g, x0 + carLen/2 + 0.32, zc + 0.22, carLen*0.52, carW*0.64, 0.22);
+    /* 底架 */
+    skBox(g, x0 + 0.08, xL - 0.08, z0 + 0.06, z1 - 0.06, 0.26, 0.52, '#3b474f', {top: '#4d5a62'});
+    /* 车身 */
+    skBox(g, x0, xL, z0, z1, 0.46, 2.26, '#f5efdf', {top: '#fbf6e9', front: '#f3ecda', right: '#d9d1bd'});
+    /* 车顶（弧顶人字） */
+    skGableX(g, x0 + 0.05, xL - 0.05, z0 + 0.05, z1 - 0.05, 2.26, 2.50, '#e4dfd0', {slope: '#eeeadc', gable: '#c9c3b2', eave: '#c2bcab', ridge: '#f3efe2', stroke: 'rgba(40,58,66,.45)'});
+    /* 空调箱 */
+    skBox(g, x0 + 0.95, x0 + 1.85, zc - 0.30, zc + 0.30, 2.48, 2.66, '#cfcabc', {noStroke: true, top: '#e2ddd0'});
+    skBox(g, x0 + 2.95, x0 + 3.85, zc - 0.30, zc + 0.30, 2.48, 2.66, '#cfcabc', {noStroke: true, top: '#e2ddd0'});
+    /* 受电弓（第 2 节） */
+    if(c === 1){
+      g.strokeStyle = '#39464f'; g.lineWidth = 2.2;
+      const a = skP(x0 + 1.1, 2.5, zc), b = skP(x0 + 1.55, 3.05, zc), d = skP(x0 + 2.1, 2.55, zc);
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(d[0], d[1]); g.stroke();
+      const e = skP(x0 + 0.95, 3.12, zc - 0.45), f = skP(x0 + 2.3, 3.12, zc + 0.45);
+      g.lineWidth = 2.8; g.beginPath(); g.moveTo(e[0], e[1]); g.lineTo(f[0], f[1]); g.stroke();
+    }
+    /* 青绿腰线 */
+    skPoly(g, [[x0 + 0.02, 0.84, zw], [xL - 0.02, 0.84, zw], [xL - 0.02, 1.12, zw], [x0 + 0.02, 1.12, zw]], '#2f8f92', null);
+    skPoly(g, [[x0 + 0.02, 0.84, zw], [xL - 0.02, 0.84, zw], [xL - 0.02, 0.92, zw], [x0 + 0.02, 0.92, zw]], '#55adad', null);
+    skPoly(g, [[x0 + 0.02, 1.03, zw], [xL - 0.02, 1.03, zw], [xL - 0.02, 1.07, zw], [x0 + 0.02, 1.07, zw]], '#236f73', null);
+    /* 窗带底框 + 5 扇窗 */
+    skPoly(g, [[x0 + 0.10, 1.34, zw], [xL - 0.10, 1.34, zw], [xL - 0.10, 1.94, zw], [x0 + 0.10, 1.94, zw]], '#2b5761', SKC.ink, 0.9);
+    const n = 5, gapW = 0.14, wEach = (carLen - 0.24 - (n - 1)*gapW)/n;
+    for(let i = 0; i < n; i++){
+      const wx0 = x0 + 0.12 + i*(wEach + gapW);
+      skPoly(g, [[wx0, 1.40, zw], [wx0 + wEach, 1.40, zw], [wx0 + wEach, 1.88, zw], [wx0, 1.88, zw]], '#3b5f6c', null);
+      skPoly(g, [[wx0 + wEach*0.62, 1.88, zw], [wx0 + wEach*0.92, 1.88, zw], [wx0 + wEach*0.45, 1.40, zw], [wx0 + wEach*0.15, 1.40, zw]], 'rgba(196,230,240,.42)', null);
+      skPoly(g, [[wx0 + 0.04, 1.86, zw], [wx0 + 0.20, 1.86, zw], [wx0 + 0.30, 1.40, zw], [wx0 + 0.14, 1.40, zw]], 'rgba(255,255,255,.30)', null);
+    }
+    /* 车门（两端） */
+    for(const dx of [x0 + 0.22, xL - 0.86]){
+      skPoly(g, [[dx, 0.56, zw], [dx + 0.64, 0.56, zw], [dx + 0.64, 1.94, zw], [dx, 1.94, zw]], '#eae4d2', SKC.ink, 0.9);
+      skPoly(g, [[dx + 0.09, 1.40, zw], [dx + 0.55, 1.40, zw], [dx + 0.55, 1.84, zw], [dx + 0.09, 1.84, zw]], '#3a5c68', null);
+      skPoly(g, [[dx + 0.30, 1.86, zw], [dx + 0.34, 1.86, zw], [dx + 0.34, 1.38, zw], [dx + 0.30, 1.38, zw]], '#9aa4aa', null);
+    }
+    /* 车头端面（+x 可见端） */
+    const zx = xL + 0.01;
+    skPoly(g, [[zx, 1.34, z0 + 0.22], [zx, 1.34, z1 - 0.22], [zx, 1.84, z1 - 0.22], [zx, 1.84, z0 + 0.22]], '#35565f', SKC.ink, 0.9);
+    /* 车灯 */
+    const hl = skP(xL + 0.02, 0.78, z0 + 0.34);
+    g.fillStyle = '#fff0b4'; g.beginPath(); g.arc(hl[0], hl[1], 4.2, 0, 6.2832); g.fill();
+    g.strokeStyle = SKC.ink; g.lineWidth = 1; g.stroke();
+    const tl = skP(xL + 0.02, 0.78, z1 - 0.2);
+    g.fillStyle = '#d8453c'; g.beginPath(); g.arc(tl[0], tl[1], 3.2, 0, 6.2832); g.fill();
+    /* 车轮（+z 可见面） */
+    for(const wx of [x0 + 0.92, xL - 0.92]){
+      const p = skP(wx, 0.34, zw);
+      g.fillStyle = '#2f393f'; g.beginPath(); g.arc(p[0], p[1], 9.5, 0, 6.2832); g.fill();
+      g.fillStyle = '#9aa6ad'; g.beginPath(); g.arc(p[0], p[1], 3.2, 0, 6.2832); g.fill();
+    }
+  }
+  g.restore();
+}
+
+/* ---------- 站台 ---------- */
+function skPlatform(g){
+  const X0 = -12.6, X1 = 12.6, Z0 = -5.32, Z1 = -3.4, Y = 0.24;
+  /* 楼体投影落在站台/广场 */
+  skFlat(g, 0.2, 6.4, -3.4, -0.8, 0.02, 'rgba(46,72,86,.16)');
+  skFlat(g, 6.4, 9.6, -3.2, 0.2, 0.02, 'rgba(46,72,86,.13)');
+  skBox(g, X0, X1, Z0, Z1, 0, Y, '#efe5cc', {top: '#f4ebd6', front: '#e3d7bb', right: '#d4c6a6'});
+  /* 地砖缝 */
+  g.strokeStyle = 'rgba(150,120,86,.28)'; g.lineWidth = 1;
+  for(let x = X0 + 1.0; x < X1; x += 1.0){
+    const a = skP(x, Y + 0.004, Z0 + 0.08), b = skP(x, Y + 0.004, Z1 - 0.08);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  for(let z = Z0 + 0.5; z < Z1; z += 0.55){
+    const a = skP(X0 + 0.1, Y + 0.004, z), b = skP(X1 - 0.1, Y + 0.004, z);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  /* 盲道（黄色） */
+  skFlat(g, X0 + 0.3, X1 - 0.3, -3.96, -3.74, Y + 0.006, '#e6c050');
+  g.fillStyle = 'rgba(160,120,30,.35)';
+  for(let x = X0 + 0.5; x < X1 - 0.3; x += 0.34){
+    const p = skP(x, Y + 0.01, -3.85);
+    g.beginPath(); g.ellipse(p[0], p[1], 2.0, 0.9, 0, 0, 6.2832); g.fill();
+  }
+  /* 站台边缘白线 */
+  skFlat(g, X0 + 0.1, X1 - 0.1, Z0 + 0.12, Z0 + 0.26, Y + 0.006, 'rgba(255,255,255,.85)');
+}
+/* 长椅 */
+function skBench(g, x, z, y0){
+  y0 = y0 || 0;
+  skShadow(g, x + 0.25, z + 0.14, 0.68, 0.3, 0.16);
+  skBox(g, x - 0.55, x + 0.55, z - 0.18, z + 0.18, y0 + 0.30, y0 + 0.40, '#b9773f', {top: '#cf8f52', right: '#8e5a2f', front: '#a76b39', stroke: 'rgba(60,40,24,.55)'});
+  skBox(g, x - 0.55, x + 0.55, z + 0.12, z + 0.2, y0 + 0.42, y0 + 0.86, '#a76b39', {top: '#c0864c', right: '#7f5129', front: '#98613a', stroke: 'rgba(60,40,24,.55)'});
+  skBox(g, x - 0.48, x - 0.36, z - 0.16, z + 0.16, y0, y0 + 0.30, '#6a6f73', {noStroke: true});
+  skBox(g, x + 0.36, x + 0.48, z - 0.16, z + 0.16, y0, y0 + 0.30, '#6a6f73', {noStroke: true});
+}
+/* 花箱 */
+function skPlanter(g, x, z, y0, w, col){
+  y0 = y0 || 0; w = w || 0.86;
+  const rnd = skSeeded(Math.round(x*57 + z*31) + 11);
+  skShadow(g, x + 0.14, z + 0.1, w*0.5, 0.26, 0.16);
+  skBox(g, x - w/2, x + w/2, z - 0.22, z + 0.22, y0, y0 + 0.28, '#b7763f', {top: '#7f9a5c', right: '#8e5a2f', front: '#a76b39', stroke: 'rgba(60,40,24,.5)'});
+  for(let i = 0; i < 9; i++){
+    const px = x - w*0.4 + rnd()*w*0.8, pz = z - 0.14 + rnd()*0.28;
+    const p = skP(px, y0 + 0.34 + rnd()*0.12, pz);
+    g.fillStyle = ['#ffe1ea', '#ff8fa8', '#fff3c4', '#f6a6c0'][i % 4];
+    g.beginPath(); g.arc(p[0], p[1], 2.0 + rnd()*1.6, 0, 6.2832); g.fill();
+    g.fillStyle = 'rgba(90,130,70,.75)';
+    g.beginPath(); g.arc(p[0] + 2, p[1] + 1.5, 1.5, 0, 6.2832); g.fill();
+  }
+}
+/* 路灯 */
+function skLamp3D(g, x, z, y0, h){
+  y0 = y0 || 0; h = h || 2.5;
+  skShadow(g, x + 0.2, z + 0.12, 0.3, 0.18, 0.16);
+  skBox(g, x - 0.055, x + 0.055, z - 0.055, z + 0.055, y0, y0 + h, '#7f8a90', {stroke: 'rgba(40,58,66,.5)', lw: 0.7});
+  skBox(g, x - 0.14, x + 0.14, z - 0.14, z + 0.14, y0 + h, y0 + h + 0.10, '#6f7a80', {noStroke: true});
+  const p = skP(x, y0 + h - 0.10, z);
+  const gl = g.createRadialGradient(p[0], p[1], 1, p[0], p[1], 16);
+  gl.addColorStop(0, 'rgba(255,244,196,.95)'); gl.addColorStop(0.45, 'rgba(255,238,170,.4)'); gl.addColorStop(1, 'rgba(255,238,170,0)');
+  g.fillStyle = gl; g.beginPath(); g.arc(p[0], p[1], 16, 0, 6.2832); g.fill();
+  g.fillStyle = '#fff6cc'; g.beginPath(); g.arc(p[0], p[1], 3.4, 0, 6.2832); g.fill();
+}
+/* 贩卖机 */
+function skVending(g, x, z, y0, col, side){
+  y0 = y0 || 0;
+  skShadow(g, x + 0.16, z + 0.12, 0.4, 0.24, 0.18);
+  skBox(g, x - 0.3, x + 0.3, z - 0.24, z + 0.24, y0, y0 + 1.32, col, {top: skShade(col, 1.12), front: skShade(col, 1.0), right: skShade(col, 0.78)});
+  const zf = z + 0.245;
+  skPoly(g, [[x - 0.22, y0 + 0.42, zf], [x + 0.22, y0 + 0.42, zf], [x + 0.22, y0 + 1.18, zf], [x - 0.22, y0 + 1.18, zf]], '#f8f5ec', SKC.ink, 0.7);
+  for(let r = 0; r < 3; r++){
+    skPoly(g, [[x - 0.18, y0 + 0.52 + r*0.2, zf + 0.006], [x + 0.18, y0 + 0.52 + r*0.2, zf + 0.006], [x + 0.18, y0 + 0.63 + r*0.2, zf + 0.006], [x - 0.18, y0 + 0.63 + r*0.2, zf + 0.006]], r % 2 ? '#f6b8c4' : '#bfe4ef', null);
+  }
+  skPoly(g, [[x - 0.24, y0 + 0.16, zf], [x + 0.24, y0 + 0.16, zf], [x + 0.24, y0 + 0.32, zf], [x - 0.24, y0 + 0.32, zf]], '#2c3a40', null);
+  skPoly(g, [[x - 0.24, y0 + 1.2, zf], [x + 0.24, y0 + 1.2, zf], [x + 0.24, y0 + 1.28, zf], [x - 0.24, y0 + 1.28, zf]], side || '#fff', null);
+}
+/* 电线杆 + 电线 */
+function skPole3D(g, x, z, y0, h, arms){
+  y0 = y0 || 0; h = h || 5.2;
+  skBox(g, x - 0.085, x + 0.085, z - 0.085, z + 0.085, y0, y0 + h, '#c3bdb1', {stroke: 'rgba(40,58,66,.42)', lw: 0.7, top: '#dcd6c9', right: '#9d978c', front: '#b3ada2'});
+  /* 横担 */
+  for(const yy of (arms || [y0 + h - 0.35])){
+    skBox(g, x - 0.06, x + 0.06, z - 1.0, z + 1.0, yy, yy + 0.1, '#b7b1a5', {noStroke: true, top: '#cfc9bc'});
+    for(const dz of [-0.86, -0.44, 0.44, 0.86]){
+      const p = skP(x, yy + 0.2, z + dz);
+      g.fillStyle = '#5f6a70'; g.fillRect(p[0] - 2, p[1] - 4, 4, 6);
+    }
+  }
+}
+function skWire(g, x0, x1, z, y, sag, alpha){
+  g.beginPath();
+  for(let i = 0; i <= 14; i++){
+    const t = i/14;
+    const px = x0 + (x1 - x0)*t;
+    const py = y - sag*4*t*(1 - t);
+    const p = skP(px, py, z);
+    if(i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
+  }
+  g.strokeStyle = 'rgba(52,70,78,' + (alpha || 0.55) + ')';
+  g.lineWidth = 1.25;
   g.stroke();
 }
 
-/* 长椅 / 花箱 / 路灯 */
-function skBench(g, x, y, w){
-  g.save();
-  g.fillStyle = 'rgba(60,70,70,.18)';
-  g.beginPath(); g.ellipse(x + w/2, y + 26, w*0.5, 5, 0, 0, 6.2832); g.fill();
-  g.strokeStyle = SK.woodInk; g.lineWidth = 2;
-  g.fillStyle = '#e7b26a'; skRound(g, x, y, w, 8, 3); g.fill(); g.stroke();
-  g.fillStyle = '#c98b55'; skRound(g, x+4, y+10, w-8, 8, 3); g.fill(); g.stroke();
-  g.fillStyle = '#b0703c'; skRound(g, x, y+18, w, 8, 3); g.fill(); g.stroke();
-  g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x+4, y+2, w-8, 2);
-  g.fillStyle = '#5e5a55'; g.fillRect(x+6, y, 5, 34); g.fillRect(x+w-11, y, 5, 34);
-  g.strokeStyle = SK.ink; g.lineWidth = 1.6; g.strokeRect(x+6, y, 5, 34); g.strokeRect(x+w-11, y, 5, 34);
-  g.restore();
-}
-function skPlanter(g, x, y, w, rnd){
-  g.save();
-  g.fillStyle = 'rgba(60,70,70,.16)';
-  g.beginPath(); g.ellipse(x + w/2, y + 36, w*0.52, 6, 0, 0, 6.2832); g.fill();
-  /* 木箱 */
-  g.fillStyle = '#b97a45'; skRound(g, x, y+16, w, 20, 3); g.fill();
-  g.strokeStyle = SK.woodInk; g.lineWidth = 1.8; g.stroke();
-  g.fillStyle = 'rgba(255,230,190,.4)'; g.fillRect(x+4, y+19, w-8, 3);
-  g.strokeStyle = 'rgba(95,58,37,.5)'; g.lineWidth = 1;
-  for(let i=1;i<4;i++){ g.beginPath(); g.moveTo(x + w*i/4, y+18); g.lineTo(x + w*i/4, y+34); g.stroke(); }
-  /* 叶子 */
-  g.fillStyle = '#4f8a4a';
-  for(let i=0;i<9;i++){
-    const bx = x + 6 + rnd()*(w-12), by = y + 14 - rnd()*10;
-    g.beginPath(); g.ellipse(bx, by, 8, 5, rnd()*3, 0, 6.2832); g.fill();
-  }
-  g.fillStyle = '#6fae5a';
-  for(let i=0;i<7;i++){
-    const bx = x + 8 + rnd()*(w-16), by = y + 12 - rnd()*12;
-    g.beginPath(); g.ellipse(bx, by, 5, 3.4, rnd()*3, 0, 6.2832); g.fill();
-  }
-  /* 花 */
-  const cols = ['#ffffff','#ffe08a','#ff9db6','#ffd34d','#ffb3c8'];
-  for(let i=0;i<14;i++){
-    const fx = x + 6 + rnd()*(w-12), fy = y + 10 - rnd()*12;
-    g.fillStyle = cols[i%cols.length];
-    g.beginPath(); g.arc(fx, fy, 2.6 + rnd()*1.6, 0, 6.2832); g.fill();
-    g.fillStyle = 'rgba(255,255,255,.6)';
-    g.beginPath(); g.arc(fx-0.8, fy-0.8, 1.1, 0, 6.2832); g.fill();
-  }
-  g.restore();
-}
-function skLamp(g, x, baseY, h){
-  g.save();
-  g.strokeStyle = '#3d5a4e'; g.lineWidth = 6; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(x, baseY); g.lineTo(x, baseY - h); g.stroke();
-  g.strokeStyle = '#54786a'; g.lineWidth = 2;
-  g.beginPath(); g.moveTo(x-1.4, baseY); g.lineTo(x-1.4, baseY - h); g.stroke();
-  g.strokeStyle = '#3d5a4e'; g.lineWidth = 5;
-  g.beginPath(); g.moveTo(x, baseY - h); g.quadraticCurveTo(x + 4, baseY - h - 14, x + 22, baseY - h - 12); g.stroke();
-  g.fillStyle = '#3d5a4e'; skRound(g, x + 14, baseY - h - 20, 22, 8, 4); g.fill();
-  g.fillStyle = SK.lamp; g.beginPath(); g.arc(x + 25, baseY - h - 4, 11, 0, 6.2832); g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.8; g.stroke();
-  g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(x + 22, baseY - h - 8, 4, 0, 6.2832); g.fill();
-  /* 底座 */
-  g.fillStyle = '#4c5b58'; skRound(g, x-8, baseY-6, 16, 10, 3); g.fill();
-  g.restore();
-}
-
-/* 自动贩卖机 */
-function skVending(g, x, y, w, h, kind){
-  g.save();
-  g.fillStyle = 'rgba(60,70,70,.18)';
-  g.beginPath(); g.ellipse(x + w/2, y + h + 2, w*0.55, 5, 0, 0, 6.2832); g.fill();
-  const body = kind === 'red' ? '#d8453c' : '#e8eef0';
-  const dark = kind === 'red' ? '#a8342e' : '#b8c4c9';
-  g.fillStyle = body; skRound(g, x, y, w, h, 5); g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.8; g.stroke();
-  /* 右侧暗面 */
-  g.fillStyle = dark; skRound(g, x + w*0.72, y + 3, w*0.26, h - 6, 3); g.fill();
-  /* 商品窗 */
-  g.fillStyle = kind === 'red' ? '#fff3e0' : '#f4fbff';
-  skRound(g, x + 4, y + 6, w*0.64, h*0.52, 3); g.fill();
-  g.strokeStyle = 'rgba(40,55,62,.5)'; g.lineWidth = 1; g.stroke();
-  const cols = ['#ff8a5c','#5cc0e8','#ffd166','#6fd08c','#f06a8a','#c79bff'];
-  for(let r=0;r<4;r++){
-    for(let c=0;c<4;c++){
-      g.fillStyle = cols[(r*4+c+ (kind==='red'?0:3)) % cols.length];
-      g.fillRect(x + 7 + c*(w*0.64-8)/4, y + 9 + r*(h*0.52-6)/4, 6, 8);
+/* ---------- 车站主体 ---------- */
+/* 自行车架：几辆简化的单车（车轮 + 车架 + 把手） */
+function skBikes(g, x0, z0, n){
+  for(let i = 0; i < n; i++){
+    const x = x0 + i*0.78, z = z0 + (i % 2) * 0.12;
+    skShadow(g, x + 0.2, z + 0.16, 0.46, 0.2, 0.16);
+    for(const dx of [-0.3, 0.3]){
+      const p = skP(x + dx, 0.34, z);
+      g.strokeStyle = '#39444a'; g.lineWidth = 1.5;
+      g.beginPath(); g.ellipse(p[0], p[1], 7.5, 5.4, 0, 0, 6.2832); g.stroke();
     }
+    const a = skP(x - 0.3, 0.34, z), b = skP(x + 0.3, 0.34, z), c = skP(x, 0.64, z), d = skP(x + 0.22, 0.74, z);
+    g.strokeStyle = ['#3d7f8a', '#c9553f', '#5b8f4a'][i % 3]; g.lineWidth = 1.7; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); g.lineTo(b[0], b[1]); g.stroke();
+    g.beginPath(); g.moveTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.stroke();
+    g.beginPath(); g.moveTo(d[0], d[1]); g.lineTo(d[0] + 4, d[1] - 3); g.stroke();
   }
-  /* 按钮区 */
-  g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x + 4, y + 6 + h*0.52 + 4, w*0.64, 3);
-  g.fillStyle = 'rgba(20,30,36,.45)';
-  for(let c=0;c<4;c++){ g.fillRect(x + 7 + c*(w*0.64-8)/4, y + 6 + h*0.52 + 10, 5, 3); }
-  /* 取物口 */
-  g.fillStyle = 'rgba(20,30,36,.6)'; skRound(g, x + 6, y + h - 22, w*0.6, 12, 3); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(x + 8, y + h - 20, w*0.56, 3);
-  g.restore();
 }
-
-/* 站房主体（设计空间：x 222..1058，底 592） */
-function sStation(g, rnd){
-  const B = 592, xL = 300, xR = 980;
-  const rL = 470, rR = 810, yRidge = 250, yEave = 400, eL = 222, eR = 1058;
-
+function skStation(g){
+  /* 整座站房放大 1.12：在等距画面里更接近参考图的体量 */
+  const _sc = skP(0.5, 0, -1.05);
+  g.save(); g.translate(_sc[0], _sc[1]); g.scale(1.12, 1.12); g.translate(-_sc[0], -_sc[1]);
+  /* ===== 主站房 ===== */
+  const X0 = -6.4, X1 = 4.0, Z0 = -3.36, Z1 = -0.95, H = 2.9;
+  /* 投影 */
+  skShadow(g, X0 + 6.6, Z1 + 0.5, 6.6, 1.5, 0.12);
+  /* 墙体 */
+  skBox(g, X0, X1, Z0, Z1, 0, H, SKC.wall, {top: SKC.wall, right: SKC.wallLo, front: SKC.wall, stroke: 'rgba(120,90,60,.45)', lw: 1.1});
+  /* 正面木构：柱、横梁、踢脚 */
+  const zf = Z1;
+  for(const px of [X0 + 0.08, -4.85, -3.44, -2.05, X1 - 0.1]){
+    skBox(g, px - 0.11, px + 0.11, zf - 0.02, zf + 0.12, 0, H, SKC.wood, {top: '#dda061', right: '#9a6135', front: '#c4854c', stroke: 'rgba(60,40,24,.45)', lw: 0.8});
+  }
+  skBox(g, X0 + 0.05, X1 - 0.05, zf - 0.02, zf + 0.1, 2.56, 2.74, SKC.wood, {top: '#dda061', right: '#9a6135', front: '#c4854c', stroke: 'rgba(60,40,24,.45)', lw: 0.8, noStroke: false});
+  skBox(g, X0 + 0.05, X1 - 0.05, zf - 0.02, zf + 0.1, 0, 0.22, '#e7dcc4', {noStroke: true, front: '#e7dcc4'});
+  /* 左墙大窗（两扇） */
+  for(const [wx0, wx1] of [[-6.05, -4.95], [-4.55, -3.55]]){
+    skPoly(g, [[wx0, 1.18, zf + 0.01], [wx1, 1.18, zf + 0.01], [wx1, 2.26, zf + 0.01], [wx0, 2.26, zf + 0.01]], SKC.glass, 'rgba(60,40,24,.55)', 0.9);
+    skPoly(g, [[wx0 + 0.06, 2.2, zf + 0.02], [wx0 + 0.34, 2.2, zf + 0.02], [wx0 + 0.12, 1.3, zf + 0.02], [wx0 - 0.06, 1.3, zf + 0.02]], 'rgba(206,234,242,.5)', null);
+    skPoly(g, [[wx0 + 0.42, 2.2, zf + 0.02], [wx0 + 0.56, 2.2, zf + 0.02], [wx0 + 0.34, 1.3, zf + 0.02], [wx0 + 0.2, 1.3, zf + 0.02]], 'rgba(255,255,255,.28)', null);
+    skPoly(g, [[wx0 - 0.06, 1.1, zf + 0.02], [wx1 + 0.06, 1.1, zf + 0.02], [wx1 + 0.06, 1.2, zf + 0.02], [wx0 - 0.06, 1.2, zf + 0.02]], '#f6f0e0', 'rgba(120,90,60,.4)', 0.7);
+  }
+  /* 时刻表 / 告示板 */
+  skPoly(g, [[-5.78, 0.42, zf + 0.02], [-4.35, 0.42, zf + 0.02], [-4.35, 1.02, zf + 0.02], [-5.78, 1.02, zf + 0.02]], '#2f524c', 'rgba(60,40,24,.5)', 0.8);
+  g.strokeStyle = 'rgba(240,236,220,.65)'; g.lineWidth = 1;
+  for(let i = 0; i < 4; i++){
+    const a = skP(-5.68, 0.92 - i*0.13, zf + 0.03), b = skP(-4.48, 0.92 - i*0.13, zf + 0.03);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  skPoly(g, [[-3.9, 0.36, zf + 0.02], [-3.25, 0.36, zf + 0.02], [-3.25, 0.98, zf + 0.02], [-3.9, 0.98, zf + 0.02]], '#faf4e2', 'rgba(60,40,24,.5)', 0.8);
   /* ===== 主屋顶 ===== */
-  const rg = g.createLinearGradient(0, yRidge, 0, yEave + 12);
-  rg.addColorStop(0, '#5b9194'); rg.addColorStop(.5, '#46787d'); rg.addColorStop(1, '#335c64');
-  g.beginPath();
-  g.moveTo(rL, yRidge); g.lineTo(rR, yRidge); g.lineTo(eR, yEave); g.lineTo(eR, yEave+14);
-  g.lineTo(rL - 4, yRidge+14); g.lineTo(eL, yEave+14); g.lineTo(eL, yEave);
-  g.lineTo(rL, yRidge);
-  g.closePath(); g.fillStyle = rg; g.fill();
-  /* 屋面立缝 */
-  g.save(); g.lineCap = 'round';
-  for(let i=0;i<=12;i++){
-    const t = i/12;
-    const xt = rL + (rR-rL)*t, xb = eL + (eR-eL)*t;
-    g.strokeStyle = 'rgba(24,50,58,.5)'; g.lineWidth = 1.3;
-    g.beginPath(); g.moveTo(xt, yRidge+8); g.lineTo(xb, yEave-2); g.stroke();
-    g.strokeStyle = 'rgba(160,215,212,.22)'; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(xt+2.2, yRidge+9); g.lineTo(xb+2.6, yEave-3); g.stroke();
+  skGableX(g, X0 - 0.5, X1 + 0.55, Z0 - 0.2, Z1 + 0.3, H, 4.32, SKC.roof, {seams: true, slope: '#3f7077', gable: '#2f5a61', eave: '#28515a', ridge: '#35666d', stroke: 'rgba(24,44,50,.62)'});
+  /* 屋顶两个天窗 / 通风口 */
+  for(const rx of [-3.4, 0.4]){
+    skBox(g, rx - 0.5, rx + 0.5, -2.4, -1.9, 3.86, 4.02, '#35646b', {noStroke: true, top: '#4b7d82', right: '#2b5259', front: '#3a6a71'});
   }
-  for(let i=1;i<4;i++){
-    const k = i/4, yy = yRidge + (yEave-yRidge)*k;
-    g.strokeStyle = 'rgba(24,50,58,.2)'; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(rL + (eL-rL)*k + 6, yy); g.lineTo(rR + (eR-rR)*k - 6, yy); g.stroke();
+  /* ===== 入口门廊（沿 z 屋脊） ===== */
+  const PX = 0.55, PHW = 1.42, PZ0 = -0.95, PZ1 = 0.32, PE = 2.42, PR = 3.62;
+  /* 门廊墙体 */
+  skBox(g, PX - PHW, PX + PHW, PZ0, PZ1, 0, PE, '#f8f1e2', {top: '#f8f1e2', right: '#e4dac4', front: '#f8f1e2', stroke: 'rgba(120,90,60,.5)', lw: 1.1});
+  /* 门廊正面：玻璃移门 + 暖光内景 */
+  const dz = PZ1 + 0.012;
+  skPoly(g, [[PX - 1.0, 0.2, dz], [PX + 1.0, 0.2, dz], [PX + 1.0, 2.2, dz], [PX - 1.0, 2.2, dz]], '#f2e3c6', 'rgba(60,40,24,.55)', 0.9);
+  skPoly(g, [[PX - 0.88, 0.34, dz + 0.01], [PX - 0.06, 0.34, dz + 0.01], [PX - 0.06, 2.06, dz + 0.01], [PX - 0.88, 2.06, dz + 0.01]], '#41707a', null);
+  skPoly(g, [[PX + 0.06, 0.34, dz + 0.01], [PX + 0.88, 0.34, dz + 0.01], [PX + 0.88, 2.06, dz + 0.01], [PX + 0.06, 2.06, dz + 0.01]], '#41707a', null);
+  skPoly(g, [[PX - 0.8, 2.0, dz + 0.02], [PX - 0.52, 2.0, dz + 0.02], [PX - 0.74, 1.1, dz + 0.02], [PX - 0.86, 1.1, dz + 0.02]], 'rgba(212,238,244,.45)', null);
+  skPoly(g, [[PX + 0.14, 2.0, dz + 0.02], [PX + 0.42, 2.0, dz + 0.02], [PX + 0.2, 1.1, dz + 0.02], [PX + 0.08, 1.1, dz + 0.02]], 'rgba(212,238,244,.42)', null);
+  /* 门里暖光 */
+  const wg = skP(PX, 1.2, dz);
+  const gl = g.createRadialGradient(wg[0], wg[1], 2, wg[0], wg[1], 46);
+  gl.addColorStop(0, 'rgba(255,238,190,.55)'); gl.addColorStop(0.5, 'rgba(255,232,170,.16)'); gl.addColorStop(1, 'rgba(255,232,170,0)');
+  g.fillStyle = gl; g.beginPath(); g.arc(wg[0], wg[1], 46, 0, 6.2832); g.fill();
+  /* 门廊柱 */
+  for(const px of [PX - PHW + 0.1, PX + PHW - 0.1]){
+    skBox(g, px - 0.1, px + 0.1, dz - 0.02, dz + 0.1, 0, PE, SKC.wood, {top: '#dda061', right: '#9a6135', front: '#c4854c', stroke: 'rgba(60,40,24,.45)', lw: 0.8});
   }
-  g.restore();
-  /* 屋面受光 */
-  const hl = g.createLinearGradient(rL, yRidge, eR, yEave);
-  hl.addColorStop(0, 'rgba(255,250,220,.20)'); hl.addColorStop(.42, 'rgba(255,250,220,.03)'); hl.addColorStop(1, 'rgba(0,0,0,0)');
-  g.beginPath(); g.moveTo(rL,yRidge); g.lineTo(rR,yRidge); g.lineTo(eR,yEave); g.lineTo(eL,yEave); g.closePath();
-  g.fillStyle = hl; g.fill();
-  /* 屋脊 */
-  skRound(g, rL-10, yRidge-12, (rR-rL)+20, 17, 5);
-  g.fillStyle = '#7fafab'; g.fill(); g.strokeStyle = SK.ink; g.lineWidth = 2; g.stroke();
-  g.fillStyle = 'rgba(255,255,255,.42)'; g.fillRect(rL-6, yRidge-9.5, (rR-rL)+12, 3);
-  g.fillStyle = '#5b8b8a'; g.beginPath(); g.arc(rL-9, yRidge-4, 5.5, 0, 6.2832); g.fill();
-  g.beginPath(); g.arc(rR+9, yRidge-4, 5.5, 0, 6.2832); g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.6; g.stroke();
-  /* 封檐板 */
-  g.fillStyle = '#f3e7cd'; g.fillRect(eL, yEave+14, eR-eL, 14);
-  g.strokeStyle = SK.ink; g.lineWidth = 2; g.strokeRect(eL, yEave+14, eR-eL, 14);
-  g.fillStyle = 'rgba(120,90,60,.24)'; g.fillRect(eL+1, yEave+22, eR-eL-2, 6);
-  /* 屋顶轮廓 */
-  g.beginPath(); g.moveTo(eL, yEave); g.lineTo(rL, yRidge); g.lineTo(rR, yRidge); g.lineTo(eR, yEave);
-  g.strokeStyle = SK.ink; g.lineWidth = 2.4; g.lineJoin = 'round'; g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1;
-  g.beginPath(); g.moveTo(eL+3, yEave-3); g.lineTo(rL+2, yRidge+8); g.stroke();
-
-  /* 落水管 */
-  g.strokeStyle = '#4c6266'; g.lineWidth = 6; g.lineCap = 'butt';
-  g.beginPath(); g.moveTo(eL+6, yEave+26); g.lineTo(eL+6, B-4); g.moveTo(eR-6, yEave+26); g.lineTo(eR-6, B-4); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.6;
-  g.beginPath(); g.moveTo(eL+4, yEave+28); g.lineTo(eL+4, B-8); g.moveTo(eR-8, yEave+28); g.lineTo(eR-8, B-8); g.stroke();
-
-  /* ===== 墙体 ===== */
-  g.fillStyle = '#f4ead2'; g.fillRect(xL-8, 414, (xR-xL)+16, B-414);
-  g.strokeStyle = SK.ink; g.lineWidth = 2.2; g.strokeRect(xL-8, 414, (xR-xL)+16, B-414);
-  /* 木板横纹 */
-  g.strokeStyle = 'rgba(160,130,90,.18)'; g.lineWidth = 1;
-  for(let yy = 430; yy < B; yy += 20){
-    g.beginPath(); g.moveTo(xL-4, yy); g.lineTo(xR+4, yy); g.stroke();
+  /* 门廊屋顶 */
+  skGableZ(g, PX, PHW + 0.28, PZ0 - 0.16, PZ1 + 0.24, PE, PR, SKC.roof, {slope: '#3a6a71', gable: '#f2ebd9', eave: '#2a525a', ridge: '#3d6d74', stroke: 'rgba(24,44,50,.6)'});
+  const gz = PZ1 + 0.252;
+  /* 山墙木筋 */
+  g.strokeStyle = 'rgba(150,105,62,.75)'; g.lineWidth = 2.2;
+  for(const dx of [-0.82, 0.82]){
+    const a = skP(PX + dx, PE - 0.02, gz), b = skP(PX + dx*0.35, PR - 0.35, gz);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
   }
-  /* 檐下阴影 */
-  const es = g.createLinearGradient(0, 414, 0, 470);
-  es.addColorStop(0, 'rgba(44,70,80,.34)'); es.addColorStop(1, 'rgba(44,70,80,0)');
-  g.fillStyle = es; g.fillRect(xL-8, 414, (xR-xL)+16, 56);
-
-  /* 木柱 */
-  for(const px of [300, 470, 640, 810, 980]){
-    g.fillStyle = SK.wood; g.fillRect(px-7, 414, 14, B-414);
-    g.fillStyle = SK.woodHi; g.fillRect(px-7, 414, 4, B-414);
-    g.fillStyle = SK.woodLo; g.fillRect(px+3, 414, 4, B-414);
-    g.strokeStyle = SK.woodInk; g.lineWidth = 1.6; g.strokeRect(px-7, 414, 14, B-414);
-  }
-  /* 横梁 */
-  g.fillStyle = '#8a5a36'; g.fillRect(xL-8, 414, (xR-xL)+16, 12);
-  g.strokeStyle = SK.woodInk; g.lineWidth = 1.6; g.strokeRect(xL-8, 414, (xR-xL)+16, 12);
-  g.fillStyle = '#a56a3d'; g.fillRect(xL-8, 508, (xR-xL)+16, 10);
-  g.strokeStyle = SK.woodInk; g.lineWidth = 1.4; g.strokeRect(xL-8, 508, (xR-xL)+16, 10);
-  /* 墙裙石基 */
-  g.fillStyle = '#d9cfb8'; g.fillRect(xL-8, B-14, (xR-xL)+16, 14);
-  g.strokeStyle = SK.ink; g.lineWidth = 1.8; g.strokeRect(xL-8, B-14, (xR-xL)+16, 14);
-  g.strokeStyle = 'rgba(90,80,60,.35)'; g.lineWidth = 1;
-  for(let xx = xL; xx < xR; xx += 40){ g.beginPath(); g.moveTo(xx, B-14); g.lineTo(xx, B); g.stroke(); }
-
-  /* ---- 左段：时刻表 + 窗 ---- */
-  /* 时刻表黑板 */
-  g.fillStyle = '#2f5f55'; skRound(g, 312, 438, 84, 58, 4); g.fill();
-  g.strokeStyle = '#8a5a36'; g.lineWidth = 3; g.stroke();
-  g.fillStyle = 'rgba(255,255,255,.75)';
-  for(let i=0;i<5;i++){ g.fillRect(320, 448 + i*10, 40 + (i%2)*10, 2); }
-  g.fillStyle = 'rgba(255,230,170,.85)'; g.fillRect(320, 488, 62, 2);
-  /* 左窗 */
-  g.fillStyle = '#bfe0ea'; g.fillRect(404, 444, 50, 80);
-  const lg1 = g.createLinearGradient(404, 444, 454, 524);
-  lg1.addColorStop(0, 'rgba(255,255,255,.55)'); lg1.addColorStop(.5, 'rgba(255,255,255,.08)'); lg1.addColorStop(1, 'rgba(255,255,255,.3)');
-  g.fillStyle = lg1; g.fillRect(404, 444, 50, 80);
-  g.strokeStyle = '#8a5a36'; g.lineWidth = 4; g.strokeRect(404, 444, 50, 80);
-  g.beginPath(); g.moveTo(429, 444); g.lineTo(429, 524); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2;
-  g.beginPath(); g.moveTo(410, 450); g.lineTo(424, 470); g.stroke();
-  g.strokeStyle = SK.woodInk; g.lineWidth = 1.4; g.strokeRect(401, 441, 56, 86);
-
-  /* ---- 右段：咖啡小店（遮阳篷 + 暖光橱窗） ---- */
-  /* 橱窗暖光 */
-  const winX = 832, winY = 456, winW = 128, winH = 104;
-  g.fillStyle = '#ffe6bb'; g.fillRect(winX, winY, winW, winH);
-  const wg = g.createLinearGradient(0, winY, 0, winY+winH);
-  wg.addColorStop(0, 'rgba(255,190,110,.5)'); wg.addColorStop(.5, 'rgba(255,225,180,.15)'); wg.addColorStop(1, 'rgba(255,245,220,.35)');
-  g.fillStyle = wg; g.fillRect(winX, winY, winW, winH);
-  /* 货架 */
-  g.strokeStyle = 'rgba(160,110,60,.55)'; g.lineWidth = 2;
-  for(let i=1;i<3;i++){ g.beginPath(); g.moveTo(winX+4, winY + winH*i/3); g.lineTo(winX+winW-4, winY + winH*i/3); g.stroke(); }
-  /* 瓶罐 */
-  const jars = ['#f29ab4','#f6d27a','#8fd2c8','#f0b07a','#c9a6e8','#e87a88'];
-  for(let r=0;r<2;r++){
-    for(let c=0;c<7;c++){
-      const jx = winX + 10 + c*17, jy = winY + winH*(r+1)/3 - 15;
-      g.fillStyle = jars[(r*7+c)%jars.length];
-      skRound(g, jx, jy, 11, 14, 3); g.fill();
-      g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(jx+1.5, jy+2, 3, 8);
-    }
-  }
-  /* 挂灯 */
-  for(let i=0;i<3;i++){
-    const lx = winX + 26 + i*38;
-    g.strokeStyle = 'rgba(120,80,50,.6)'; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(lx, winY+2); g.lineTo(lx, winY+14); g.stroke();
-    g.fillStyle = '#ffd98a'; g.beginPath(); g.arc(lx, winY+20, 5, 0, 6.2832); g.fill();
-    g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.arc(lx-1.4, winY+18.6, 1.8, 0, 6.2832); g.fill();
-  }
-  /* 窗框 */
-  g.strokeStyle = '#8a5a36'; g.lineWidth = 7; g.strokeRect(winX, winY, winW, winH);
-  g.strokeStyle = SK.woodInk; g.lineWidth = 1.6; g.strokeRect(winX, winY, winW, winH);
-  g.beginPath(); g.moveTo(winX + winW*0.5, winY); g.lineTo(winX + winW*0.5, winY+winH); g.stroke();
-  g.fillStyle = '#d9a05e'; g.fillRect(winX-6, winY+winH, winW+12, 8);
-  g.strokeStyle = SK.woodInk; g.lineWidth = 1.4; g.strokeRect(winX-6, winY+winH, winW+12, 8);
-  /* 窗下木板 */
-  g.fillStyle = '#c98a52'; g.fillRect(826, 572, 140, 20);
-  g.strokeStyle = SK.woodInk; g.lineWidth = 1.4; g.strokeRect(826, 572, 140, 20);
-  g.strokeStyle = 'rgba(95,58,37,.4)'; g.lineWidth = 1;
-  for(let xx = 836; xx < 966; xx += 14){ g.beginPath(); g.moveTo(xx, 573); g.lineTo(xx, 591); g.stroke(); }
-
-  /* 遮阳篷（红白条纹，斜面 + 扇贝边） */
-  const aL = 812, aR = 984, aT = 420, aB = 456;
-  g.save();
-  g.beginPath(); g.moveTo(aL, aT); g.lineTo(aR, aT); g.lineTo(aR + 6, aB); g.lineTo(aL - 6, aB); g.closePath();
-  g.fillStyle = '#fff6ea'; g.fill();
-  const stripes = 9;
-  for(let i=0;i<stripes;i++){
-    if(i%2) continue;
-    const t0 = i/stripes, t1 = (i+1)/stripes;
-    g.beginPath();
-    g.moveTo(aL + (aR-aL)*t0, aT); g.lineTo(aL + (aR-aL)*t1, aT);
-    g.lineTo(aL - 6 + (aR-aL+12)*t1, aB); g.lineTo(aL - 6 + (aR-aL+12)*t0, aB);
-    g.closePath(); g.fillStyle = '#e2594e'; g.fill();
-  }
-  g.strokeStyle = SK.ink; g.lineWidth = 2; g.stroke();
-  /* 扇贝下沿 */
-  for(let i=0;i<stripes;i++){
-    const x0 = aL - 6 + (aR-aL+12)*i/stripes, w0 = (aR-aL+12)/stripes;
-    g.beginPath(); g.arc(x0 + w0/2, aB, w0/2, 0, Math.PI);
-    g.fillStyle = (i%2) ? '#fff6ea' : '#e2594e'; g.fill();
-    g.strokeStyle = SK.ink; g.lineWidth = 1.4; g.stroke();
-  }
-  /* 篷顶高光 */
-  g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(aL, aT); g.lineTo(aR, aT); g.lineTo(aR+2, aT+8); g.lineTo(aL-2, aT+8); g.closePath(); g.fill();
-  /* 篷下阴影 */
-  const ash = g.createLinearGradient(0, aB+12, 0, aB+40);
-  ash.addColorStop(0, 'rgba(40,60,70,.3)'); ash.addColorStop(1, 'rgba(40,60,70,0)');
-  g.fillStyle = ash; g.beginPath(); g.moveTo(aL-4, aB+14); g.lineTo(aR+2, aB+14); g.lineTo(aR+8, aB+44); g.lineTo(aL-10, aB+44); g.closePath(); g.fill();
-  g.restore();
-
-  /* ---- 门廊山墙（入口） ---- */
-  const gx0 = 464, gx1 = 816, gy = 430, gApex = 292, gApexX = 640;
-  /* 山墙底 */
-  g.beginPath(); g.moveTo(gx0, gy); g.lineTo(gApexX, gApex); g.lineTo(gx1, gy); g.closePath();
-  g.fillStyle = '#fbf3e2'; g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 2; g.stroke();
-  /* 山墙木板横纹 */
-  g.save(); g.clip();
-  g.strokeStyle = 'rgba(160,130,90,.22)'; g.lineWidth = 1;
-  for(let yy = gApex + 6; yy < gy; yy += 14){ g.beginPath(); g.moveTo(gx0, yy); g.lineTo(gx1, yy); g.stroke(); }
-  g.restore();
-  /* 山墙檐口粗边（斜向屋脊） */
-  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
-  g.strokeStyle = SK.ink; g.lineWidth = 17;
-  g.beginPath(); g.moveTo(gx0 - 6, gy + 2); g.lineTo(gApexX, gApex - 2); g.lineTo(gx1 + 6, gy + 2); g.stroke();
-  g.strokeStyle = '#3d6d74'; g.lineWidth = 12;
-  g.beginPath(); g.moveTo(gx0 - 6, gy + 2); g.lineTo(gApexX, gApex - 2); g.lineTo(gx1 + 6, gy + 2); g.stroke();
-  g.strokeStyle = '#6ba3a2'; g.lineWidth = 3;
-  g.beginPath(); g.moveTo(gx0 - 4, gy - 2); g.lineTo(gApexX - 2, gApex - 7); g.stroke();
-  g.restore();
-  /* 山尖装饰 */
-  g.fillStyle = '#6ba3a2'; g.beginPath(); g.arc(gApexX, gApex + 12, 7, 0, 6.2832); g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.6; g.stroke();
-
-  /* 时钟 */
-  const ckX = 640, ckY = 352, ckR = 26;
-  g.fillStyle = '#fffdf4'; g.beginPath(); g.arc(ckX, ckY, ckR, 0, 6.2832); g.fill();
-  g.strokeStyle = '#3d6d74'; g.lineWidth = 5; g.stroke();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.8; g.beginPath(); g.arc(ckX, ckY, ckR + 3, 0, 6.2832); g.stroke();
-  g.strokeStyle = '#2c3d43';
-  for(let i=0;i<12;i++){
-    const a = i/12*6.2832 - Math.PI/2;
-    const r0 = (i%3===0) ? ckR-10 : ckR-6;
-    g.lineWidth = (i%3===0) ? 2.2 : 1.2;
-    g.beginPath(); g.moveTo(ckX + Math.cos(a)*r0, ckY + Math.sin(a)*r0); g.lineTo(ckX + Math.cos(a)*(ckR-3), ckY + Math.sin(a)*(ckR-3)); g.stroke();
-  }
-  /* 指针：下午 1:50 */
-  const hA = (1.83/12)*6.2832 - Math.PI/2, mA = (50/60)*6.2832 - Math.PI/2;
-  g.lineCap = 'round';
-  g.strokeStyle = '#2c3d43'; g.lineWidth = 4;
-  g.beginPath(); g.moveTo(ckX, ckY); g.lineTo(ckX + Math.cos(hA)*11, ckY + Math.sin(hA)*11); g.stroke();
-  g.lineWidth = 2.6;
-  g.beginPath(); g.moveTo(ckX, ckY); g.lineTo(ckX + Math.cos(mA)*18, ckY + Math.sin(mA)*18); g.stroke();
-  g.fillStyle = '#d8453c'; g.beginPath(); g.arc(ckX, ckY, 3, 0, 6.2832); g.fill();
-  g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2;
-  g.beginPath(); g.arc(ckX, ckY, ckR-6, -2.4, -1.2); g.stroke();
-
+  const beamA = skP(PX - 1.3, PE + 0.07, gz), beamB = skP(PX + 1.3, PE + 0.07, gz);
+  g.beginPath(); g.moveTo(beamA[0], beamA[1]); g.lineTo(beamB[0], beamB[1]); g.stroke();
   /* 站名牌 */
-  const sbX = 548, sbY = 386, sbW = 184, sbH = 46;
-  skRound(g, sbX, sbY, sbW, sbH, 6); g.fillStyle = '#fff7dc'; g.fill();
-  g.strokeStyle = '#b23f39'; g.lineWidth = 3.4; g.stroke();
-  skRound(g, sbX+5, sbY+5, sbW-10, sbH-10, 4);
-  g.strokeStyle = 'rgba(178,63,57,.45)'; g.lineWidth = 1; g.stroke();
-  g.fillStyle = '#b23f39';
-  g.font = 'bold 25px "Yu Mincho","Songti SC","Noto Serif JP",serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('★ 桜ノ原駅', 640, 410);
-  g.font = '8.5px "Segoe UI",sans-serif';
-  g.fillStyle = 'rgba(178,63,57,.8)';
-  g.fillText('S A K U R A N O H A R A   S T A T I O N', 640, 427);
-
-  /* 门廊立柱 */
-  for(const px of [470, 810]){
-    g.fillStyle = SK.wood; g.fillRect(px-8, 430, 16, B-430);
-    g.fillStyle = SK.woodHi; g.fillRect(px-8, 430, 5, B-430);
-    g.fillStyle = SK.woodLo; g.fillRect(px+3, 430, 5, B-430);
-    g.strokeStyle = SK.woodInk; g.lineWidth = 1.8; g.strokeRect(px-8, 430, 16, B-430);
-    /* 柱头 / 柱础 */
-    g.fillStyle = '#8a5a36'; g.fillRect(px-11, 434, 22, 8);
-    g.strokeStyle = SK.woodInk; g.lineWidth = 1.4; g.strokeRect(px-11, 434, 22, 8);
-    g.fillStyle = '#cfc6b0'; g.fillRect(px-11, B-12, 22, 12);
-    g.strokeStyle = SK.ink; g.lineWidth = 1.4; g.strokeRect(px-11, B-12, 22, 12);
-  }
-
-  /* 滑门（玻璃 + 木框） */
-  g.fillStyle = '#3f2b1c'; g.fillRect(560, 438, 160, 154);
-  g.strokeStyle = SK.ink; g.lineWidth = 2; g.strokeRect(560, 438, 160, 154);
-  for(const [dx, dw] of [[564, 75],[641, 75]]){
-    /* 玻璃 */
-    g.fillStyle = '#0f2a31'; g.fillRect(dx+6, 444, dw-12, 60);
-    g.fillStyle = '#bfe0e8';
-    g.beginPath(); g.moveTo(dx+8, 500); g.lineTo(dx+8, 456); g.lineTo(dx+30, 446); g.lineTo(dx+52, 446); g.lineTo(dx+8, 500); g.closePath(); g.fill();
-    g.fillStyle = 'rgba(255,255,255,.5)';
-    g.beginPath(); g.moveTo(dx+34, 502); g.lineTo(dx+34, 470); g.lineTo(dx+44, 464); g.lineTo(dx+44, 502); g.closePath(); g.fill();
-    /* 下木板 */
-    g.fillStyle = '#c98a52'; g.fillRect(dx+6, 514, dw-12, 70);
-    g.strokeStyle = SK.woodInk; g.lineWidth = 1.4;
-    for(let xx = dx+16; xx < dx+dw-8; xx += 14){ g.beginPath(); g.moveTo(xx, 516); g.lineTo(xx, 582); g.stroke(); }
-    g.strokeRect(dx+6, 514, dw-12, 70);
-    /* 门框 */
-    g.strokeStyle = '#8a5a36'; g.lineWidth = 4; g.strokeRect(dx, 438, dw, 152);
-    g.strokeStyle = SK.woodInk; g.lineWidth = 1.4; g.strokeRect(dx-1, 437, dw+2, 154);
-    /* 把手 */
-    g.fillStyle = '#e8e0cd'; skRound(g, dx + (dx<620 ? dw-10 : 5), 512, 5, 20, 2); g.fill();
-  }
-  /* 门楣小灯 */
-  for(const lx of [548, 732]){
-    g.fillStyle = '#ffd98a'; skRound(g, lx-8, 452, 16, 12, 4); g.fill();
-    g.strokeStyle = SK.ink; g.lineWidth = 1.4; g.stroke();
-    g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(lx-5, 455, 4, 5);
-  }
-  /* 台阶 */
-  for(let i=0;i<4;i++){
-    const sw = 224 - i*14, sx = 640 - sw/2, sy = B - 4 + i*8;
-    g.fillStyle = '#f7eeda'; g.fillRect(sx, sy, sw, 8);
-    g.fillStyle = '#d9ccb0'; g.fillRect(sx, sy+5, sw, 3);
-    g.strokeStyle = SK.ink; g.lineWidth = 1.2; g.strokeRect(sx, sy, sw, 8);
-  }
-
-  /* 贩卖机 + 垃圾桶（台基前） */
-  skVending(g, 314, 506, 40, 86, 'red');
-  skVending(g, 358, 506, 40, 86, 'blue');
-  /* 垃圾桶 */
-  g.fillStyle = '#8fa0a8'; skRound(g, 406, 556, 24, 36, 4); g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.6; g.stroke();
-  g.fillStyle = '#b9a36c'; skRound(g, 434, 560, 22, 32, 4); g.fill(); g.stroke();
-  g.fillStyle = 'rgba(30,40,45,.5)'; g.fillRect(409, 562, 18, 3); g.fillRect(437, 566, 16, 3);
-
-  /* 墙面对联/横匾（咖啡店） */
-  g.save();
-  g.translate(880, 430);
-  g.fillStyle = '#8a5a36'; skRound(g, -34, -12, 68, 18, 3); g.fill();
-  g.strokeStyle = SK.woodInk; g.lineWidth = 1.4; g.stroke();
-  g.fillStyle = '#fff4dc'; g.font = 'bold 10px "Segoe UI",sans-serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillText('S A K U R A', 0, -3);
-  g.restore();
-}
-
-/* 铁轨 */
-function skTracks(g, rnd){
-  const y0 = 632, y1 = 726;
-  /* 道砟 */
-  g.fillStyle = SK.ballast; g.fillRect(0, y0, 1280, y1 - y0);
-  const bg = g.createLinearGradient(0, y0, 0, y1);
-  bg.addColorStop(0, 'rgba(60,72,80,.34)'); bg.addColorStop(.18, 'rgba(60,72,80,.05)'); bg.addColorStop(1, 'rgba(255,255,255,.1)');
-  g.fillStyle = bg; g.fillRect(0, y0, 1280, y1 - y0);
-  /* 碎石点 */
-  for(let i=0;i<700;i++){
-    const x = rnd()*1280, y = y0 + 6 + rnd()*(y1 - y0 - 10), r = 0.8 + rnd()*1.8;
-    g.fillStyle = ['rgba(120,116,108,.55)','rgba(214,208,196,.6)','rgba(94,90,84,.4)','rgba(160,154,144,.5)'][i%4];
-    g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
-  }
-  /* 枕木 */
-  for(let i=0;i<5;i++){
-    const y = 646 + i*15;
-    g.fillStyle = SK.sleeper; skRound(g, 36, y, 1208, 9, 2); g.fill();
-    g.fillStyle = 'rgba(190,140,100,.45)'; g.fillRect(40, y+1, 1200, 2.2);
-    g.fillStyle = 'rgba(30,22,16,.35)'; g.fillRect(36, y+7.4, 1208, 1.8);
-  }
-  /* 钢轨（远、近两根） */
-  for(const ry of [652, 700]){
-    g.fillStyle = SK.railLo; g.fillRect(0, ry, 1280, 8);
-    const rg = g.createLinearGradient(0, ry, 0, ry+8);
-    rg.addColorStop(0, '#eef4f6'); rg.addColorStop(.45, '#c3ced4'); rg.addColorStop(1, '#8a979f');
-    g.fillStyle = rg; g.fillRect(0, ry - 3, 1280, 7);
-    g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(0, ry - 3, 1280, 1.6);
-    g.fillStyle = 'rgba(120,86,64,.35)'; g.fillRect(0, ry+3.4, 1280, 2.2);
-  }
-  /* 轨枕扣件 */
-  for(let i=0;i<38;i++){
-    const x = 44 + i*33 + (i%2)*6;
-    g.fillStyle = 'rgba(50,56,62,.55)';
-    g.fillRect(x, 649, 6, 5); g.fillRect(x, 697, 6, 5);
-  }
-}
-
-/* 前景：白色栅栏 + 草地 + 花 */
-function skForeground(g, rnd){
-  const F = 726;
-  /* 草地 */
-  const gr = g.createLinearGradient(0, F, 0, 800);
-  gr.addColorStop(0, '#cbd8a0'); gr.addColorStop(.5, '#c0cf93'); gr.addColorStop(1, '#aab982');
-  g.fillStyle = gr; g.fillRect(0, F, 1280, 800 - F);
-  /* 草叶笔触 */
-  for(let i=0;i<130;i++){
-    const x = rnd()*1280, y = F + 8 + rnd()*70, h = 6 + rnd()*10;
-    g.strokeStyle = i%3 ? 'rgba(120,150,90,.55)' : 'rgba(230,240,190,.6)';
-    g.lineWidth = 1.4;
-    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (rnd()-0.5)*6, y - h*0.6, x + (rnd()-0.5)*10, y - h); g.stroke();
-  }
-  /* 落花 */
-  for(let i=0;i<160;i++){
-    const x = rnd()*1280, y = F + 6 + rnd()*66;
-    g.fillStyle = ['rgba(255,206,220,.9)','rgba(255,235,242,.85)','rgba(246,168,190,.8)'][i%3];
-    g.beginPath(); g.ellipse(x, y, 2.6 + rnd()*1.8, 1.5 + rnd()*1, rnd()*3, 0, 6.2832); g.fill();
-  }
-  /* 几丛小花 */
-  for(let i=0;i<9;i++){
-    const bx = 60 + i*150 + rnd()*40, by = F + 26 + rnd()*34;
-    for(let j=0;j<7;j++){
-      const fx = bx + (rnd()-0.5)*44, fy = by + (rnd()-0.5)*14;
-      g.fillStyle = ['#ffffff','#ffe08a','#ffb1c5'][(i+j)%3];
-      g.beginPath(); g.arc(fx, fy, 2.6 + rnd()*1.4, 0, 6.2832); g.fill();
-      g.fillStyle = 'rgba(120,150,90,.9)'; g.fillRect(fx-0.8, fy+2, 1.6, 4);
-    }
-  }
-  /* 木栅栏 */
-  const railY1 = F + 4, railY2 = F + 20;
-  for(let i=0;i<22;i++){
-    const x = 30 + i*58;
-    g.fillStyle = '#f7f4ea'; skRound(g, x, railY1 - 6, 12, 34, 3); g.fill();
-    g.strokeStyle = SK.ink; g.lineWidth = 1.5; g.stroke();
-    g.fillStyle = 'rgba(160,150,130,.35)'; g.fillRect(x+8, railY1 - 4, 3, 30);
-  }
-  for(const ry of [railY1, railY2]){
-    g.fillStyle = '#f7f4ea'; g.fillRect(24, ry, 1232, 8);
-    g.strokeStyle = SK.ink; g.lineWidth = 1.6; g.strokeRect(24, ry, 1232, 8);
-    g.fillStyle = 'rgba(255,255,255,.6)'; g.fillRect(26, ry+1.4, 1228, 2);
-  }
-}
-
-/* 近景樱花（两侧大道） */
-function skSideFlowers(g, rnd){
-  /* 站台两侧灌木花坛 */
-  g.fillStyle = '#5b9350';
-  for(const [cx, cy, cr] of [[118, 620, 56],[1166, 620, 56]]){
-    for(let i=0;i<8;i++){
-      const a = i/8*6.2832;
-      g.fillStyle = i%2 ? '#6fae5a' : '#4f8a4a';
-      g.beginPath(); g.arc(cx + Math.cos(a)*cr*0.8, cy + Math.sin(a)*cr*0.35 - 4, cr*0.42, 0, 6.2832); g.fill();
-    }
-    for(let i=0;i<20;i++){
-      const fx = cx + (rnd()-0.5)*cr*1.7, fy = cy - 10 + (rnd()-0.5)*cr*0.5;
-      g.fillStyle = ['#ffffff','#ffe08a','#ff9db6','#ffd34d'][i%4];
-      g.beginPath(); g.arc(fx, fy, 2.4 + rnd()*1.6, 0, 6.2832); g.fill();
-    }
-  }
-}
-
-/* 静止层的粉雾 / 底部暖色过渡（屏幕空间） */
-function skScreenGlow(g, W, H, oy, k){
-  /* 右上暖阳 */
-  const sx = W*0.84, sy = Math.max(30, Math.min(oy + 96*k, H*0.22));
-  const sun = g.createRadialGradient(sx, sy, 4, sx, sy, Math.max(W,H)*0.5);
-  sun.addColorStop(0, 'rgba(255,247,214,.95)'); sun.addColorStop(.12, 'rgba(255,238,196,.5)');
-  sun.addColorStop(.42, 'rgba(255,228,214,.15)'); sun.addColorStop(1, 'rgba(255,228,214,0)');
-  g.fillStyle = sun; g.fillRect(0, 0, W, H);
-  /* 太阳本体 */
-  const r = Math.max(26, 40*k);
-  g.fillStyle = 'rgba(255,250,228,.95)'; g.beginPath(); g.arc(sx, sy, r, 0, 6.2832); g.fill();
-  g.strokeStyle = 'rgba(255,230,170,.9)'; g.lineWidth = 2; g.beginPath(); g.arc(sx, sy, r+1.6, 0, 6.2832); g.stroke();
-  /* 光晕圈（赛璐璐风） */
-  g.strokeStyle = 'rgba(255,240,200,.32)'; g.lineWidth = 1.4;
-  g.beginPath(); g.arc(sx, sy, r*2.1, 0, 6.2832); g.stroke();
-  g.beginPath(); g.arc(sx, sy, r*3.2, 0, 6.2832); g.stroke();
-}
-
-/* 单朵云（屏幕空间，随 t 漂移） */
-function skCloud(g, cx, cy, s, rnd){
-  g.save();
-  const puffs = [
-    [0, 0, 0.62],[-0.62, 0.16, 0.5],[0.64, 0.14, 0.46],[-0.3, -0.26, 0.56],[0.34, -0.22, 0.52],[0.02, 0.22, 0.7]
-  ];
-  const grd = g.createLinearGradient(0, cy - 0.9*s, 0, cy + 0.5*s);
-  grd.addColorStop(0, 'rgba(255,255,255,.96)'); grd.addColorStop(.72, 'rgba(255,255,255,.8)'); grd.addColorStop(1, 'rgba(212,228,244,.78)');
-  g.fillStyle = grd;
-  g.beginPath();
-  for(const [dx, dy, rr] of puffs){ g.moveTo(cx + dx*s + rr*s, cy + dy*s); g.arc(cx + dx*s, cy + dy*s, rr*s, 0, 6.2832); }
-  g.fill();
-  /* 底部软阴影 */
-  g.fillStyle = 'rgba(190,210,230,.35)';
-  g.beginPath(); g.ellipse(cx, cy + 0.42*s, 0.95*s, 0.2*s, 0, 0, 6.2832); g.fill();
-  /* 顶缘亮边 */
-  g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = Math.max(1.4, s*0.03);
-  g.beginPath(); g.arc(cx - 0.3*s, cy - 0.26*s, 0.5*s, Math.PI*1.05, Math.PI*1.75); g.stroke();
-  g.restore();
-}
-
-/* 花瓣 */
-function skPetal(g, x, y, r, rot, col){
-  g.save(); g.translate(x, y); g.rotate(rot);
-  g.beginPath();
-  g.moveTo(0, -r);
-  g.bezierCurveTo(r*0.95, -r*0.5, r*0.7, r*0.7, 0, r);
-  g.bezierCurveTo(-r*0.7, r*0.7, -r*0.95, -r*0.5, 0, -r);
-  g.closePath();
-  g.fillStyle = col; g.fill();
-  g.strokeStyle = 'rgba(214,120,144,.5)'; g.lineWidth = 0.8; g.stroke();
-  g.restore();
-}
-
-/* 近景樱枝（首页，屏幕空间，随 t 轻摆） */
-function skForegroundBranch(g, W, H, t, side){
-  if(!sakuraBranches.length) return;
-  const s = Math.min(W, H*1.4) / 1280;
-  g.save();
-  g.lineCap = 'round';
-  for(const b of sakuraBranches){
-    if(b.side !== side) continue;
-    const sway = Math.sin(t*0.55 + b.ph) * 3.2;
-    const x0 = (side < 0 ? 0 : W) + side * b.x * W * 0.0 + b.fx * W;
-    g.strokeStyle = '#6b4a38'; g.lineWidth = Math.max(3, 9*s);
-    g.beginPath();
-    g.moveTo(b.fx*W, b.fy*H);
-    g.quadraticCurveTo(b.fx*W + side*b.qx*W, b.fy*H + b.qy*H, b.fx*W + side*b.ex*W, b.fy*H + b.ey*H + sway);
-    g.stroke();
-    for(const bl of b.blobs){
-      skBlossom(g, bl[0]*W + side*4, bl[1]*H + sway*0.5, bl[2]*Math.max(0.55, Math.min(1.3, H/800)), null);
-    }
-  }
-  g.restore();
-}
-
-/* 构建静态层 */
-function buildSakura(W, H){
-  W = Math.max(2, Math.round(W)); H = Math.max(2, Math.round(H));
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const k = Math.max(W/1280, Math.min(H/800, W/760));
-  const ox = (W - 1280*k)/2, oy = H - 800*k;
-  sakuraK = k; sakuraOX = ox; sakuraOY = oy;
-
-  const cv = document.createElement('canvas');
-  cv.width = Math.floor(W*dpr); cv.height = Math.floor(H*dpr);
-  const g = cv.getContext('2d');
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const rnd = seededRnd(20261205);
-
-  /* ===== 屏幕空间：天空 ===== */
-  const sky = g.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#8fd0f0'); sky.addColorStop(.34, '#b9e3f8');
-  sky.addColorStop(.58, '#e2f1f7'); sky.addColorStop(.80, '#ffeef0'); sky.addColorStop(1, '#fdf2e0');
-  g.fillStyle = sky; g.fillRect(0, 0, W, H);
-  /* 淡云（静态底） */
-  g.save();
-  g.globalAlpha = 0.55;
-  skCloud(g, W*0.16, Math.min(H*0.12, oy + 120*k), Math.max(60, 110*k), rnd);
-  skCloud(g, W*0.58, Math.min(H*0.07, oy + 60*k), Math.max(46, 76*k), rnd);
-  g.restore();
-  /* 天空里的光尘 */
-  for(let i=0;i<40;i++){
-    const x = rnd()*W, y = rnd()*Math.min(H, oy + 420*k);
-    g.fillStyle = 'rgba(255,255,255,' + (0.18 + rnd()*0.3).toFixed(2) + ')';
-    g.beginPath(); g.arc(x, y, 0.8 + rnd()*1.8, 0, 6.2832); g.fill();
-  }
-
-  /* ===== 设计空间 ===== */
-  g.save();
-  g.translate(ox, oy); g.scale(k, k);
-
-  skHills(g, rnd);
-
-  /* 后排樱花（屋顶后探出的树冠） */
-  skTree(g, 320, 620, 250, 74, rnd, true);
-  skTree(g, 500, 620, 208, 92, rnd, true);
-  skTree(g, 648, 620, 190, 100, rnd, true);
-  skTree(g, 800, 620, 214, 90, rnd, true);
-  skTree(g, 964, 620, 250, 76, rnd, true);
-  /* 远景电线杆 */
-  skPole(g, 392, 640, 300, 7, rnd);
-  skPole(g, 886, 640, 300, 7, rnd);
-
-  /* 主樱花树（左右两侧） */
-  skTree(g, 120, 640, 284, 152, rnd, false);
-  skTree(g, 250, 634, 344, 92, rnd, false);
-  skTree(g, 1160, 640, 284, 152, rnd, false);
-  skTree(g, 1034, 634, 344, 92, rnd, false);
-
-  /* 站房 */
-  sStation(g, rnd);
-
-  /* 站台 */
-  g.fillStyle = '#f1e7cf'; g.fillRect(48, 592, 1184, 40);
-  g.strokeStyle = SK.ink; g.lineWidth = 2; g.strokeRect(48, 592, 1184, 40);
-  const pg = g.createLinearGradient(0, 592, 0, 632);
-  pg.addColorStop(0, 'rgba(255,255,255,.55)'); pg.addColorStop(.5, 'rgba(255,255,255,.05)'); pg.addColorStop(1, 'rgba(120,100,70,.22)');
-  g.fillStyle = pg; g.fillRect(48, 592, 1184, 40);
-  /* 站台砖缝 */
-  g.strokeStyle = 'rgba(140,120,90,.22)'; g.lineWidth = 1;
-  for(let x = 60; x < 1232; x += 44){ g.beginPath(); g.moveTo(x, 594); g.lineTo(x, 630); g.stroke(); }
-  /* 黄色盲道 */
-  g.fillStyle = '#f2c94c';
-  for(let x = 56; x < 1230; x += 26){ skRound(g, x, 618, 16, 8, 2); g.fill(); }
-  g.strokeStyle = 'rgba(120,90,20,.35)'; g.lineWidth = 1;
-  for(let x = 56; x < 1230; x += 26){ g.strokeRect(x, 618, 16, 8); }
-  /* 站台白边 */
-  g.fillStyle = '#fffdf6'; g.fillRect(48, 629, 1184, 3);
-  /* 站台背板/栏杆两侧 */
-  g.strokeStyle = '#7f8a8c'; g.lineWidth = 2;
-  for(const [x0, x1] of [[54, 230],[1050, 1226]]){
-    g.beginPath(); g.moveTo(x0, 604); g.lineTo(x1, 604); g.stroke();
-    for(let x = x0; x <= x1; x += 22){ g.beginPath(); g.moveTo(x, 588); g.lineTo(x, 604); g.stroke(); }
-  }
-
-  /* 道具：长椅 / 花箱 / 路灯 / 猫 */
-  skBench(g, 108, 600, 84);
-  skBench(g, 1060, 600, 84);
-  skPlanter(g, 200, 596, 86, rnd);
-  skPlanter(g, 1010, 596, 86, rnd);
-  skLamp(g, 86, 628, 132);
-  skLamp(g, 1198, 628, 132);
-  skLamp(g, 520, 626, 120);
-  skLamp(g, 760, 626, 120);
-  /* 小猫 */
-  g.save();
-  g.translate(410, 620);
-  g.fillStyle = '#fffaf0';
-  g.beginPath(); g.ellipse(0, 0, 11, 8, 0, 0, 6.2832); g.fill();
-  g.beginPath(); g.arc(8, -8, 6.5, 0, 6.2832); g.fill();
-  g.beginPath(); g.moveTo(3, -12); g.lineTo(5, -18); g.lineTo(9, -13); g.closePath(); g.fill();
-  g.beginPath(); g.moveTo(9, -13); g.lineTo(13, -18); g.lineTo(14, -11); g.closePath(); g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.4; g.stroke();
-  g.strokeStyle = SK.ink; g.lineWidth = 2.4; g.lineCap='round';
-  g.beginPath(); g.moveTo(-10, -2); g.quadraticCurveTo(-22, -4, -20, -14); g.stroke();
-  g.fillStyle = SK.ink; g.beginPath(); g.arc(10.6, -8.6, 1.1, 0, 6.2832); g.fill();
-  g.fillStyle = '#f2a0a8'; g.beginPath(); g.arc(11.8, -6.4, 1.2, 0, 6.2832); g.fill();
-  g.restore();
-  /* 站名小立牌 */
-  g.save();
-  g.strokeStyle = '#5f6a6e'; g.lineWidth = 4;
-  g.beginPath(); g.moveTo(1132, 626); g.lineTo(1132, 574); g.stroke();
-  g.fillStyle = '#fff9e6'; skRound(g, 1100, 552, 66, 26, 4); g.fill();
-  g.strokeStyle = SK.ink; g.lineWidth = 1.6; g.stroke();
-  g.fillStyle = '#b23f39'; g.font = 'bold 12px "Yu Mincho","Songti SC",serif'; g.textAlign='center'; g.textBaseline='middle';
-  g.fillText('桜ノ原', 1133, 565);
-  g.restore();
-
-  /* 铁轨 */
-  skTracks(g, rnd);
-
-  /* 远侧电线（横跨，细） */
-  for(let i=0;i<3;i++){
-    const ay = 330 + i*28;
-    skWire(g, 392, ay, 640 - 120 + i*40, ay + 6, 26 + i*6, 'rgba(60,74,84,.5)', 1.1);
-    skWire(g, 640 - 120 + i*40, ay + 6, 886, ay, 22 + i*5, 'rgba(60,74,84,.5)', 1.1);
-  }
-  /* 近景左右大电线杆（底部在草地/站台外侧） */
-  skPole(g, 58, 796, 92, 12, rnd);
-  skPole(g, 1222, 796, 96, 12, rnd);
-
-  g.restore(); /* 设计空间结束 */
-
-  /* ===== 屏幕空间叠加：暖阳 + 顶部淡光 ===== */
-  skScreenGlow(g, W, H, oy, k);
-  /* 底部暖色过渡 */
-  const bot = g.createLinearGradient(0, H*0.72, 0, H);
-  bot.addColorStop(0, 'rgba(255,240,220,0)'); bot.addColorStop(1, 'rgba(255,236,214,.38)');
-  g.fillStyle = bot; g.fillRect(0, H*0.72, W, H*0.28);
-
-  sakuraLayer = cv; sakuraW = W; sakuraH = H; sakuraDirty = false;
-
-  /* ===== 前景层（栅栏 + 草地，盖在电车前面） ===== */
-  const fcv = document.createElement('canvas');
-  fcv.width = Math.floor(W*dpr); fcv.height = Math.floor(H*dpr);
-  const fg = fcv.getContext('2d');
-  fg.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const frnd = seededRnd(20261206);
-  fg.save();
-  fg.translate(ox, oy); fg.scale(k, k);
-  skForeground(fg, frnd);
-  fg.restore();
-  sakuraFront = fcv;
-
-  /* 花瓣粒子 */
-  const prnd = seededRnd(20261207);
-  sakuraPetals = [];
-  const cnt = Math.max(26, Math.min(54, Math.round(W/24)));
-  for(let i=0;i<cnt;i++){
-    sakuraPetals.push({
-      x: prnd()*W, y: prnd()*H, vy: 22 + prnd()*40, vx: -14 - prnd()*26,
-      r: (3.4 + prnd()*4.6) * Math.max(0.62, Math.min(1.5, k*1.1)),
-      rot: prnd()*6.2832, vr: (prnd() - 0.5) * 2.4, ph: prnd()*6.2832,
-      col: ['#ffd7e2','#ffe8ef','#f9b9cb','#fff2f6'][Math.floor(prnd()*4)]
-    });
-  }
-  sakuraPetalW = W; sakuraPetalH = H;
-
-  /* 鸟 */
-  sakuraBirds = [];
-  const brnd = seededRnd(20261208);
-  for(let i=0;i<3;i++) sakuraBirds.push({ x: brnd()*W, y: H*(0.10 + brnd()*0.12), v: 14 + brnd()*16, ph: brnd()*6.2832, s: 5 + brnd()*3 });
-
-  /* 前景樱枝（首页两侧） */
-  sakuraBranches = [];
-  for(const side of [-1, 1]){
-    const b = { side, fx: side < 0 ? 0 : 1, fy: side < 0 ? -0.06 : -0.04, qx: 0.34, qy: 0.14, ex: 0.46, ey: 0.26, ph: brnd()*6.2832, blobs: [] };
-    for(let i=0;i<9;i++){
-      const t = 0.12 + i/9*0.86;
-      b.blobs.push([
-        Math.abs(side<0 ? (0.34*t + 0.12*Math.sin(t*3)) : (0.34*t + 0.12*Math.sin(t*3))),
-        -0.02 + 0.30*Math.sin(t*1.5) + 0.08*Math.sin(t*5+i) + (i%2)*0.07,
-        18 + (i%3)*6 + (i%4===0?8:0)
-      ]);
-    }
-    sakuraBranches.push(b);
-  }
-  sakuraLastT = 0;
-}
-
-/* 首页前景樱枝（独立函数，避免上函数里 side 逻辑绕） */
-function skDrawBranches(g, W, H, t){
-  if(!sakuraBranches.length) return;
-  g.save();
-  g.lineCap = 'round';
-  for(const b of sakuraBranches){
-    const side = b.side;
-    const sway = Math.sin(t*0.6 + b.ph) * H*0.006;
-    const x0 = side < 0 ? 0 : W, y0 = -H*0.04;
-    const qx = x0 + side*0.30*W, qy = -H*0.02 + H*0.12;
-    const ex = x0 + side*0.46*W, ey = H*0.20 + sway*0.5;
-    g.strokeStyle = '#6b4a38'; g.lineWidth = Math.max(4, H*0.014);
-    g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(qx, qy, ex, ey); g.stroke();
-    g.strokeStyle = 'rgba(255,235,210,.22)'; g.lineWidth = Math.max(1.4, H*0.004);
-    g.beginPath(); g.moveTo(x0, y0 - 3); g.quadraticCurveTo(qx, qy - 3, ex, ey - 3); g.stroke();
-    /* 花团 */
-    const c1 = { x: x0 + side*0.16*W, y: H*0.02, r: H*0.028 };
-    const c2 = { x: x0 + side*0.30*W, y: H*0.085 + sway*0.3, r: H*0.034 };
-    const c3 = { x: x0 + side*0.44*W, y: H*0.185 + sway, r: H*0.030 };
-    const c4 = { x: x0 + side*0.22*W, y: H*0.15 + sway*0.6, r: H*0.026 };
-    for(const c of [c1,c2,c3,c4]){
-      g.fillStyle = '#d47b93'; g.beginPath(); g.arc(c.x, c.y, c.r*1.06, 0, 6.2832); g.fill();
-    }
-    for(const c of [c1,c2,c3,c4]) skBlossom(g, c.x, c.y, c.r*0.94, null);
-  }
-  g.restore();
-}
-
-/* 电车（设计空间，首页才画） */
-function skTrain(g, x, y){
-  /* 两节车：每节 360 宽、116 高，底部 y+116（轮轨处） */
-  const carW = 360, carH = 118;
-  for(let c=0;c<2;c++){
-    const cx = x + c*(carW + 14);
+  skPoly(g, [[PX - 1.34, 1.58, gz + 0.008], [PX + 1.34, 1.58, gz + 0.008], [PX + 1.34, 2.16, gz + 0.008], [PX - 1.34, 2.16, gz + 0.008]], '#fff8e2', '#a03a3a', 1.3);
+  skPoly(g, [[PX - 1.27, 1.63, gz + 0.014], [PX + 1.27, 1.63, gz + 0.014], [PX + 1.27, 2.11, gz + 0.014], [PX - 1.27, 2.11, gz + 0.014]], null, 'rgba(160,58,58,.45)', 0.8);
+  {
+    const tp = skP(PX, 1.98, gz + 0.02);
     g.save();
-    g.fillStyle = 'rgba(40,60,70,.22)';
-    g.beginPath(); g.ellipse(cx + carW/2, y + carH + 4, carW*0.48, 7, 0, 0, 6.2832); g.fill();
-    /* 车身 */
-    g.fillStyle = '#f6f2e6'; skRound(g, cx, y, carW, carH, 10); g.fill();
-    g.strokeStyle = SK.ink; g.lineWidth = 2.2; g.stroke();
-    /* 顶部 */
-    g.fillStyle = '#e6e2d4'; skRound(g, cx + 6, y - 8, carW - 12, 16, 7); g.fill();
-    g.strokeStyle = SK.ink; g.lineWidth = 1.6; g.stroke();
-    /* 车顶空调箱 */
-    for(const ax of [cx + 84, cx + 244]){
-      g.fillStyle = '#cfcbbd'; skRound(g, ax, y - 20, 56, 14, 4); g.fill();
-      g.strokeStyle = SK.ink; g.lineWidth = 1.4; g.stroke();
-      g.fillStyle = 'rgba(70,80,85,.5)';
-      for(let i=0;i<3;i++){ g.beginPath(); g.arc(ax + 12 + i*16, y - 13, 4, 0, 6.2832); g.fill(); }
-    }
-    /* 受电弓（第 2 节） */
-    if(c === 1){
-      g.strokeStyle = '#3f4c55'; g.lineWidth = 2.4;
-      g.beginPath(); g.moveTo(cx + 120, y - 8); g.lineTo(cx + 150, y - 42); g.lineTo(cx + 190, y - 10); g.stroke();
-      g.beginPath(); g.moveTo(cx + 140, y - 26); g.lineTo(cx + 176, y - 30); g.stroke();
-      g.strokeStyle = '#2c3d43'; g.lineWidth = 3;
-      g.beginPath(); g.moveTo(cx + 110, y - 44); g.lineTo(cx + 196, y - 44); g.stroke();
-    }
-    /* 窗带 */
-    g.fillStyle = '#2d5f68'; skRound(g, cx + 14, y + 14, carW - 28, 46, 5); g.fill();
-    const winN = 6, wW = (carW - 44)/winN;
-    for(let i=0;i<winN;i++){
-      const wx = cx + 22 + i*wW, wy = y + 20;
-      g.fillStyle = '#35525c'; skRound(g, wx, wy, wW - 8, 32, 4); g.fill();
-      const wgl = g.createLinearGradient(wx, wy, wx + wW, wy + 32);
-      wgl.addColorStop(0, 'rgba(170,214,228,.75)'); wgl.addColorStop(.5, 'rgba(80,120,136,.35)'); wgl.addColorStop(1, 'rgba(200,230,238,.55)');
-      g.fillStyle = wgl; skRound(g, wx, wy, wW - 8, 32, 4); g.fill();
-      g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.4;
-      g.beginPath(); g.moveTo(wx + 4, wy + 26); g.lineTo(wx + 12, wy + 6); g.stroke();
-    }
-    /* 门（两端） */
-    for(const dx of [cx + 12, cx + carW - 62]){
-      g.fillStyle = '#fbf8ee'; skRound(g, dx, y + 16, 44, 88, 4); g.fill();
-      g.strokeStyle = SK.ink; g.lineWidth = 1.8; g.stroke();
-      g.fillStyle = '#35525c'; skRound(g, dx + 8, y + 22, 28, 24, 3); g.fill();
-      g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.strokeRect(dx + 8, y + 22, 28, 24);
-    }
-    /* 青绿腰线 */
-    g.fillStyle = '#2f8f92'; g.fillRect(cx + 2, y + 62, carW - 4, 12);
-    g.fillStyle = '#4aa9aa'; g.fillRect(cx + 2, y + 62, carW - 4, 3);
-    g.fillStyle = '#1f6f74'; g.fillRect(cx + 2, y + 74, carW - 4, 3);
-    /* 下部深色裙板 */
-    g.fillStyle = '#3a4a52'; g.fillRect(cx + 2, y + 98, carW - 4, 14);
-    /* 车头灯（左端） */
-    g.fillStyle = '#ffe9a8'; g.beginPath(); g.arc(cx + 16, y + 88, 5, 0, 6.2832); g.fill();
-    g.strokeStyle = SK.ink; g.lineWidth = 1.2; g.stroke();
-    g.fillStyle = '#d8453c'; g.beginPath(); g.arc(cx + carW - 16, y + 88, 4, 0, 6.2832); g.fill();
-    /* 转向架 */
-    for(const bx of [cx + 84, cx + carW - 92]){
-      g.fillStyle = '#3c474f'; skRound(g, bx, y + carH - 8, 62, 14, 4); g.fill();
-      g.strokeStyle = SK.ink; g.lineWidth = 1.4; g.stroke();
-      for(const wx of [bx + 14, bx + 46]){
-        g.fillStyle = '#2c353b'; g.beginPath(); g.arc(wx, y + carH + 4, 10, 0, 6.2832); g.fill();
-        g.fillStyle = '#9aa6ad'; g.beginPath(); g.arc(wx, y + carH + 4, 3.4, 0, 6.2832); g.fill();
-      }
-    }
+    g.translate(tp[0], tp[1]);
+    g.transform(1, SKI.uh/SKI.uw*0.55, 0, 1, 0, 0); // 让文字贴着斜向的招牌平面
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#9a2f33'; g.font = 'bold 12px "PingFang SC","Microsoft YaHei",sans-serif';
+    g.fillText('★ 桜ノ原駅', 0, -2);
+    g.fillStyle = 'rgba(154,47,51,.85)'; g.font = 'bold 4.6px "Segoe UI",sans-serif';
+    g.fillText('SAKURANOHARA STATION', 0, 8);
     g.restore();
   }
+  /* 时钟（缩到山墙能放下的尺寸，上移避开站名牌） */
+  {
+    const cp = skP(PX, 3.02, gz + 0.02);
+    g.save();
+    g.translate(cp[0], cp[1]);
+    g.fillStyle = '#fffdf5'; g.strokeStyle = '#35484f'; g.lineWidth = 1.8;
+    g.beginPath(); g.arc(0, 0, 10, 0, 6.2832); g.fill(); g.stroke();
+    g.strokeStyle = '#2f3f46'; g.lineWidth = 1.4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(-3.4, -5.6); g.stroke();
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(4.4, -1.6); g.stroke();
+    g.fillStyle = '#35484f'; g.beginPath(); g.arc(0, 0, 1.4, 0, 6.2832); g.fill();
+    g.restore();
+  }
+  /* 台阶 */
+  skBox(g, PX - 1.16, PX + 1.16, PZ1, PZ1 + 0.34, 0, 0.14, '#efe6d2', {noStroke: true, top: '#f6eeDD', right: '#d9ceb4', front: '#e6dbc2'});
+  skBox(g, PX - 1.34, PX + 1.34, PZ1 + 0.34, PZ1 + 0.62, 0, 0.07, '#ece3cf', {noStroke: true, top: '#f4ecd9', right: '#d7ccb2', front: '#e4d9c0'});
+  /* ===== 右侧咖啡小店 ===== */
+  const SX0 = 4.0, SX1 = 6.7, SZ0 = -3.2, SZ1 = -0.92, SH = 2.28;
+  skShadow(g, SX0 + 1.7, SZ1 + 0.35, 1.5, 1.0, 0.14);
+  skBox(g, SX0, SX1, SZ0, SZ1, 0, SH, SKC.wood, {top: '#d9975a', right: '#9a6135', front: '#c4854c', stroke: 'rgba(60,40,24,.5)', lw: 1.1});
+  /* 小店屋顶 */
+  skBox(g, SX0 - 0.34, SX1 + 0.3, SZ0 - 0.2, SZ1 + 0.36, SH, SH + 0.16, SKC.roof, {top: '#3f7077', front: '#2d565e', right: '#25454c', stroke: 'rgba(24,44,50,.6)'});
+  /* 大橱窗（暖光货架） */
+  const sfz = SZ1 + 0.012;
+  skPoly(g, [[SX0 + 0.22, 0.86, sfz], [SX1 - 0.22, 0.86, sfz], [SX1 - 0.22, 1.92, sfz], [SX0 + 0.22, 1.92, sfz]], '#ffe3ae', 'rgba(60,40,24,.55)', 0.9);
+  skPoly(g, [[SX0 + 0.3, 0.94, sfz], [SX1 - 0.3, 0.94, sfz], [SX1 - 0.3, 1.86, sfz], [SX0 + 0.3, 1.86, sfz]], 'rgba(255,246,214,.55)', null);
+  for(let i = 0; i < 5; i++){
+    const bx = SX0 + 0.36 + i*0.32;
+    skPoly(g, [[bx, 1.04, sfz + 0.01], [bx + 0.18, 1.04, sfz + 0.01], [bx + 0.18, 1.34, sfz + 0.01], [bx, 1.34, sfz + 0.01]], ['#f29b9b', '#8ec5d8', '#f6d78a', '#b5d99c', '#e6a6cf'][i % 5], null);
+    skPoly(g, [[bx, 1.5, sfz + 0.01], [bx + 0.2, 1.5, sfz + 0.01], [bx + 0.2, 1.8, sfz + 0.01], [bx, 1.8, sfz + 0.01]], ['#cfe3f2', '#f7c6a8', '#b8e0d2', '#f3e2a0', '#e8b0b0'][i % 5], null);
+  }
+  /* 窗框 */
+  g.strokeStyle = 'rgba(80,52,28,.6)'; g.lineWidth = 1.4;
+  for(const wx of [SX0 + 0.22, (SX0 + SX1)/2, SX1 - 0.22]){
+    const a = skP(wx, 0.86, sfz), b = skP(wx, 1.92, sfz);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  /* 窗下木板 */
+  skBox(g, SX0 + 0.12, SX1 - 0.12, SZ1 - 0.02, SZ1 + 0.16, 0.34, 0.8, '#b0703c', {noStroke: true, front: '#b0703c', top: '#cf9058', right: '#8a5628'});
+  /* 招牌字 */
+  {
+    const tp = skP((SX0 + SX1)/2, 2.08, sfz + 0.02);
+    g.save(); g.translate(tp[0], tp[1]);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#fff3d6'; g.font = 'bold 8px "Segoe UI","PingFang SC",sans-serif';
+    g.fillText('SAKURA  ☕', 0, 0);
+    g.restore();
+  }
+  /* 红白条纹遮阳篷（斜面前伸） */
+  const nS = 8, ax0 = SX0 + 0.12, ax1 = SX1 - 0.12;
+  for(let i = 0; i < nS; i++){
+    const xa = ax0 + (ax1 - ax0)*i/nS, xb = ax0 + (ax1 - ax0)*(i + 1)/nS;
+    const col = i % 2 ? '#fbf5e8' : '#e2503f';
+    skPoly(g, [[xa, 2.22, SZ1 + 0.02], [xb, 2.22, SZ1 + 0.02], [xb, 1.86, SZ1 + 0.62], [xa, 1.86, SZ1 + 0.62]], col, 'rgba(70,44,24,.45)', 0.8);
+  }
+  skPoly(g, [[ax0, 1.80, SZ1 + 0.62], [ax1, 1.80, SZ1 + 0.62], [ax1, 1.9, SZ1 + 0.62], [ax0, 1.9, SZ1 + 0.62]], 'rgba(250,242,228,.85)', 'rgba(70,44,24,.4)', 0.7);
+  /* 店门口灯串 */
+  for(let i = 0; i < 5; i++){
+    const p = skP(ax0 + 0.2 + i*0.5, 1.72, SZ1 + 0.56);
+    g.fillStyle = 'rgba(255,243,196,.95)'; g.beginPath(); g.arc(p[0], p[1], 2.6, 0, 6.2832); g.fill();
+  }
+  /* ===== 贩卖机 & 门口小物 ===== */
+  skBench(g, PX + 2.3, -0.32, 0);
+  skPlanter(g, PX + 1.9, 0.22, 0, 0.8);
+  skPlanter(g, PX - 1.9, 0.2, 0, 0.8);
+  skVending(g, -5.86, -0.42, 0, SKC.red, '#fff5ec');
+  skVending(g, -5.12, -0.42, 0, '#eef3f4', '#4a86c8');
+  /* 邮筒 / 垃圾桶 */
+  skBox(g, -4.3, -4.0, -0.5, -0.2, 0, 0.8, '#d6d0c0', {noStroke: true, top: '#e6e1d3', front: '#d6d0c0', right: '#b3ad9e'});
+  g.restore();
 }
 
-/* 逐帧绘制入口（游戏/首页共用） */
-function paintSakuraStation(g, W, H, t, opts){
-  opts = opts || {};
-  if(!sakuraLayer || sakuraDirty || Math.abs(sakuraW - W) > 1 || Math.abs(sakuraH - H) > 1) buildSakura(W, H);
-  if(!sakuraLayer) return;
-  g.save();
-  g.drawImage(sakuraLayer, 0, 0, W, H);
+/* ---------- 前场：广场、道路、车辆、栅栏、前景 ---------- */
+function skForecourt(g){
+  /* 广场 */
+  skFlat(g, -13.5, 13.5, -0.94, 2.62, 0.02, '#f3e9d7');
+  g.strokeStyle = 'rgba(150,120,86,.13)'; g.lineWidth = 1;
+  for(let x = -13; x <= 13; x += 2.6){
+    const a = skP(x, 0.026, -0.9), b = skP(x, 0.026, 2.6);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  for(let z = 0.1; z <= 2.5; z += 1.1){
+    const a = skP(-13.4, 0.026, z), b = skP(13.4, 0.026, z);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+  }
+  /* 自行车棚（左侧小物） */
+  skBikes(g, -11.2, 0.55, 3);
+  /* 红邮筒 */
+  skBox(g, -7.75, -7.42, 0.34, 0.66, 0, 0.86, '#cf3f43', {top: '#e2686a', front: '#c93a3e', right: '#9f2c30', stroke: 'rgba(90,24,26,.5)'});
+  skBox(g, -7.78, -7.39, 0.31, 0.69, 0.86, 0.96, '#e2686a', {top: '#f08d8d', front: '#d95054', right: '#a83236', noStroke: true});
+  skPoly(g, [[-7.7, 0.56, 0.672], [-7.47, 0.56, 0.672], [-7.47, 0.68, 0.672], [-7.7, 0.68, 0.672]], '#fff6e8', null);
+  /* 站房前的一小段浅色铺装（视觉引导） */
+  skFlat(g, -5.6, 6.4, -0.9, 1.35, 0.028, 'rgba(255,250,238,.62)');
+  skFlat(g, -5.6, -5.45, -0.9, 1.35, 0.03, 'rgba(190,120,90,.25)');
+  skFlat(g, 6.25, 6.4, -0.9, 1.35, 0.03, 'rgba(190,120,90,.25)');
+  /* 广场花坛 */
+  for(const fx of [-9.6, -7.4, 8.3, 10.5]) skPlanter(g, fx, 1.9, 0.02, 1.0);
+  /* 道路 */
+  skFlat(g, -14.8, 14.8, 2.62, 5.15, 0.024, '#7f8894');
+  skFlat(g, -14.8, 14.8, 2.62, 2.78, 0.03, 'rgba(255,255,255,.75)');
+  skFlat(g, -14.8, 14.8, 5.0, 5.15, 0.03, 'rgba(255,255,255,.75)');
+  /* 中心虚线 */
+  for(let x = -14.2; x < 14; x += 1.7) skFlat(g, x, x + 0.85, 3.84, 3.94, 0.032, 'rgba(255,255,255,.82)');
+  /* 斑马线 */
+  for(let x = -1.6; x <= 1.9; x += 0.62) skFlat(g, x, x + 0.34, 2.9, 4.95, 0.034, 'rgba(255,255,255,.86)');
+  /* 井盖 */
+  {
+    const p = skP(9.6, 0.036, 3.9);
+    g.fillStyle = 'rgba(70,80,88,.55)'; g.beginPath(); g.ellipse(p[0], p[1], 13, 6.4, 0, 0, 6.2832); g.fill();
+  }
+  /* 小汽车（奶油色 + 青绿腰线） */
+  (function(){
+    const cx = -5.4, cz = 3.42;
+    skShadow(g, cx + 0.35, cz + 0.25, 0.95, 0.42, 0.22);
+    skBox(g, cx - 0.78, cx + 0.78, cz - 0.34, cz + 0.34, 0.2, 0.62, '#f2ead6', {top: '#f8f2e2', right: '#cfc7b2', front: '#e8e0cc'});
+    skBox(g, cx - 0.42, cx + 0.42, cz - 0.28, cz + 0.28, 0.62, 0.94, '#f6f1e2', {top: '#fbf7ea', right: '#d5ccb5', front: '#ece4d1'});
+    skPoly(g, [[cx - 0.34, 0.68, cz + 0.29], [cx + 0.34, 0.68, cz + 0.29], [cx + 0.34, 0.88, cz + 0.29], [cx - 0.34, 0.88, cz + 0.29]], '#39565f', null);
+    skPoly(g, [[cx + 0.06, 0.88, cz + 0.3], [cx + 0.3, 0.88, cz + 0.3], [cx + 0.2, 0.68, cz + 0.3], [cx - 0.04, 0.68, cz + 0.3]], 'rgba(200,230,238,.4)', null);
+    skPoly(g, [[cx - 0.76, 0.34, cz + 0.35], [cx + 0.76, 0.34, cz + 0.35], [cx + 0.76, 0.44, cz + 0.35], [cx - 0.76, 0.44, cz + 0.35]], '#2f8f92', null);
+    for(const wx of [cx - 0.48, cx + 0.48]){
+      const p = skP(wx, 0.2, cz + 0.36);
+      g.fillStyle = '#2d3439'; g.beginPath(); g.arc(p[0], p[1], 7.2, 0, 6.2832); g.fill();
+      g.fillStyle = '#9aa6ad'; g.beginPath(); g.arc(p[0], p[1], 2.4, 0, 6.2832); g.fill();
+    }
+  })();
+  /* 小巴士（深蓝车身 + 黄色腰带） */
+  (function(){
+    const cx = 5.2, cz = 3.52;
+    skShadow(g, cx + 0.45, cz + 0.28, 1.55, 0.48, 0.24);
+    skBox(g, cx - 1.3, cx + 1.3, cz - 0.38, cz + 0.38, 0.22, 1.12, '#2f5d6e', {top: '#3d7284', right: '#234756', front: '#2a5464'});
+    skBox(g, cx - 1.22, cx + 1.22, cz - 0.32, cz + 0.32, 1.12, 1.26, '#e6e2d4', {top: '#f2efe3', right: '#c4bfb0', front: '#d8d3c4', noStroke: true});
+    const wz = cz + 0.39;
+    skPoly(g, [[cx - 1.16, 0.66, wz], [cx + 1.16, 0.66, wz], [cx + 1.16, 0.98, wz], [cx - 1.16, 0.98, wz]], '#cfe3e8', 'rgba(30,44,50,.5)', 0.8);
+    for(let i = 0; i < 4; i++){
+      const wx0 = cx - 1.1 + i*0.58;
+      skPoly(g, [[wx0, 0.7, wz + 0.01], [wx0 + 0.46, 0.7, wz + 0.01], [wx0 + 0.46, 0.94, wz + 0.01], [wx0, 0.94, wz + 0.01]], '#35596a', null);
+    }
+    skPoly(g, [[cx - 1.28, 0.34, wz], [cx + 1.28, 0.34, wz], [cx + 1.28, 0.46, wz], [cx - 1.28, 0.46, wz]], '#e2ae3e', null);
+    for(const wx of [cx - 0.85, cx + 0.85]){
+      const p = skP(wx, 0.22, cz + 0.4);
+      g.fillStyle = '#2d3439'; g.beginPath(); g.arc(p[0], p[1], 8.6, 0, 6.2832); g.fill();
+      g.fillStyle = '#9aa6ad'; g.beginPath(); g.arc(p[0], p[1], 2.8, 0, 6.2832); g.fill();
+    }
+  })();
+  /* 近侧花坛绿篱 */
+  skBox(g, -14.5, 14.5, 5.25, 5.8, 0.02, 0.26, '#5f8c4c', {top: '#7fae63', right: '#41693a', front: '#578246', noStroke: true});
+  const rnd = skSeeded(5511);
+  for(let i = 0; i < 26; i++){
+    const fx = -14 + rnd()*28;
+    const p = skP(fx, 0.34 + rnd()*0.06, 5.5 + rnd()*0.2);
+    g.fillStyle = ['#ffe1ea', '#ff9bb4', '#fff3c4'][i % 3];
+    g.beginPath(); g.arc(p[0], p[1], 2.2, 0, 6.2832); g.fill();
+  }
+  /* 近侧人行道 */
+  skFlat(g, -14.8, 14.8, 5.8, 6.55, 0.026, '#eee5d1');
+  /* 白色栅栏：横杆 + 立柱 */
+  for(const yr of [0.42, 0.66]){
+    skBox(g, -14.4, 14.4, 6.46, 6.52, yr, yr + 0.07, '#fbf8f0', {noStroke: true, top: '#ffffff', front: '#f3efe4', right: '#d9d3c4'});
+  }
+  for(let x = -14.2; x <= 14.2; x += 1.15){
+    skBox(g, x - 0.045, x + 0.045, 6.44, 6.53, 0.02, 0.74, '#fbf8f0', {noStroke: true, top: '#ffffff', front: '#f3efe4', right: '#d6d0c0'});
+  }
+  /* 最前侧草地 */
+  skFlat(g, -14.9, 14.9, 6.55, 8.15, 0.022, '#cfe1ad');
+  const gr2 = skSeeded(6611);
+  for(let i = 0; i < 24; i++){
+    const gx = -14.2 + gr2()*28.4, gz = 6.75 + gr2()*1.25;
+    const p = skP(gx, 0.3, gz);
+    g.fillStyle = 'rgba(88,130,70,.6)';
+    g.beginPath(); g.ellipse(p[0], p[1], 2.4, 3.4, 0, 0, 6.2832); g.fill();
+  }
+  /* 前景两侧樱花树 */
+  skTree3D(g, -12.2, 7.45, 1.28, 3311);
+  skTree3D(g, 12.2, 7.35, 1.18, 3312);
+  /* 前景灌木 */
+  for(const bx of [-9.4, 8.9]){
+    skGreenBall(g, bx, 0.62, 6.35, 0.62, skSeeded(bx*3));
+    skGreenBall(g, bx + 0.7, 0.52, 6.45, 0.42, skSeeded(bx*5));
+  }
+}
 
-  /* 云（缓慢漂移） */
-  const dt = Math.min(0.05, Math.max(0, t - sakuraLastT || 0.016));
-  sakuraLastT = t;
+/* ---------- 后景树 & 电线杆 ---------- */
+function skBackScenery(g){
+  /* 后排樱花树（在铁轨后方） */
+  const xs = [-13.0, -9.4, 6.4, 9.9, 12.9];
+  const ss = [1.30, 1.10, 1.08, 1.22, 1.05];
+  for(let i = 0; i < xs.length; i++) skTree3D(g, xs[i], -7.9, ss[i], 1000 + i*37);
+  /* 后排灌木 */
+  for(const bx of [-14.2, -4.6, 1.5, 8.9, 13.9]){
+    skGreenBall(g, bx, 0.46, -7.85, 0.5, skSeeded(bx*7 + 3));
+  }
+}
+/* 电线杆 + 电线（在前层、站台之后绘制，保证遮住后面的电车） */
+function skPolesAndWires(g){
+  const poles = [[-12.4, -5.02, 0.24], [-1.6, -5.02, 0.24], [9.4, -5.02, 0.24]];
+  for(let i = 0; i < poles.length - 1; i++){
+    const a = poles[i], b = poles[i + 1];
+    for(const dz of [-0.85, -0.42, 0.42, 0.85]){
+      skWire(g, a[0], b[0], a[1] + dz, a[2] + 4.95, 0.55, 0.5);
+      skWire(g, a[0], b[0], a[1] + dz, a[2] + 4.45, 0.5, 0.4);
+    }
+  }
+  for(const p of poles) skPole3D(g, p[0], p[1], p[2], 5.3, [p[2] + 4.85, p[2] + 4.35]);
+}
+
+/* ---------- 构建缓存 ---------- */
+function skSetView(W, H){
+  /* cover：模型铺满整个画面（窄屏取中段，站房正好落在标题与按钮之间） */
+  const k = Math.max(W/1280, H/800*0.95);
+  sakuraK = k;
+  sakuraOX = (W - 1280*k)/2;
+  sakuraOY = H - 800*k;
+}
+function skDrawSkyAndBackdrop(g, W, H){
+  skSky(g, W, H);
   g.save();
-  const cloudDefs = [
-    { x: 0.12, y: 0.10, s: 92, v: 4 }, { x: 0.52, y: 0.05, s: 64, v: 6 }, { x: 0.74, y: 0.16, s: 84, v: 3 }
-  ];
-  const kk = Math.max(0.55, Math.min(1.25, sakuraK * 1.05));
-  for(let i=0;i<cloudDefs.length;i++){
-    const c = cloudDefs[i];
-    const cx = ((c.x*W + t*c.v) % (W + 360)) - 180;
-    skCloud(g, cx, c.y*H + Math.sin(t*0.18 + i*2)*4, c.s*kk, null);
+  g.translate(sakuraOX, sakuraOY); g.scale(sakuraK, sakuraK);
+  skShadowUnderPlinth(g);
+  skPlinth(g);
+  skBackScenery(g);
+  skBackGround(g);
+  g.restore();
+}
+function skDrawFront(g, W, H){
+  g.save();
+  g.translate(sakuraOX, sakuraOY); g.scale(sakuraK, sakuraK);
+  skPlatform(g);
+  skPolesAndWires(g);
+  /* 站台小物 */
+  skLamp3D(g, -10.6, -4.3, 0.24, 2.35);
+  skLamp3D(g, -2.7, -4.3, 0.24, 2.35);
+  skLamp3D(g, 7.8, -4.3, 0.24, 2.35);
+  skBench(g, -8.9, -4.35, 0.24);
+  skBench(g, 2.2, -4.35, 0.24);
+  skPlanter(g, -5.5, -4.2, 0.24, 0.9);
+  skPlanter(g, 5.6, -4.2, 0.24, 0.9);
+  skBox(g, -1.5, -1.0, -4.5, -4.2, 0.24, 0.7, '#d8d2c2', {noStroke: true, top: '#e8e3d5', front: '#d8d2c2', right: '#b6b0a1'});
+  /* 站名牌 */
+  (function(){
+    const px = 6.6, pz = -4.1;
+    skBox(g, px - 0.06, px + 0.06, pz - 0.06, pz + 0.06, 0.24, 1.9, '#8a949a', {stroke: 'rgba(40,58,66,.45)', lw: 0.7});
+    skPoly(g, [[px - 0.5, 1.78, pz + 0.08], [px + 0.5, 1.78, pz + 0.08], [px + 0.5, 2.2, pz + 0.08], [px - 0.5, 2.2, pz + 0.08]], '#fff8e6', 'rgba(60,40,24,.55)', 1.0);
+    skPoly(g, [[px - 0.5, 1.78, pz + 0.08], [px - 0.34, 1.78, pz + 0.08], [px - 0.34, 2.2, pz + 0.08], [px - 0.5, 2.2, pz + 0.08]], '#d9456f', null);
+    const p = skP(px + 0.05, 2.0, pz + 0.09);
+    g.save(); g.translate(p[0], p[1]); g.fillStyle = '#8a2733'; g.font = 'bold 11px "PingFang SC","Microsoft YaHei",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('桜ノ原', 0, 0); g.restore();
+  })();
+  skStation(g);
+  skForecourt(g);
+  g.restore();
+}
+function buildSakura(W, H){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  skSetView(W, H);
+  const mk = () => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.floor(W*dpr)); c.height = Math.max(1, Math.floor(H*dpr)); return c; };
+  sakuraBack = mk(); sakuraFront = mk();
+  const b = sakuraBack.getContext('2d');
+  b.setTransform(dpr, 0, 0, dpr, 0, 0);
+  skDrawSkyAndBackdrop(b, W, H);
+  const f = sakuraFront.getContext('2d');
+  f.setTransform(dpr, 0, 0, dpr, 0, 0);
+  skDrawFront(f, W, H);
+  sakuraLayer = null;
+  sakuraDirty = false; sakuraW = W; sakuraH = H;
+}
+
+/* ---------- 逐帧入口 ---------- */
+function skSeeded(seed){
+  let s = (seed >>> 0) || 1;
+  return function(){
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+function skCloud(g, x, y, s, alpha){
+  g.save();
+  g.fillStyle = 'rgba(255,255,255,' + alpha + ')';
+  const blobs = [[0,0,1], [-0.8,0.18,0.62], [0.85,0.2,0.68], [-0.3,-0.34,0.6], [0.42,-0.28,0.55]];
+  for(const [dx, dy, r] of blobs){
+    g.beginPath(); g.ellipse(x + dx*s, y + dy*s, r*s, r*s*0.62, 0, 0, 6.2832); g.fill();
   }
   g.restore();
+}
+function skPetalDraw(g, x, y, r, rot, col){
+  g.save();
+  g.translate(x, y); g.rotate(rot);
+  g.fillStyle = col;
+  g.beginPath();
+  g.moveTo(0, -r);
+  g.bezierCurveTo(r*0.9, -r*0.8, r*0.8, r*0.65, 0, r);
+  g.bezierCurveTo(-r*0.8, r*0.65, -r*0.9, -r*0.8, 0, -r);
+  g.fill();
+  g.restore();
+}
+function initSakuraPetals(W, H){
+  sakuraPetalW = W; sakuraPetalH = H;
+  const rnd = skSeeded(90210);
+  const n = Math.max(18, Math.min(46, Math.round(W*H/26000)));
+  sakuraPetals = [];
+  for(let i = 0; i < n; i++){
+    sakuraPetals.push({
+      x: rnd()*W, y: rnd()*H, r: 4.2 + rnd()*4.2, rot: rnd()*6.2832, vr: (rnd() - 0.5)*2.4,
+      vx: 16 + rnd()*40, vy: 14 + rnd()*34, ph: rnd()*6.2832,
+      col: ['#ffd7e2', '#ffc4d4', '#ffe9f0', '#f8b6ca'][i % 4], a: 0.55 + rnd()*0.4
+    });
+  }
+  sakuraBirds = [];
+  for(let i = 0; i < 3; i++){
+    sakuraBirds.push({ x: rnd()*W, y: H*0.10 + rnd()*H*0.22, s: 4 + rnd()*3, v: 22 + rnd()*26, ph: rnd()*6.2832 });
+  }
+}
+function paintSakuraStation(g, W, H, t, opts){
+  opts = opts || {};
+  if(!sakuraBack || !sakuraFront || sakuraDirty || Math.abs(sakuraW - W) > 1 || Math.abs(sakuraH - H) > 1) buildSakura(W, H);
+  if(!sakuraBack) return;
+  if(!sakuraPetals.length || Math.abs(sakuraPetalW - W) > 1) initSakuraPetals(W, H);
+  const dt = Math.min(0.05, Math.max(0, (t - sakuraLastT)) || 0.016);
+  if(t < sakuraLastT) sakuraLastT = t;
+  const dtt = Math.min(0.05, Math.abs(t - sakuraLastT) || 0.016);
+  sakuraLastT = t;
 
-  /* 鸟（远处两三只） */
+  g.save();
+  /* 后层：天空 + 远景树 + 轨道 */
+  g.drawImage(sakuraBack, 0, 0, W, H);
+
+  /* 云（缓缓漂移） */
+  const clouds = [
+    { x: (0.14*W + (t*5) % (W + 300)) - 150, y: H*0.13, s: W*0.062, a: 0.86 },
+    { x: ((0.62*W + (t*3.2) % (W + 260)) - 130), y: H*0.07, s: W*0.045, a: 0.72 },
+    { x: ((0.86*W + (t*4) % (W + 280)) - 140), y: H*0.26, s: W*0.038, a: 0.6 }
+  ];
+  for(const c of clouds) skCloud(g, c.x, c.y, c.s, c.a);
+
+  /* 飞鸟 */
   for(const b of sakuraBirds){
-    const bx = ((b.x + t*b.v) % (W + 120)) - 60;
-    const by = b.y + Math.sin(t*0.5 + b.ph)*8;
-    const flap = Math.sin(t*4 + b.ph) * 0.6;
-    g.strokeStyle = 'rgba(58,74,86,.7)'; g.lineWidth = 1.8; g.lineCap = 'round';
+    const bx = ((b.x + t*b.v) % (W + 100)) - 50;
+    const by = b.y + Math.sin(t*0.5 + b.ph)*7;
+    const flap = Math.sin(t*5 + b.ph) * 0.7;
+    g.strokeStyle = 'rgba(60,80,92,.62)'; g.lineWidth = 1.7; g.lineCap = 'round';
     g.beginPath();
-    g.moveTo(bx - b.s, by + flap*b.s*0.5);
-    g.quadraticCurveTo(bx - b.s*0.4, by - b.s*0.35, bx, by);
-    g.quadraticCurveTo(bx + b.s*0.4, by - b.s*0.35, bx + b.s, by + flap*b.s*0.5);
+    g.moveTo(bx - b.s, by + flap*b.s*0.45);
+    g.quadraticCurveTo(bx - b.s*0.4, by - b.s*0.32, bx, by);
+    g.quadraticCurveTo(bx + b.s*0.4, by - b.s*0.32, bx + b.s, by + flap*b.s*0.45);
     g.stroke();
   }
 
-  /* 电车（首页限定） */
+  /* 电车（首页动态进出站；游戏里停靠在右侧） */
+  g.save();
+  g.translate(sakuraOX, sakuraOY); g.scale(sakuraK, sakuraK);
   if(opts.hero){
-    const cyc = 44;
-    const p = t % cyc;
-    if(p < 22){
-      const k2 = p/22;
-      const tx = 1280 + 380 - k2*(1280 + 380 + 800);
-      if(tx > -840 && tx < 1280 + 40){
-        g.save();
-        g.translate(sakuraOX, sakuraOY); g.scale(sakuraK, sakuraK);
-        skTrain(g, tx, 600);
-        g.restore();
-      }
+    const cyc = 44, p = t % cyc;
+    if(p < 26){
+      const xc = 26 - (p/26)*54;
+      if(xc > -22 && xc < 24) skTrain3D(g, xc, -6.7);
     }
+  } else {
+    skTrain3D(g, 9.6, -6.7);
   }
+  g.restore();
 
-  /* 前景栅栏 + 草地（盖在电车前） */
-  if(sakuraFront) g.drawImage(sakuraFront, 0, 0, W, H);
+  /* 前层：站台 + 站房 + 广场 + 道路 + 栅栏 + 前景树 */
+  g.drawImage(sakuraFront, 0, 0, W, H);
 
   /* 花瓣 */
-  if(sakuraPetals.length){
-    for(const p2 of sakuraPetals){
-      p2.x += (p2.vx + Math.sin(t*1.1 + p2.ph)*22) * dt;
-      p2.y += (p2.vy + Math.cos(t*0.8 + p2.ph)*8) * dt;
-      p2.rot += p2.vr * dt;
-      if(p2.y > H + 20){ p2.y = -16; p2.x = Math.random()*W; }
-      if(p2.x < -30){ p2.x = W + 20; p2.y = Math.random()*H*0.7; }
-      if(p2.x > W + 30){ p2.x = -20; }
-      skPetal(g, p2.x, p2.y, p2.r, p2.rot, p2.col);
-    }
+  for(const p of sakuraPetals){
+    p.x += (p.vx + Math.sin(t*1.1 + p.ph)*20) * dtt;
+    p.y += (p.vy + Math.cos(t*0.9 + p.ph)*8) * dtt;
+    p.rot += p.vr * dtt;
+    if(p.y > H + 16){ p.y = -14; p.x = Math.random()*W; }
+    if(p.x < -24){ p.x = W + 16; p.y = Math.random()*H*0.7; }
+    if(p.x > W + 24){ p.x = -16; }
+    g.globalAlpha = p.a;
+    skPetalDraw(g, p.x, p.y, p.r, p.rot, p.col);
   }
-
-  /* 首页前景樱枝 */
-  if(opts.hero) skDrawBranches(g, W, H, t);
+  g.globalAlpha = 1;
 
   /* 柔光叠加 */
   g.save();
   g.globalCompositeOperation = 'lighter';
-  const lx = W*0.84, ly = Math.max(20, Math.min(sakuraOY + 96*sakuraK, H*0.2));
-  const lg = g.createRadialGradient(lx, ly, 10, lx, ly, Math.max(W, H)*0.65);
-  lg.addColorStop(0, 'rgba(255,235,190,.22)'); lg.addColorStop(.35, 'rgba(255,225,190,.07)'); lg.addColorStop(1, 'rgba(255,225,190,0)');
+  const lx = W*0.82, ly = H*0.14;
+  const lg = g.createRadialGradient(lx, ly, 10, lx, ly, Math.max(W, H)*0.62);
+  lg.addColorStop(0, 'rgba(255,235,190,.20)');
+  lg.addColorStop(.35, 'rgba(255,226,190,.06)');
+  lg.addColorStop(1, 'rgba(255,225,190,0)');
   g.fillStyle = lg; g.fillRect(0, 0, W, H);
   g.restore();
 
