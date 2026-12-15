@@ -2,15 +2,16 @@
  * 目的：让「添加到主屏幕」后的游戏可离线启动（shell 级缓存），
  *      在线时优先拿最新页面，离线时回退到上次缓存。
  * 策略：
- *   - 导航请求（index.html）：网络优先，失败回退缓存；
+ *   - 导航请求（index.html / sakura-scene.html）：网络优先，失败回退各自缓存；
  *   - 静态资源（icon / manifest / svg）：缓存优先，后台更新；
  *   - 音频 / 音乐台接口：不缓存（体积大且有时效）。
  * 升级版本时改 CACHE_VERSION 即可让旧缓存自动清理。
  */
-const CACHE_VERSION = 'rf-v0.4.20-1';
+const CACHE_VERSION = 'rf-v0.4.21-1';
 const SHELL = [
   './',
   './index.html',
+  './sakura-scene.html',
   './manifest.webmanifest',
   './icon.svg',
   './icon-32.png',
@@ -45,14 +46,20 @@ self.addEventListener('fetch', (e) => {
 
   // 页面导航：网络优先，离线回退
   if (req.mode === 'navigate') {
+    // 桜ノ原駅 场景页单独缓存（不能落进 index.html 的缓存位，也不能回退成 index.html）
+    const isScene = /\/sakura-scene\.html$/.test(url.pathname);
+    const cacheKey = isScene ? './sakura-scene.html' : './index.html';
+    const fallback = isScene ? './sakura-scene.html' : './';
     e.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((c) => c.put('./index.html', copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(cacheKey, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+        .catch(() => caches.match(cacheKey).then((r) => r || caches.match(fallback)).then((r) => r || caches.match('./index.html')))
     );
     return;
   }

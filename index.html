@@ -589,6 +589,11 @@
   html[data-theme="sakura"] #tutorial-banner{color:#a2345c !important; text-shadow:0 1px 0 rgba(255,255,255,.85), 0 0 12px rgba(255,255,255,.6) !important;}
   html[data-theme="sakura"] #countdown b{color:#c23a6a; text-shadow:0 2px 0 rgba(255,255,255,.85), 0 0 26px rgba(224,82,124,.35);}
   html[data-theme="sakura"] #countdown b.go{color:#b3375f;}
+  /* 桜ノ原駅 · 3D 场景背景（iframe 全屏底层；场景本身按视口自适应取景） */
+  #sakuraBg{position:fixed; inset:0; width:100%; height:100%; border:0; display:none; z-index:0; pointer-events:none; background:#bee3f6;}
+  body.sk-bg #sakuraBg{display:block;}
+  body.sk-bg #heroCanvas{display:none;}
+  body.sk-bg.mirror-mode #screen-game{background:transparent !important;}
 
   /* ============================== MIUIX 浅色 / 深色主题 ============================== */
   :root[data-theme="miuix-light"]{
@@ -1366,6 +1371,9 @@
 </head>
 <body>
 
+<!-- 桜ノ原駅：参考场景（three.js 实景）作为固定视角背景；pointer-events:none 不吃交互 -->
+<iframe id="sakuraBg" title="" aria-hidden="true" tabindex="-1" loading="eager"></iframe>
+
 <!-- 启动加载页 -->
 <div id="boot" role="status" aria-live="polite">
   <div class="boot-glow"></div>
@@ -1936,17 +1944,17 @@
     <div class="setting-block">
       <div class="setting-head">
         <span class="setting-name">关于</span>
-        <span class="setting-val" id="aboutVersion">v0.4.20</span>
+        <span class="setting-val" id="aboutVersion">v0.4.21</span>
       </div>
       <p class="setting-hint" style="margin:2px 0 8px;">Rhythm Forge · <b>Develop by Siroukin Team</b><br>
         构建于 <span id="aboutBuild">2026-12-15</span></p>
       <div class="about-updates" id="aboutUpdates">
-        <div class="au-head">本版本更新 · v0.4.20</div>
+        <div class="au-head">本版本更新 · v0.4.21</div>
         <ul>
-          <li>「桜ノ原駅」主题重制为 <b>等距 3D 微缩模型</b>：真正的 isometric 立体投影——青瓦站房（人字屋顶 + 天窗 + 入口门廊 / 时钟 /「★ 桜ノ原駅」站名牌）、暖木咖啡小店与红白遮阳篷、贩卖机、圆形樱花树冠、道砟枕木钢轨、架空电线与电线杆、街道车流与白色栅栏全部带立体面与顶光/侧面灰阶</li>
-          <li>柔和投影阴影落在站台、广场与轨道上；整体像一座漂浮在浅蓝天空里的车站模型（带底板与浮空投影）</li>
-          <li>首页：双节奶油青绿电车 44 秒一班从左驶过铁轨，云朵、飞鸟、落樱同步飘动；游戏内：电车停靠在右侧，车站全景铺底</li>
-          <li>高耗能高精度：静态部分双子层离屏缓存（前/后层以电车间隔），逐帧只重绘云、电车、花瓣、飞鸟与阳光柔光</li>
+          <li>「桜ノ原駅」主题改用参考场景作为背景：固定视角的 three.js 樱花车站实景（等距立体站房 / 樱花树 / 双节电车 / 铁轨 / 电线杆与架空线 / 猫 / 落樱），电车载具、落樱与云朵自动运转</li>
+          <li>场景以独立页面 <code>sakura-scene.html</code> 通过全屏 iframe 置于底层，<b>不拦截触摸与点击</b>；首页、准备页、游玩页、结算页其余 UI 照常交互</li>
+          <li>游玩画布在场景生效时保持透明（仅绘制游玩层），游戏内也能看到 3D 车站背景；场景按窗口长宽自动取景，手机竖屏 / 桌面横屏都完整</li>
+          <li>加载失败（WebGL 不可用或文件缺失）时 6 秒内自动退回内置 2D 自绘场景，不会黑屏；Service Worker 预缓存场景文件，离线可用</li>
         </ul>
       </div>
     </div>
@@ -2248,7 +2256,7 @@ var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=ne
 /* ============================== 版本 ============================== */
 /* 版本号规则：每轮对话把最右一位 +1（v0.4.9 → v0.4.10 → v0.4.11 → v0.4.12 → v0.4.13 → v0.4.14 → v0.4.15 → v0.4.16 → v0.4.17 → v0.4.18 …），
    不要动中间位。改这里一处，首页 / 设置 / 游戏内页脚 / 分享卡 / 网页标题会一起变。 */
-const RF_VERSION = 'v0.4.20';
+const RF_VERSION = 'v0.4.21';
 const RF_BUILD   = '2026-12-15';
 /* ============================== 常量 ============================== */
 const PERFECT_WINDOW = 0.100;   // 100ms
@@ -2586,6 +2594,32 @@ function savePrefs(){
     if(onboardDone) localStorage.setItem(ONBOARD_KEY, '1');
   }catch(e){}
 }
+/* ---------- 桜ノ原駅 · 参考场景 iframe 背景（固定视角 three.js 车站） ---------- */
+var skBgOn = false, skBgReady = false, skBgFailed = false, skBgLoaded = false, skBgEl = null;
+function initSakuraBg(){
+  if(skBgLoaded) return;
+  skBgLoaded = true;
+  skBgEl = document.getElementById('sakuraBg');
+  if(!skBgEl){ skBgFailed = true; return; }
+  window.addEventListener('message', function(ev){
+    var d = ev.data || {};
+    if(d.type === 'sk-ready'){ skBgReady = true; skBgFailed = false; syncSakuraBg(); }
+    else if(d.type === 'sk-error'){ skBgReady = false; skBgFailed = true; syncSakuraBg(); }
+  });
+  skBgEl.src = 'sakura-scene.html';
+  /* 兜底：6 秒内没就绪（WebGL 不可用 / 文件缺失）就退回 2D 自绘场景 */
+  setTimeout(function(){ if(uiTheme === 'sakura' && !skBgReady){ skBgFailed = true; syncSakuraBg(); } }, 6000);
+}
+function syncSakuraBg(){
+  var want = (uiTheme === 'sakura');
+  if(want && !skBgLoaded) initSakuraBg();
+  skBgOn = want && skBgReady && !skBgFailed;
+  document.body.classList.toggle('sk-bg', skBgOn);
+  if(skBgEl && skBgEl.contentWindow){
+    try { skBgEl.contentWindow.postMessage({type:'sk-visible', on: skBgOn}, '*'); } catch(e){}
+  }
+  sakuraDirty = true;
+}
 function applyTheme(name){
   uiTheme = THEMES[name] ? name : 'abyss';
   theme = THEMES[uiTheme];
@@ -2620,11 +2654,12 @@ function applyTheme(name){
       : uiTheme === 'galaxy'
       ? '银河漩涡：紫蓝星云与螺旋星系，粒子与星点最浓，<b>低性能设备请慎选</b>。'
       : uiTheme === 'sakura'
-      ? '桜ノ原駅：等距 3D 樱花车站微缩模型（立体站房/樱花树/电车/铁轨，顶光 + 投影阴影），<b>高耗能高精度主题</b>，低性能设备请慎选。'
+      ? '桜ノ原駅：固定视角的 3D 樱花车站实景（车站/樱花树/电车/铁轨随季节运转），<b>高耗能高精度主题</b>，低性能设备请慎选。'
       : '深海鲸歌：默认主题，冷色海水与鲸歌光斑，性能最轻。';
   }
   starryDirty = true;
   sakuraDirty = true;
+  syncSakuraBg();
   savePrefs();
   if(screenActive() === 'game') updateHUD();
   if(screenActive() === 'insight') renderInsight();
@@ -5035,18 +5070,20 @@ function draw(){
   const jy = judgeY(), sp = speedPx(), tNow = playT();
   const pf = playfield(), laneW = pf.lane;
   const view = makeView(pf, jy, tNow, sp);
-  // 深海背景
-  const bg = ctx.createLinearGradient(0,0,0,H);
-  bg.addColorStop(0, theme.bgTop);
-  bg.addColorStop(0.55, theme.bg);
-  bg.addColorStop(1, theme.bgBottom);
-  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
-  if(uiTheme === 'abyss') drawCaustics(W,H);
-  else if(uiTheme === 'starry') paintStarry(ctx, W, H, playT());
-  else if(uiTheme === 'aurora') paintAurora(ctx, W, H, playT());
-  else if(uiTheme === 'galaxy') paintGalaxy(ctx, W, H, playT());
-  else if(uiTheme === 'sakura') paintSakuraStation(ctx, W, H, playT(), {});
-  else if(uiTheme === 'neon') drawNeonStage(W,H);
+  // 背景：桜ノ原駅 的 3D 场景由底层 iframe 提供（sk-bg 生效时画布保持透明，只画游玩层）
+  if(!skBgOn){
+    const bg = ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0, theme.bgTop);
+    bg.addColorStop(0.55, theme.bg);
+    bg.addColorStop(1, theme.bgBottom);
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    if(uiTheme === 'abyss') drawCaustics(W,H);
+    else if(uiTheme === 'starry') paintStarry(ctx, W, H, playT());
+    else if(uiTheme === 'aurora') paintAurora(ctx, W, H, playT());
+    else if(uiTheme === 'galaxy') paintGalaxy(ctx, W, H, playT());
+    else if(uiTheme === 'sakura') paintSakuraStation(ctx, W, H, playT(), {});
+    else if(uiTheme === 'neon') drawNeonStage(W,H);
+  }
   updateAndDrawAmbient(W, H);
   if(showCoverInGame && coverImage && mode !== 'tutorial' && playStyle !== 'mirror') drawCoverCard(W, H);
   if(playStyle === 'mirror' && mirrorEnv){ drawMirror(W, H); return; }
@@ -7766,7 +7803,10 @@ function drawWhale(g, x, y, s, alpha){
 }
 function drawHero(dt){
   const W = window.innerWidth, H = window.innerHeight, g = hctx;
-  if(uiTheme === 'sakura'){ paintSakuraStation(g, W, H, heroT, {hero:true}); return; }
+  if(uiTheme === 'sakura'){
+    if(skBgOn){ g.clearRect(0, 0, W, H); return; }
+    paintSakuraStation(g, W, H, heroT, {hero:true}); return;
+  }
   const starryHero = uiTheme === 'starry' || uiTheme === 'aurora' || uiTheme === 'galaxy';
   const lightHero = uiTheme === 'miuix-light';
   const darkHero = uiTheme === 'miuix-dark';
